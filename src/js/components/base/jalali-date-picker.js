@@ -89,6 +89,16 @@ export function mountJalaliDatePicker(
     monthLabel.textContent = JALALI_MONTHS[viewMonth - 1];
     yearSelect.value = String(viewYear);
 
+    const season =
+      viewMonth <= 3
+        ? 'spring'
+        : viewMonth <= 6
+          ? 'summer'
+          : viewMonth <= 9
+            ? 'autumn'
+            : 'winter';
+    popover.setAttribute('data-season', season);
+
     const daysInMonth = jalaaliMonthLength(viewYear, viewMonth);
     const startOffset = getJalaliWeekdayIndex(viewYear, viewMonth, 1);
 

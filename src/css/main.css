@@ -1069,12 +1069,61 @@ body {
   transform: scale(1);
 }
 
+/* Seasonal Jalali Calendar Palettes */
+.jdate__popover[data-season="spring"] {
+  --cal-accent: #16a34a;
+  --cal-soft: rgba(22, 163, 74, 0.14);
+}
+
+.jdate__popover[data-season="summer"] {
+  --cal-accent: #ea580c;
+  --cal-soft: rgba(234, 88, 12, 0.14);
+}
+
+.jdate__popover[data-season="autumn"] {
+  --cal-accent: #d97706;
+  --cal-soft: rgba(217, 119, 6, 0.15);
+}
+
+.jdate__popover[data-season="winter"] {
+  --cal-accent: #0284c7;
+  --cal-soft: rgba(2, 132, 199, 0.15);
+}
+
+[data-theme="dark"] .jdate__popover[data-season="spring"] {
+  --cal-accent: #4ade80;
+  --cal-soft: rgba(74, 222, 128, 0.18);
+}
+
+[data-theme="dark"] .jdate__popover[data-season="summer"] {
+  --cal-accent: #fb923c;
+  --cal-soft: rgba(251, 146, 60, 0.18);
+}
+
+[data-theme="dark"] .jdate__popover[data-season="autumn"] {
+  --cal-accent: #fbbf24;
+  --cal-soft: rgba(251, 191, 36, 0.18);
+}
+
+[data-theme="dark"] .jdate__popover[data-season="winter"] {
+  --cal-accent: #38bdf8;
+  --cal-soft: rgba(56, 189, 248, 0.18);
+}
+
+.jdate__popover[data-season] {
+  border-color: var(--cal-accent);
+}
+
 .jdate__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
   margin-bottom: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--cal-soft, var(--bg-subtle));
+  transition: background-color var(--duration-normal) ease;
 }
 
 .jdate__nav-group {
@@ -1142,17 +1191,17 @@ body {
 }
 
 .jdate__day:hover:not(:disabled) {
-  background: var(--bg-subtle);
+  background: var(--cal-soft, var(--bg-subtle));
 }
 
 .jdate__day.is-today {
-  border: 1px solid var(--accent-primary);
-  color: var(--accent-primary);
+  border: 1px solid var(--cal-accent, var(--accent-primary));
+  color: var(--cal-accent, var(--accent-primary));
   font-weight: 700;
 }
 
 .jdate__day.is-selected {
-  background: var(--accent-primary);
+  background: var(--cal-accent, var(--accent-primary));
   color: #ffffff;
   font-weight: 700;
 }
