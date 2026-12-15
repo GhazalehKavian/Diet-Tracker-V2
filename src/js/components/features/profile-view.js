@@ -1,8 +1,15 @@
 import { AuthService } from '../../services/auth-service.js';
 import { storage } from '../../storage/indexeddb-adapter.js';
 import { showToast } from '../base/app-toast.js';
+import { mountSearchSelect } from '../base/search-select.js';
 
 const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+const DIET_GOAL_OPTIONS = [
+  { value: 'healthy_lifestyle', label: 'رصد رژیم غذایی عادی و سبک زندگی سالم' },
+  { value: 'weight_loss', label: 'کاهش وزن' },
+  { value: 'weight_gain', label: 'افزایش وزن' },
+  { value: 'fitness', label: 'تناسب اندام و ورزش' },
+];
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -56,14 +63,19 @@ export async function renderProfileView(container, session, onSignedOut) {
             </label>
           </div>
 
-          <label class="field">
+          <div class="field">
             <span class="field__label">جنسیت</span>
-            <select class="select" name="gender">
-              <option value="" ${!profile?.gender ? 'selected' : ''}>انتخاب کن</option>
-              <option value="female" ${profile?.gender === 'female' ? 'selected' : ''}>بانو</option>
-              <option value="male" ${profile?.gender === 'male' ? 'selected' : ''}>آقا</option>
-            </select>
-          </label>
+            <div class="segmented-control" role="radiogroup" aria-label="جنسیت">
+              <label class="segmented-option">
+                <input type="radio" name="gender" value="female" ${profile?.gender === 'female' ? 'checked' : ''} />
+                <span>بانو</span>
+              </label>
+              <label class="segmented-option">
+                <input type="radio" name="gender" value="male" ${profile?.gender === 'male' ? 'checked' : ''} />
+                <span>آقا</span>
+              </label>
+            </div>
+          </div>
 
           <div class="form-grid form-grid--two">
             <label class="field">
@@ -89,15 +101,10 @@ export async function renderProfileView(container, session, onSignedOut) {
             </label>
           </div>
 
-          <label class="field">
+          <div class="field">
             <span class="field__label">انتظار و هدف شما از رژیم</span>
-            <select class="select" name="dietGoal">
-              <option value="healthy_lifestyle" ${profile?.dietGoal === 'healthy_lifestyle' ? 'selected' : ''}>رصد رژیم غذایی عادی و سبک زندگی سالم</option>
-              <option value="weight_loss" ${profile?.dietGoal === 'weight_loss' ? 'selected' : ''}>کاهش وزن</option>
-              <option value="weight_gain" ${profile?.dietGoal === 'weight_gain' ? 'selected' : ''}>افزایش وزن</option>
-              <option value="fitness" ${profile?.dietGoal === 'fitness' ? 'selected' : ''}>تناسب اندام و ورزش</option>
-            </select>
-          </label>
+            <div id="diet-goal-select"></div>
+          </div>
 
           <label class="field">
             <span class="field__label">توضیحات تکمیلی هدف رژیم</span>
@@ -326,6 +333,13 @@ export async function renderProfileView(container, session, onSignedOut) {
   });
 
   refreshWorkouts();
+
+  mountSearchSelect(container.querySelector('#diet-goal-select'), {
+    name: 'dietGoal',
+    options: DIET_GOAL_OPTIONS,
+    value: profile?.dietGoal || 'healthy_lifestyle',
+    placeholder: 'هدفت از رژیم رو انتخاب کن...',
+  });
 
   container.querySelector('#profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();

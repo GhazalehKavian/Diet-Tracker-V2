@@ -34,6 +34,7 @@ REQUIRED_PATHS = [
     "src/js/services/auth-service.js",
     "src/js/components/base/app-toast.js",
     "src/js/components/base/diet-icons.js",
+    "src/js/components/base/search-select.js",
     "src/js/components/features/auth-view.js",
     "src/js/components/features/profile-view.js",
     "src/assets/icons/icon.svg",
