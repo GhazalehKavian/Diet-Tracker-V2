@@ -19,6 +19,7 @@ REQUIRED_PATHS = [
     "docs/technical/database-architecture.md",
     "docs/devops/versioning-and-cicd.md",
     "docs/devops/shortkeys-guide.md",
+    "docs/devops/changelog.md",
     "docs/plans/roadmap.md",
     "src/index.html",
     "src/manifest.webmanifest",
