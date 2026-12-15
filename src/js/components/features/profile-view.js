@@ -42,12 +42,12 @@ export async function renderProfileView(container, session, onSignedOut) {
           <div class="form-grid form-grid--two">
             <label class="field">
               <span class="field__label">نام</span>
-              <input class="input" type="text" name="firstName" dir="rtl" value="${escapeHtml(profile?.firstName)}" placeholder="مثلاً نمونه" required />
+              <input class="input" type="text" name="firstName" dir="rtl" value="${escapeHtml(profile?.firstName)}" placeholder="اسم قشنگت چیه؟" required />
             </label>
 
             <label class="field">
               <span class="field__label">نام خانوادگی</span>
-              <input class="input" type="text" name="lastName" dir="rtl" value="${escapeHtml(profile?.lastName)}" placeholder="مثلاً نمونه" required />
+              <input class="input" type="text" name="lastName" dir="rtl" value="${escapeHtml(profile?.lastName)}" placeholder="فامیلیت رو بگو" required />
             </label>
           </div>
 

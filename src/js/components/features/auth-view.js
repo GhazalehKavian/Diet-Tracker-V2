@@ -57,23 +57,23 @@ export async function renderAuthView(container, onAuthenticated) {
               <div class="form-grid form-grid--two">
                 <label class="field">
                   <span class="field__label"><span class="required-dot" aria-hidden="true"></span>نام</span>
-                  <input class="input" type="text" name="firstName" dir="rtl" autocomplete="given-name" placeholder="مثلاً نمونه" required />
+                  <input class="input" type="text" name="firstName" dir="rtl" autocomplete="given-name" placeholder="اسم قشنگت چیه؟" required />
                 </label>
                 <label class="field">
                   <span class="field__label"><span class="required-dot" aria-hidden="true"></span>نام خانوادگی</span>
-                  <input class="input" type="text" name="lastName" dir="rtl" autocomplete="family-name" placeholder="مثلاً نمونه" required />
+                  <input class="input" type="text" name="lastName" dir="rtl" autocomplete="family-name" placeholder="فامیلیت رو بگو" required />
                 </label>
               </div>
             `
             }
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>نام کاربری</span>
-              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" value="${savedUsername}" placeholder="نمونه abc" required />
+              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" value="${savedUsername}" placeholder="${isLogin ? 'نام کاربریت رو بنویس (نمونه: abc)' : 'چه نام کاربری‌ای دوست داری؟ (نمونه: abc)'}" required />
             </label>
 
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>رمز عبور</span>
-              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" value="${savedPassword}" placeholder="رمز عبور خود را وارد کن" required />
+              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" value="${savedPassword}" placeholder="${isLogin ? 'رمز عبورت رو بنویس' : 'یه رمز مطمئن انتخاب کن'}" required />
             </label>
 
             ${
@@ -87,7 +87,7 @@ export async function renderAuthView(container, onAuthenticated) {
                 : `
               <label class="field">
                 <span class="field__label"><span class="required-dot" aria-hidden="true"></span>تکرار رمز عبور</span>
-                <input class="input" type="password" name="confirmPassword" dir="rtl" autocomplete="new-password" minlength="6" placeholder="دقیقاً همون رمز عبور بالا رو بنویس" required />
+                <input class="input" type="password" name="confirmPassword" dir="rtl" autocomplete="new-password" minlength="6" placeholder="همون رمز بالا رو دوباره بنویس" required />
               </label>
             `
             }
