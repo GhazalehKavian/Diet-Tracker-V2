@@ -1,0 +1,39 @@
+"""Automated unit tests for Diet Tracker V2 structure and configuration."""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from scripts.validate import (
+    validate_manifest,
+    validate_no_secrets,
+    validate_required_paths,
+    validate_version,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class ProjectStructureTests(unittest.TestCase):
+    def test_required_paths_exist(self) -> None:
+        self.assertEqual(validate_required_paths(), [])
+
+    def test_version_is_valid_semver(self) -> None:
+        self.assertEqual(validate_version(), [])
+
+    def test_pwa_manifest_is_valid(self) -> None:
+        self.assertEqual(validate_manifest(), [])
+
+    def test_no_leaked_tokens_in_repo(self) -> None:
+        self.assertEqual(validate_no_secrets(), [])
+
+    def test_index_html_links_pwa_assets(self) -> None:
+        html = (ROOT / "src/index.html").read_text(encoding="utf-8")
+        self.assertIn('rel="manifest"', html)
+        self.assertIn("manifest.webmanifest", html)
+        self.assertIn("./js/app.js", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

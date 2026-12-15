@@ -1,0 +1,21 @@
+{
+  "name": "Diet Tracker V2",
+  "short_name": "DietTracker",
+  "description": "اپلیکیشن پیگیری رژیم غذایی - سریع، واکنش‌گرا و آفلاین",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
