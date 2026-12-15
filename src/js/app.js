@@ -2,7 +2,34 @@ import { AuthService } from './services/auth-service.js';
 import { renderAuthView } from './components/features/auth-view.js';
 import { renderProfileView } from './components/features/profile-view.js';
 
+const THEME_KEY = 'diet_v2_theme';
 let isRefreshing = false;
+
+/**
+ * Initializes and toggles Light / Dark theme persisted in localStorage.
+ */
+function initTheme() {
+  const saved = window.localStorage.getItem(THEME_KEY);
+  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const initialTheme = saved || (prefersDark ? 'dark' : 'light');
+  applyTheme(initialTheme);
+
+  const toggleBtn = document.getElementById('theme-toggle');
+  toggleBtn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    window.localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const label = document.getElementById('theme-toggle-text');
+  if (label) {
+    label.textContent = theme === 'dark' ? 'حالت روز ☀️' : 'حالت شب 🌙';
+  }
+}
 
 /**
  * Registers the PWA service worker and auto-reloads when a new version activates.
@@ -50,6 +77,7 @@ async function renderApp() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();
   await registerServiceWorker();
   await renderApp();
 });

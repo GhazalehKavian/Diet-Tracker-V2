@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   last_name TEXT NOT NULL,
   username TEXT UNIQUE NOT NULL CHECK (char_length(username) >= 2),
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
-  gender TEXT CHECK (gender IN ('female', 'male', 'other')),
+  gender TEXT CHECK (gender IN ('female', 'male')),
   birth_date DATE,
   height_cm NUMERIC(5, 1),
   current_weight_kg NUMERIC(5, 2),

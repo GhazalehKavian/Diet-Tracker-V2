@@ -2,6 +2,8 @@ import { AuthService } from '../../services/auth-service.js';
 import { storage } from '../../storage/indexeddb-adapter.js';
 import { showToast } from '../base/app-toast.js';
 
+const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -12,7 +14,7 @@ function escapeHtml(value) {
 }
 
 /**
- * Renders the authenticated user's profile, preferences, allergies, medications, and routine.
+ * Renders the authenticated user's profile, preferences, eating window, and workout scheduler.
  * @param {HTMLElement} container
  * @param {object} session
  * @param {() => void} onSignedOut
@@ -25,11 +27,14 @@ export async function renderProfileView(container, session, onSignedOut) {
     storage.getPendingSyncCount(),
   ]);
 
+  const routine = preferences?.dailyRoutine || {};
   const state = {
     likes: [...(preferences?.likes || [])],
     dislikes: [...(preferences?.dislikes || [])],
     allergies: [...(preferences?.allergies || [])],
     medications: [...(preferences?.medications || [])],
+    workoutSchedules: Array.isArray(routine.workoutSchedules) ? [...routine.workoutSchedules] : [],
+    selectedDays: new Set(),
   };
 
   container.innerHTML = `
@@ -55,9 +60,8 @@ export async function renderProfileView(container, session, onSignedOut) {
             <span class="field__label">جنسیت</span>
             <select class="select" name="gender">
               <option value="" ${!profile?.gender ? 'selected' : ''}>انتخاب کن</option>
-              <option value="female" ${profile?.gender === 'female' ? 'selected' : ''}>خانم (فعال‌سازی بخش سیکل بانوان در فاز ۴)</option>
+              <option value="female" ${profile?.gender === 'female' ? 'selected' : ''}>بانو</option>
               <option value="male" ${profile?.gender === 'male' ? 'selected' : ''}>آقا</option>
-              <option value="other" ${profile?.gender === 'other' ? 'selected' : ''}>سایر</option>
             </select>
           </label>
 
@@ -69,19 +73,19 @@ export async function renderProfileView(container, session, onSignedOut) {
 
             <label class="field">
               <span class="field__label">قد (سانتی‌متر)</span>
-              <input class="input" type="number" step="0.5" min="50" max="250" name="heightCm" value="${escapeHtml(profile?.heightCm)}" placeholder="مثلاً 165" />
+              <input class="input" type="number" step="0.5" min="50" max="250" name="heightCm" value="${escapeHtml(profile?.heightCm)}" placeholder="نمونه: ۱۶۵" />
             </label>
           </div>
 
           <div class="form-grid form-grid--two">
             <label class="field">
               <span class="field__label">وزن فعلی (کیلوگرم)</span>
-              <input class="input" type="number" step="0.1" min="20" max="300" name="currentWeightKg" value="${escapeHtml(profile?.currentWeightKg)}" placeholder="مثلاً 68.5" />
+              <input class="input" type="number" step="0.1" min="20" max="300" name="currentWeightKg" value="${escapeHtml(profile?.currentWeightKg)}" placeholder="نمونه: ۶۸.۵" />
             </label>
 
             <label class="field">
               <span class="field__label">وزن هدف (کیلوگرم)</span>
-              <input class="input" type="number" step="0.1" min="20" max="300" name="targetWeightKg" value="${escapeHtml(profile?.targetWeightKg)}" placeholder="مثلاً 62" />
+              <input class="input" type="number" step="0.1" min="20" max="300" name="targetWeightKg" value="${escapeHtml(profile?.targetWeightKg)}" placeholder="نمونه: ۶۲" />
             </label>
           </div>
 
@@ -97,7 +101,7 @@ export async function renderProfileView(container, session, onSignedOut) {
 
           <label class="field">
             <span class="field__label">توضیحات تکمیلی هدف رژیم</span>
-            <textarea class="textarea" name="goalNotes" rows="2" placeholder="مثلاً می‌خواهم بدون استرس وعده‌هایم را منظم دنبال کنم...">${escapeHtml(profile?.goalNotes)}</textarea>
+            <textarea class="textarea" name="goalNotes" rows="2" placeholder="مثلاً می‌خوام بدون استرس وعده‌هام رو منظم دنبال کنم...">${escapeHtml(profile?.goalNotes)}</textarea>
           </label>
 
           <button type="submit" class="btn btn--primary">ذخیره پروفایل</button>
@@ -106,31 +110,69 @@ export async function renderProfileView(container, session, onSignedOut) {
 
       <div class="form-grid">
         <section class="card">
-          <h2 class="card__title">علایق، حساسیت‌ها و داروها</h2>
-          <p class="card__subtitle">هر مورد را بنویسید و دکمه افزودن را بزنید.</p>
+          <h2 class="card__title">علایق، حساسیت‌ها و روتین روزانه</h2>
+          <p class="card__subtitle">این اطلاعات کمک می‌کنه برنامه دقیقاً مطابق سلیقه و زمان‌بندی تو باشه.</p>
 
           <div class="form-grid">
-            ${renderChipField('likes', 'غذاهای مورد علاقه', 'مثلاً ماهی، آووکادو')}
-            ${renderChipField('dislikes', 'غذاهایی که دوست ندارم', 'مثلاً کرفس، بامیه')}
-            ${renderChipField('allergies', 'حساسیت‌ها و آلرژی‌ها', 'مثلاً لاکتوز، بادام‌زمینی')}
-            ${renderChipField('medications', 'داروها یا مکمل‌ها', 'مثلاً ویتامین D، آهن')}
+            ${renderChipField('likes', 'غذاهای مورد علاقه', 'نمونه: ماهی، آووکادو')}
+            ${renderChipField('dislikes', 'غذاهایی که دوست ندارم', 'نمونه: کرفس، بامیه')}
+            ${renderChipField('allergies', 'حساسیت‌ها و آلرژی‌ها', 'نمونه: لاکتوز، بادام‌زمینی')}
+            ${renderChipField('medications', 'داروها یا مکمل‌ها', 'نمونه: ویتامین D، آهن')}
           </div>
 
           <form id="routine-form" class="form-grid" style="margin-top: 1.25rem;">
             <div class="form-grid form-grid--two">
               <label class="field">
                 <span class="field__label">ساعت بیداری</span>
-                <input class="input" type="time" name="wakeTime" value="${escapeHtml(preferences?.dailyRoutine?.wakeTime || '07:00')}" />
+                <input class="input" type="time" name="wakeTime" value="${escapeHtml(routine.wakeTime || '07:00')}" />
               </label>
               <label class="field">
                 <span class="field__label">ساعت خواب</span>
-                <input class="input" type="time" name="sleepTime" value="${escapeHtml(preferences?.dailyRoutine?.sleepTime || '23:00')}" />
+                <input class="input" type="time" name="sleepTime" value="${escapeHtml(routine.sleepTime || '23:00')}" />
               </label>
             </div>
-            <label class="field">
-              <span class="field__label">روزها و ساعت ورزش</span>
-              <input class="input" type="text" name="workoutDays" value="${escapeHtml(preferences?.dailyRoutine?.workoutDays)}" placeholder="مثلاً شنبه و دوشنبه ساعت ۱۸" />
-            </label>
+
+            <div class="form-grid form-grid--two">
+              <label class="field">
+                <span class="field__label">شروع بازه مجاز خوردن</span>
+                <input class="input" type="time" name="eatingWindowStart" value="${escapeHtml(routine.eatingWindowStart || '')}" />
+                <span class="field__hint">مثلاً ۱۰:۰۰ صبح (اختیاری)</span>
+              </label>
+              <label class="field">
+                <span class="field__label">پایان بازه مجاز خوردن</span>
+                <input class="input" type="time" name="eatingWindowEnd" value="${escapeHtml(routine.eatingWindowEnd || '')}" />
+                <span class="field__hint">مثلاً ۱۸:۰۰ عصر (اختیاری)</span>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="field__label">برنامه انتخابی روزها و ساعت ورزش</span>
+              <div class="workout-box">
+                <div class="weekday-picker" id="weekday-picker">
+                  ${WEEKDAYS.map(
+                    (day) => `
+                    <button type="button" class="weekday-btn" data-day="${day}" aria-pressed="false">${day}</button>
+                  `
+                  ).join('')}
+                </div>
+                <div class="form-grid form-grid--two">
+                  <label class="field">
+                    <span class="field__label">از ساعت</span>
+                    <input class="input" type="time" id="workout-start" value="17:30" />
+                  </label>
+                  <label class="field">
+                    <span class="field__label">تا ساعت</span>
+                    <input class="input" type="time" id="workout-end" value="19:00" />
+                  </label>
+                </div>
+                <div class="chip-input-row">
+                  <input class="input" type="text" id="workout-activity" dir="rtl" placeholder="نوع ورزش (نمونه: یوگا، پیاده‌روی)" />
+                  <button type="button" class="btn btn--secondary" id="add-workout-btn">افزودن</button>
+                </div>
+                <div class="workout-list" id="workout-list"></div>
+              </div>
+            </div>
+
             <button type="submit" class="btn btn--primary">ذخیره ترجیحات و روتین</button>
           </form>
         </section>
@@ -190,6 +232,36 @@ export async function renderProfileView(container, session, onSignedOut) {
     });
   }
 
+  function refreshWorkouts() {
+    const listEl = container.querySelector('#workout-list');
+    if (state.workoutSchedules.length === 0) {
+      listEl.innerHTML = '<span class="field__hint">هنوز برنامه ورزشی اضافه نکردی.</span>';
+      return;
+    }
+
+    listEl.innerHTML = state.workoutSchedules
+      .map(
+        (item, index) => `
+        <div class="workout-item">
+          <span>
+            <strong>${escapeHtml(item.days.join('، '))}</strong>
+            · ${escapeHtml(item.startTime)} تا ${escapeHtml(item.endTime)}
+            · ${escapeHtml(item.activity)}
+          </span>
+          <button type="button" class="chip__remove" data-workout-remove="${index}" aria-label="حذف ورزش">×</button>
+        </div>
+      `
+      )
+      .join('');
+
+    listEl.querySelectorAll('[data-workout-remove]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.workoutSchedules.splice(Number(btn.dataset.workoutRemove), 1);
+        refreshWorkouts();
+      });
+    });
+  }
+
   ['likes', 'dislikes', 'allergies', 'medications'].forEach((key) => {
     refreshChips(key);
     const input = container.querySelector(`[data-chip-input="${key}"]`);
@@ -214,6 +286,44 @@ export async function renderProfileView(container, session, onSignedOut) {
       }
     });
   });
+
+  container.querySelectorAll('.weekday-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const day = btn.dataset.day;
+      if (state.selectedDays.has(day)) {
+        state.selectedDays.delete(day);
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        state.selectedDays.add(day);
+        btn.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+
+  container.querySelector('#add-workout-btn').addEventListener('click', () => {
+    const days = WEEKDAYS.filter((d) => state.selectedDays.has(d));
+    const startTime = container.querySelector('#workout-start').value;
+    const endTime = container.querySelector('#workout-end').value;
+    const activityInput = container.querySelector('#workout-activity');
+    const activity = activityInput.value.trim();
+
+    if (days.length === 0) {
+      showToast('اول حداقل یه روز هفته رو انتخاب کن!', 'error');
+      return;
+    }
+    if (!activity) {
+      showToast('اسم ورزش رو هم بنویس (نمونه: یوگا).', 'error');
+      return;
+    }
+
+    state.workoutSchedules.push({ days, startTime, endTime, activity });
+    state.selectedDays.clear();
+    container.querySelectorAll('.weekday-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    activityInput.value = '';
+    refreshWorkouts();
+  });
+
+  refreshWorkouts();
 
   container.querySelector('#profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -243,7 +353,9 @@ export async function renderProfileView(container, session, onSignedOut) {
       dailyRoutine: {
         wakeTime: String(fd.get('wakeTime') || '07:00'),
         sleepTime: String(fd.get('sleepTime') || '23:00'),
-        workoutDays: String(fd.get('workoutDays') || '').trim(),
+        eatingWindowStart: String(fd.get('eatingWindowStart') || ''),
+        eatingWindowEnd: String(fd.get('eatingWindowEnd') || ''),
+        workoutSchedules: state.workoutSchedules,
       },
     });
     showToast('عالیه! ترجیحات و روتینت ذخیره شد.', 'success');
