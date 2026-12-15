@@ -198,7 +198,6 @@ export async function renderProfileView(container, session, onSignedOut) {
             </label>
             <button type="button" id="view-memory-btn" class="btn btn--secondary">مشاهده memory.md</button>
             <button type="button" id="download-memory-btn" class="btn btn--secondary">دانلود memory.md</button>
-            <button type="button" id="logout-btn" class="btn btn--danger">خروج از حساب</button>
           </div>
         </section>
       </div>
@@ -450,11 +449,5 @@ export async function renderProfileView(container, session, onSignedOut) {
     } catch {
       showToast('دانلود memory.md انجام نشد.', 'error');
     }
-  });
-
-  container.querySelector('#logout-btn').addEventListener('click', async () => {
-    await AuthService.signOut();
-    showToast('فعلاً خداحافظ! هر وقت خواستی برگرد.');
-    onSignedOut();
   });
 }

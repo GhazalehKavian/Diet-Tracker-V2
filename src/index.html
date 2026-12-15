@@ -44,7 +44,28 @@
           </span>
         </button>
         <span class="badge" id="user-badge" hidden></span>
-        <span class="badge" id="app-version">v0.2.15</span>
+        <button
+          type="button"
+          class="door-logout-btn"
+          id="header-logout-btn"
+          aria-label="بدرود (خروج از حساب)"
+          hidden
+        >
+          <svg class="door-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <!-- Door frame -->
+            <rect x="4" y="3" width="14" height="22" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <!-- Swinging door leaf -->
+            <g class="door-leaf">
+              <rect x="5" y="4" width="12" height="20" rx="1.2" fill="currentColor" opacity="0.18"/>
+              <path d="M5 4h12v20H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="14.2" cy="14" r="1.2" fill="currentColor"/>
+            </g>
+            <!-- Stepping-out arrow/motion -->
+            <path class="door-exit-arrow" d="M18 14h7m0 0-2.5-2.5M25 14l-2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="door-tooltip" role="tooltip">بدرود</span>
+        </button>
+        <span class="badge" id="app-version">v0.2.16</span>
       </div>
     </div>
   </header>

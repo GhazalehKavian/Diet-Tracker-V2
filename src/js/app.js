@@ -1,6 +1,7 @@
 import { AuthService } from './services/auth-service.js';
 import { renderAuthView } from './components/features/auth-view.js';
 import { renderProfileView } from './components/features/profile-view.js';
+import { showToast } from './components/base/app-toast.js';
 
 const THEME_KEY = 'diet_v2_theme';
 let isRefreshing = false;
@@ -68,11 +69,13 @@ async function registerServiceWorker() {
 async function renderApp() {
   const root = document.getElementById('app-root');
   const userBadge = document.getElementById('user-badge');
+  const logoutBtn = document.getElementById('header-logout-btn');
   if (!root) return;
 
   const session = await AuthService.getCurrentSession();
   if (!session) {
     if (userBadge) userBadge.hidden = true;
+    if (logoutBtn) logoutBtn.hidden = true;
     await renderAuthView(root, () => renderApp());
     return;
   }
@@ -81,11 +84,25 @@ async function renderApp() {
     userBadge.textContent = session.username;
     userBadge.hidden = false;
   }
+  if (logoutBtn) {
+    logoutBtn.hidden = false;
+    logoutBtn.classList.remove('is-leaving');
+  }
   await renderProfileView(root, session, () => renderApp());
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
+  const logoutBtn = document.getElementById('header-logout-btn');
+  logoutBtn?.addEventListener('click', async () => {
+    logoutBtn.classList.add('is-leaving');
+    window.setTimeout(async () => {
+      await AuthService.signOut();
+      showToast('بدرود! هر وقت خواستی دوباره برگرد.');
+      await renderApp();
+    }, 280);
+  });
+
   await registerServiceWorker();
   await renderApp();
 });

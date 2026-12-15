@@ -867,6 +867,96 @@ body {
   color: var(--text-muted);
 }
 
+/* Header Door Logout Button + "بدرود" Tooltip */
+.door-logout-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--danger);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.door-logout-btn[hidden] {
+  display: none;
+}
+
+.door-logout-btn:active {
+  transform: scale(0.95);
+}
+
+.door-svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+.door-leaf {
+  transform-origin: 5px 14px;
+  transition: transform 240ms var(--ease-out);
+}
+
+.door-exit-arrow {
+  opacity: 0.55;
+  transform: translateX(0);
+  transition: transform 240ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.door-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.94);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: var(--bg-page);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+  z-index: 50;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .door-logout-btn:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+  .door-logout-btn:hover .door-leaf {
+    transform: perspective(120px) rotateY(-56deg);
+  }
+  .door-logout-btn:hover .door-exit-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+  .door-logout-btn:hover .door-tooltip,
+  .door-logout-btn:focus-visible .door-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.door-logout-btn.is-leaving .door-leaf {
+  transform: perspective(120px) rotateY(-64deg);
+}
+
+.door-logout-btn.is-leaving .door-exit-arrow {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
 /* Auth Layout */
 .auth-wrapper {
   max-width: 460px;
