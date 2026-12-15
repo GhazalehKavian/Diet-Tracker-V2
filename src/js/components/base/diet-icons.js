@@ -28,7 +28,7 @@ export const DietIcons = {
   `,
 
   heartBeat: () => `
-    <svg class="diet-icon diet-icon--pulse" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg class="diet-icon diet-icon--heartbeat" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 20.5s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 8.8 6c1.4 0 2.6.7 3.2 1.8A3.7 3.7 0 0 1 15.2 6a4.3 4.3 0 0 1 4.3 4.3c0 5.5-7.5 10.2-7.5 10.2Z" fill="currentColor" opacity=".95"/>
     </svg>
   `,

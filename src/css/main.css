@@ -126,6 +126,99 @@ body {
   animation: dietPulse 2.2s var(--ease-out) infinite;
 }
 
+.diet-icon--heartbeat {
+  animation: dietHeartbeat 1.35s var(--ease-out) infinite;
+}
+
+/* Star-Border animated submit button (inspired by ReactBits StarBorder) */
+.star-border-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 2px;
+  border: none;
+  border-radius: calc(var(--radius-sm) + 2px);
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.star-border-btn:active {
+  transform: scale(0.97);
+}
+
+.star-border-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.star-border-btn__glow {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 260deg,
+    #fde047 295deg,
+    var(--accent-warm) 330deg,
+    transparent 360deg
+  );
+  animation: starBorderSpin 3.6s linear infinite;
+  pointer-events: none;
+}
+
+.star-border-btn__inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) ease;
+}
+
+[data-theme="dark"] .star-border-btn__inner {
+  color: #0b1412;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .star-border-btn:hover .star-border-btn__inner {
+    background: var(--accent-primary-hover);
+  }
+}
+
+@keyframes starBorderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dietHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.24);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.16);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
 @keyframes dietFloat {
   0%, 100% {
     transform: translateY(0) rotate(0deg);
@@ -881,7 +974,9 @@ body {
   }
   .diet-icon--float,
   .diet-icon--wiggle,
-  .diet-icon--pulse {
+  .diet-icon--pulse,
+  .diet-icon--heartbeat,
+  .star-border-btn__glow {
     animation: none;
   }
 }

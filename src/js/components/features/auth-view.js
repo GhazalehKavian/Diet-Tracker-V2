@@ -94,9 +94,12 @@ export async function renderAuthView(container, onAuthenticated) {
 
             <div id="auth-error" class="form-error" hidden></div>
 
-            <button type="submit" class="btn btn--primary btn--full">
-              ${DietIcons.heartBeat()}
-              <span>${isLogin ? 'بزن بریم تو!' : 'ساخت حساب و شروع'}</span>
+            <button type="submit" class="star-border-btn">
+              <span class="star-border-btn__glow" aria-hidden="true"></span>
+              <span class="star-border-btn__inner">
+                <span>${isLogin ? 'بزن بریم تو!' : 'ساخت حساب و شروع'}</span>
+                ${DietIcons.heartBeat()}
+              </span>
             </button>
           </form>
         </section>
