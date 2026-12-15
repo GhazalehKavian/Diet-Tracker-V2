@@ -51,12 +51,12 @@ export function renderAuthView(container, onAuthenticated) {
             }
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>نام کاربری</span>
-              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" placeholder="حداقل ۲ کاراکتر (مثلاً نمونه)" required />
+              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" placeholder="نمونه abc" required />
             </label>
 
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>رمز عبور</span>
-              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" placeholder="حداقل ۶ کاراکتر" required />
+              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" placeholder="رمز عبور خود را وارد کن" required />
             </label>
 
             ${
