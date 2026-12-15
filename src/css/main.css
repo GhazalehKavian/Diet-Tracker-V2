@@ -176,9 +176,20 @@ body {
 }
 
 .field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.required-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--danger);
+  flex-shrink: 0;
 }
 
 .field__hint {
