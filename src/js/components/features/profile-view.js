@@ -2,6 +2,7 @@ import { AuthService } from '../../services/auth-service.js';
 import { storage } from '../../storage/indexeddb-adapter.js';
 import { showToast } from '../base/app-toast.js';
 import { mountSearchSelect } from '../base/search-select.js';
+import { mountJalaliDatePicker } from '../base/jalali-date-picker.js';
 
 const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
 const DIET_GOAL_OPTIONS = [
@@ -78,16 +79,21 @@ export async function renderProfileView(container, session, onSignedOut) {
           </div>
 
           <div class="form-grid form-grid--two">
-            <label class="field">
+            <div class="field">
               <span class="field__label">تاریخ تولد</span>
-              <input class="input" type="date" name="birthDate" value="${escapeHtml(profile?.birthDate)}" />
-            </label>
+              <div id="birth-date-picker"></div>
+            </div>
 
-            <label class="field">
-              <span class="field__label">قد (سانتی‌متر)</span>
-              <input class="input" type="number" step="0.5" min="50" max="250" name="heightCm" value="${escapeHtml(profile?.heightCm)}" placeholder="نمونه: ۱۶۵" />
-            </label>
+            <div class="field">
+              <span class="field__label">تاریخ شروع رژیم</span>
+              <div id="diet-start-date-picker"></div>
+            </div>
           </div>
+
+          <label class="field">
+            <span class="field__label">قد (سانتی‌متر)</span>
+            <input class="input" type="number" step="0.5" min="50" max="250" name="heightCm" value="${escapeHtml(profile?.heightCm)}" placeholder="نمونه: ۱۶۵" />
+          </label>
 
           <div class="form-grid form-grid--two">
             <label class="field">
@@ -340,6 +346,20 @@ export async function renderProfileView(container, session, onSignedOut) {
     placeholder: 'هدفت از رژیم رو انتخاب کن...',
   });
 
+  mountJalaliDatePicker(container.querySelector('#birth-date-picker'), {
+    name: 'birthDate',
+    value: profile?.birthDate || '',
+    placeholder: 'روز/ماه/سال (نمونه: 15/06/1375)',
+    maxToday: true,
+  });
+
+  mountJalaliDatePicker(container.querySelector('#diet-start-date-picker'), {
+    name: 'dietStartDate',
+    value: profile?.dietStartDate || '',
+    placeholder: 'روز/ماه/سال (نمونه: 01/10/1405)',
+    maxToday: false,
+  });
+
   container.querySelector('#profile-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -347,7 +367,8 @@ export async function renderProfileView(container, session, onSignedOut) {
       firstName: String(fd.get('firstName') || '').trim(),
       lastName: String(fd.get('lastName') || '').trim(),
       gender: String(fd.get('gender') || ''),
-      birthDate: String(fd.get('birthDate') || ''),
+      birthDate: String(fd.get('birthDate') || '').trim(),
+      dietStartDate: String(fd.get('dietStartDate') || '').trim(),
       heightCm: String(fd.get('heightCm') || ''),
       currentWeightKg: String(fd.get('currentWeightKg') || ''),
       targetWeightKg: String(fd.get('targetWeightKg') || ''),

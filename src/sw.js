@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-tracker-v0.2.17';
+const CACHE_NAME = 'diet-tracker-v0.2.18';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -8,12 +8,14 @@ const SHELL_ASSETS = [
   './css/tokens.css',
   './css/main.css',
   './js/app.js',
+  './js/utils/jalali.js',
   './js/storage/storage-adapter.js',
   './js/storage/indexeddb-adapter.js',
   './js/services/auth-service.js',
   './js/components/base/app-toast.js',
   './js/components/base/diet-icons.js',
   './js/components/base/search-select.js',
+  './js/components/base/jalali-date-picker.js',
   './js/components/features/auth-view.js',
   './js/components/features/profile-view.js',
 ];
