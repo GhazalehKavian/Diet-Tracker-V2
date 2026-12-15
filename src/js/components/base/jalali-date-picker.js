@@ -7,6 +7,7 @@ import {
   getTodayJalali,
   jalaaliMonthLength,
   parseJalaliDMY,
+  toPersianDigits,
 } from '../../utils/jalali.js';
 import { showToast } from './app-toast.js';
 import { DietIcons } from './diet-icons.js';
@@ -76,7 +77,7 @@ export function mountJalaliDatePicker(
   const maxYear = maxToday ? today.jy : today.jy + 10;
   yearSelect.innerHTML = Array.from({ length: maxYear - minYear + 1 }, (_, idx) => {
     const y = maxYear - idx;
-    return `<option value="${y}">${y}</option>`;
+    return `<option value="${y}">${toPersianDigits(y)}</option>`;
   }).join('');
 
   function renderCalendar() {
@@ -108,7 +109,7 @@ export function mountJalaliDatePicker(
           class="jdate__day ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''}"
           data-day="${day}"
           ${isFutureDisabled ? 'disabled' : ''}
-        >${day}</button>
+        >${toPersianDigits(day)}</button>
       `);
     }
 

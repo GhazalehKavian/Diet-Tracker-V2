@@ -149,6 +149,10 @@ export function normalizeDigits(str) {
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
 }
 
+export function toPersianDigits(value) {
+  return String(value ?? '').replace(/\d/g, (d) => String.fromCharCode(Number(d) + 1776));
+}
+
 export function formatJalaliDMY(jy, jm, jd) {
   const dd = String(jd).padStart(2, '0');
   const mm = String(jm).padStart(2, '0');
