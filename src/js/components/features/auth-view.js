@@ -1,16 +1,29 @@
 import { AuthService } from '../../services/auth-service.js';
 import { showToast } from '../base/app-toast.js';
 
+function escapeAttr(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 /**
- * Renders the Login / Sign Up component with RTL fields and friendly Persian messaging.
+ * Renders the Login / Sign Up component with RTL fields, Remember Me, and friendly Persian copy.
  * @param {HTMLElement} container
  * @param {(session: object) => void} onAuthenticated
  */
-export function renderAuthView(container, onAuthenticated) {
+export async function renderAuthView(container, onAuthenticated) {
   let mode = 'login';
+  const remembered = await AuthService.getRememberedLogin();
 
   function render() {
     const isLogin = mode === 'login';
+    const savedUsername = isLogin && remembered?.username ? escapeAttr(remembered.username) : '';
+    const savedPassword = isLogin && remembered?.password ? escapeAttr(remembered.password) : '';
+    const isRememberChecked = Boolean(isLogin && remembered?.username);
+
     container.innerHTML = `
       <div class="auth-wrapper">
         <section class="card">
@@ -51,17 +64,22 @@ export function renderAuthView(container, onAuthenticated) {
             }
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>نام کاربری</span>
-              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" placeholder="نمونه abc" required />
+              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" value="${savedUsername}" placeholder="نمونه abc" required />
             </label>
 
             <label class="field">
               <span class="field__label"><span class="required-dot" aria-hidden="true"></span>رمز عبور</span>
-              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" placeholder="رمز عبور خود را وارد کن" required />
+              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" value="${savedPassword}" placeholder="رمز عبور خود را وارد کن" required />
             </label>
 
             ${
               isLogin
-                ? ''
+                ? `
+              <label class="checkbox-field">
+                <input type="checkbox" name="rememberMe" ${isRememberChecked ? 'checked' : ''} />
+                <span>منو به یاد داشته باش.</span>
+              </label>
+            `
                 : `
               <label class="field">
                 <span class="field__label"><span class="required-dot" aria-hidden="true"></span>تکرار رمز عبور</span>
@@ -99,10 +117,11 @@ export function renderAuthView(container, onAuthenticated) {
       const username = String(formData.get('username') || '');
       const password = String(formData.get('password') || '');
       const confirmPassword = String(formData.get('confirmPassword') || '');
+      const rememberMe = formData.get('rememberMe') === 'on';
 
       try {
         const session = isLogin
-          ? await AuthService.signIn({ username, password })
+          ? await AuthService.signIn({ username, password, rememberMe })
           : await AuthService.signUp({ firstName, lastName, username, password, confirmPassword });
 
         showToast(

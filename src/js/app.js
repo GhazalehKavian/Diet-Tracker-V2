@@ -38,7 +38,7 @@ async function renderApp() {
   const session = await AuthService.getCurrentSession();
   if (!session) {
     if (userBadge) userBadge.hidden = true;
-    renderAuthView(root, () => renderApp());
+    await renderAuthView(root, () => renderApp());
     return;
   }
 

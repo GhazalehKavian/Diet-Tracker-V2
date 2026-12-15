@@ -1,6 +1,7 @@
 import { storage } from '../storage/indexeddb-adapter.js';
 
 const SESSION_KEY = 'currentSession';
+const REMEMBER_KEY = 'rememberedLogin';
 
 /**
  * Generates a cryptographic hex hash for local password verification.
@@ -121,7 +122,12 @@ export const AuthService = {
     return { userId, username: cleanUsername, role: 'user' };
   },
 
-  async signIn({ username, password }) {
+  async getRememberedLogin() {
+    const record = await storage.getRecord('meta', REMEMBER_KEY);
+    return record?.value || null;
+  },
+
+  async signIn({ username, password, rememberMe = false }) {
     const cleanUsername = username.trim().toLowerCase();
     if (!cleanUsername || !password) {
       throw new Error('نام کاربری و رمز عبورت رو وارد کن تا بریم تو!');
@@ -145,6 +151,10 @@ export const AuthService = {
       loggedInAt: new Date().toISOString(),
     };
     await storage.putRecord('meta', { key: SESSION_KEY, value: session });
+    await storage.putRecord('meta', {
+      key: REMEMBER_KEY,
+      value: rememberMe ? { username: cleanUsername, password } : null,
+    });
     return session;
   },
 
