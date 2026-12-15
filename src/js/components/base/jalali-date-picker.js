@@ -9,6 +9,7 @@ import {
   parseJalaliDMY,
 } from '../../utils/jalali.js';
 import { showToast } from './app-toast.js';
+import { DietIcons } from './diet-icons.js';
 
 /**
  * Reusable Jalali (Persian) Date Picker supporting DD/MM/YYYY manual entry and calendar selection.
@@ -36,7 +37,7 @@ export function mountJalaliDatePicker(
         placeholder="${placeholder}"
         autocomplete="off"
       />
-      <button type="button" class="jdate__trigger" aria-label="باز کردن تقویم شمسی">📅</button>
+      <button type="button" class="jdate__trigger" aria-label="باز کردن تقویم شمسی">${DietIcons.calendar()}</button>
     </div>
     <div class="jdate__popover" hidden>
       <div class="jdate__header">

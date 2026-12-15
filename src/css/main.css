@@ -108,10 +108,25 @@ body {
 
 /* Diet-themed animated SVG icons (GPU-only transform/opacity) */
 .diet-icon {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.35rem;
+  height: 1.35rem;
   flex-shrink: 0;
   display: inline-block;
+}
+
+.kawaii-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kawaiiBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes kawaiiBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
 }
 
 .diet-icon--float {
