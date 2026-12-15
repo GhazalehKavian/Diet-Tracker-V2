@@ -189,6 +189,8 @@ export async function renderProfileView(container, session, onSignedOut) {
               بازیابی از فایل (JSON)
               <input type="file" id="import-input" accept="application/json" hidden />
             </label>
+            <button type="button" id="view-memory-btn" class="btn btn--secondary">مشاهده memory.md</button>
+            <button type="button" id="download-memory-btn" class="btn btn--secondary">دانلود memory.md</button>
             <button type="button" id="logout-btn" class="btn btn--danger">خروج از حساب</button>
           </div>
         </section>
@@ -383,6 +385,56 @@ export async function renderProfileView(container, session, onSignedOut) {
       await renderProfileView(container, session, onSignedOut);
     } catch {
       showToast('اوه! این فایل پشتیبان سالم نیست.', 'error');
+    }
+  });
+
+  container.querySelector('#view-memory-btn').addEventListener('click', async () => {
+    try {
+      const res = await fetch('./assets/memory.md', { cache: 'no-store' });
+      const text = await res.text();
+      const backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop';
+      backdrop.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-label="حافظه پروژه">
+          <div class="modal__header">
+            <strong>فایل حافظه پروژه (memory.md)</strong>
+            <button type="button" class="btn btn--secondary" data-close-modal>بستن</button>
+          </div>
+          <div class="modal__body">
+            <pre class="memory-pre">${escapeHtml(text)}</pre>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+      requestAnimationFrame(() => backdrop.setAttribute('data-visible', 'true'));
+
+      const close = () => {
+        backdrop.removeAttribute('data-visible');
+        window.setTimeout(() => backdrop.remove(), 220);
+      };
+      backdrop.querySelector('[data-close-modal]').addEventListener('click', close);
+      backdrop.addEventListener('click', (ev) => {
+        if (ev.target === backdrop) close();
+      });
+    } catch {
+      showToast('الان نتونستم فایل memory.md رو باز کنم.', 'error');
+    }
+  });
+
+  container.querySelector('#download-memory-btn').addEventListener('click', async () => {
+    try {
+      const res = await fetch('./assets/memory.md', { cache: 'no-store' });
+      const text = await res.text();
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'memory.md';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل memory.md دانلود شد!', 'success');
+    } catch {
+      showToast('دانلود memory.md انجام نشد.', 'error');
     }
   });
 

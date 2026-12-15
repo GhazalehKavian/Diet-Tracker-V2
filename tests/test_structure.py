@@ -51,6 +51,11 @@ class ProjectStructureTests(unittest.TestCase):
         self.assertIn("ENABLE ROW LEVEL SECURITY", sql)
         self.assertIn("CREATE POLICY", sql)
 
+    def test_src_memory_matches_root_memory(self) -> None:
+        root_memory = (ROOT / "memory.md").read_text(encoding="utf-8")
+        src_memory = (ROOT / "src/assets/memory.md").read_text(encoding="utf-8")
+        self.assertEqual(root_memory, src_memory)
+
 
 if __name__ == "__main__":
     unittest.main()
