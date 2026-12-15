@@ -853,11 +853,23 @@ body {
   transition: background-color 120ms ease;
 }
 
-.search-select__option:hover,
+.search-select__option:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
 .search-select__option.is-selected {
-  background: var(--accent-soft);
-  color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: #ffffff;
   font-weight: 600;
+}
+
+[data-theme="dark"] .search-select__option.is-selected {
+  color: #0b1412;
+}
+
+.search-select__option.is-selected:hover {
+  background: var(--accent-primary-hover);
 }
 
 .search-select__empty {
