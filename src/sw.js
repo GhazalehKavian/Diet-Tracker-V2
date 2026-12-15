@@ -1,12 +1,18 @@
-const CACHE_NAME = 'diet-tracker-v0.1.0';
+const CACHE_NAME = 'diet-tracker-v0.2.0';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './manifest.webmanifest',
+  './assets/icons/icon.svg',
+  './css/tokens.css',
   './css/main.css',
   './js/app.js',
   './js/storage/storage-adapter.js',
-  './manifest.webmanifest',
-  './assets/icons/icon.svg'
+  './js/storage/indexeddb-adapter.js',
+  './js/services/auth-service.js',
+  './js/components/base/app-toast.js',
+  './js/components/features/auth-view.js',
+  './js/components/features/profile-view.js',
 ];
 
 self.addEventListener('install', (event) => {

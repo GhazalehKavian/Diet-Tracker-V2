@@ -34,6 +34,23 @@ class ProjectStructureTests(unittest.TestCase):
         self.assertIn("manifest.webmanifest", html)
         self.assertIn("./js/app.js", html)
 
+    def test_service_worker_caches_all_phase1_assets(self) -> None:
+        sw = (ROOT / "src/sw.js").read_text(encoding="utf-8")
+        for asset in (
+            "./css/tokens.css",
+            "./css/main.css",
+            "./js/storage/indexeddb-adapter.js",
+            "./js/services/auth-service.js",
+            "./js/components/features/auth-view.js",
+            "./js/components/features/profile-view.js",
+        ):
+            self.assertIn(asset, sw)
+
+    def test_sql_schema_enables_rls(self) -> None:
+        sql = (ROOT / "docs/technical/schema-phase1.sql").read_text(encoding="utf-8")
+        self.assertIn("ENABLE ROW LEVEL SECURITY", sql)
+        self.assertIn("CREATE POLICY", sql)
+
 
 if __name__ == "__main__":
     unittest.main()

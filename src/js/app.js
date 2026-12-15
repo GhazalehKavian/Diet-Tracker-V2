@@ -1,6 +1,6 @@
-import { LocalStorageAdapter } from './storage/storage-adapter.js';
-
-const storage = new LocalStorageAdapter();
+import { AuthService } from './services/auth-service.js';
+import { renderAuthView } from './components/features/auth-view.js';
+import { renderProfileView } from './components/features/profile-view.js';
 
 /**
  * Registers the PWA service worker when supported by the browser.
@@ -15,16 +15,28 @@ async function registerServiceWorker() {
 }
 
 /**
- * Initializes the application shell and updates status indicators.
+ * Routes between AuthView and the authenticated User Profile shell.
  */
-async function initApp() {
-  await registerServiceWorker();
+async function renderApp() {
+  const root = document.getElementById('app-root');
+  const userBadge = document.getElementById('user-badge');
+  if (!root) return;
 
-  const modeEl = document.getElementById('storage-mode');
-  if (modeEl) {
-    const mode = await storage.getMode();
-    modeEl.textContent = mode === 'local-offline' ? 'ذخیره‌سازی محلی (آفلاین)' : mode;
+  const session = await AuthService.getCurrentSession();
+  if (!session) {
+    if (userBadge) userBadge.hidden = true;
+    renderAuthView(root, () => renderApp());
+    return;
   }
+
+  if (userBadge) {
+    userBadge.textContent = session.email;
+    userBadge.hidden = false;
+  }
+  await renderProfileView(root, session, () => renderApp());
 }
 
-document.addEventListener('DOMContentLoaded', initApp);
+document.addEventListener('DOMContentLoaded', async () => {
+  await registerServiceWorker();
+  await renderApp();
+});
