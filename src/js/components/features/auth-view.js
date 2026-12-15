@@ -1,5 +1,6 @@
 import { AuthService } from '../../services/auth-service.js';
 import { showToast } from '../base/app-toast.js';
+import { DietIcons } from '../base/diet-icons.js';
 
 function escapeAttr(value) {
   return String(value ?? '')
@@ -27,8 +28,8 @@ export async function renderAuthView(container, onAuthenticated) {
     container.innerHTML = `
       <div class="auth-wrapper">
         <section class="card">
-          <span class="fun-pill">🥗 رفیق خوش‌اخلاق رژیم تو</span>
-          <h2 class="card__title">${isLogin ? 'خوش برگشتی رفیق! 👋' : 'بیا با هم شروع کنیم! ✨'}</h2>
+          <span class="fun-pill">${DietIcons.apple()}<span>رفیق خوش‌اخلاق</span></span>
+          <h2 class="card__title">${isLogin ? 'خوش برگشتی رفیق!' : 'بیا با هم شروع کنیم!'}</h2>
           <p class="card__subtitle">
             ${
               isLogin
@@ -39,10 +40,12 @@ export async function renderAuthView(container, onAuthenticated) {
 
           <div class="tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
             <button type="button" class="tab-btn" role="tab" data-mode="login" aria-selected="${isLogin}">
-              ورود 👋
+              ${DietIcons.bowl()}
+              <span>ورود</span>
             </button>
             <button type="button" class="tab-btn" role="tab" data-mode="signup" aria-selected="${!isLogin}">
-              ثبت‌نام ✨
+              ${DietIcons.sprout()}
+              <span>ثبت‌نام</span>
             </button>
           </div>
 
@@ -92,7 +95,8 @@ export async function renderAuthView(container, onAuthenticated) {
             <div id="auth-error" class="form-error" hidden></div>
 
             <button type="submit" class="btn btn--primary btn--full">
-              ${isLogin ? 'بزن بریم تو! 🚀' : 'ساخت حساب و شروع 🎉'}
+              ${DietIcons.heartBeat()}
+              <span>${isLogin ? 'بزن بریم تو!' : 'ساخت حساب و شروع'}</span>
             </button>
           </form>
         </section>
