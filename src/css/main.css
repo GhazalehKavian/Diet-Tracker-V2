@@ -447,25 +447,127 @@ body {
   font-size: 0.88rem;
 }
 
-.theme-toggle {
+/* Pill-shaped Day/Night Toggle Switch */
+.theme-switch {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.75rem;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) ease;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.theme-toggle:active {
+.theme-switch:active {
   transform: scale(0.96);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: #8fd3f4;
+  border: 2px solid #59b4df;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  transition: background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="dark"] .theme-switch__track {
+  background: #173049;
+  border-color: #0b1929;
+}
+
+.theme-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: translateX(0);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="dark"] .theme-switch__knob {
+  transform: translateX(30px);
+}
+
+.theme-switch__sun,
+.theme-switch__moon {
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+  transition: opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.theme-switch__sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+[data-theme="dark"] .theme-switch__sun {
+  opacity: 0;
+  transform: scale(0.75) rotate(-45deg);
+}
+
+.theme-switch__moon {
+  opacity: 0;
+  transform: scale(0.75) rotate(45deg);
+}
+
+[data-theme="dark"] .theme-switch__moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.theme-switch__cloud {
+  position: absolute;
+  right: 7px;
+  bottom: 1px;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #ffffff;
+  opacity: 0.95;
+  transform: translateX(0);
+  transition: opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="dark"] .theme-switch__cloud {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+.theme-switch__stars {
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  font-size: 0.65rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #fde68a;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+[data-theme="dark"] .theme-switch__stars {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Modal (emil-esign-engd: centered, scale 0.95 -> 1, ease-out) */

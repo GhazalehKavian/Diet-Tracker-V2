@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-tracker-v0.2.11';
+const CACHE_NAME = 'diet-tracker-v0.2.12';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -25,9 +25,13 @@ function initTheme() {
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  const label = document.getElementById('theme-toggle-text');
-  if (label) {
-    label.textContent = theme === 'dark' ? 'حالت روز ☀️' : 'حالت شب 🌙';
+  const toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+    toggleBtn.setAttribute(
+      'aria-label',
+      theme === 'dark' ? 'حالت شب فعال است؛ تغییر به حالت روز' : 'حالت روز فعال است؛ تغییر به حالت شب'
+    );
   }
 }
 
