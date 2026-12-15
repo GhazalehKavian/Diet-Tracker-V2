@@ -30,7 +30,7 @@ async function renderApp() {
   }
 
   if (userBadge) {
-    userBadge.textContent = session.email;
+    userBadge.textContent = session.username;
     userBadge.hidden = false;
   }
   await renderProfileView(root, session, () => renderApp());

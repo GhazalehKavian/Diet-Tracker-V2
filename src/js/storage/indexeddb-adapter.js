@@ -1,7 +1,7 @@
 import { StorageAdapter } from './storage-adapter.js';
 
 const DB_NAME = 'DietTrackerV2DB';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORES = {
   users: 'id',
   profiles: 'userId',
@@ -37,7 +37,7 @@ export class IndexedDBAdapter extends StorageAdapter {
             if (!db.objectStoreNames.contains(name)) {
               const store = db.createObjectStore(name, { keyPath });
               if (name === 'users') {
-                store.createIndex('email', 'email', { unique: true });
+                store.createIndex('username', 'username', { unique: true });
               }
             }
           }

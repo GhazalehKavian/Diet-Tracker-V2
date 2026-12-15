@@ -36,25 +36,30 @@ export async function renderProfileView(container, session, onSignedOut) {
     <div class="profile-layout">
       <section class="card">
         <h2 class="card__title">پروفایل و اطلاعات شخصی</h2>
-        <p class="card__subtitle">اطلاعات زیر فقط برای حساب <strong>${escapeHtml(session.email)}</strong> ذخیره می‌شود.</p>
+        <p class="card__subtitle">اطلاعات این صفحه فقط برای حساب <strong>${escapeHtml(session.username)}</strong> نگه داشته می‌شه.</p>
 
         <form id="profile-form" class="form-grid">
           <div class="form-grid form-grid--two">
             <label class="field">
-              <span class="field__label">نام و نام خانوادگی</span>
-              <input class="input" type="text" name="fullName" value="${escapeHtml(profile?.fullName)}" required />
+              <span class="field__label">نام</span>
+              <input class="input" type="text" name="firstName" dir="rtl" value="${escapeHtml(profile?.firstName)}" placeholder="مثلاً نمونه" required />
             </label>
 
             <label class="field">
-              <span class="field__label">جنسیت</span>
-              <select class="select" name="gender">
-                <option value="" ${!profile?.gender ? 'selected' : ''}>انتخاب کنید</option>
-                <option value="female" ${profile?.gender === 'female' ? 'selected' : ''}>خانم (فعال‌سازی ماژول سیکل بانوان در فاز ۴)</option>
-                <option value="male" ${profile?.gender === 'male' ? 'selected' : ''}>آقا</option>
-                <option value="other" ${profile?.gender === 'other' ? 'selected' : ''}>سایر</option>
-              </select>
+              <span class="field__label">نام خانوادگی</span>
+              <input class="input" type="text" name="lastName" dir="rtl" value="${escapeHtml(profile?.lastName)}" placeholder="مثلاً نمونه" required />
             </label>
           </div>
+
+          <label class="field">
+            <span class="field__label">جنسیت</span>
+            <select class="select" name="gender">
+              <option value="" ${!profile?.gender ? 'selected' : ''}>انتخاب کن</option>
+              <option value="female" ${profile?.gender === 'female' ? 'selected' : ''}>خانم (فعال‌سازی بخش سیکل بانوان در فاز ۴)</option>
+              <option value="male" ${profile?.gender === 'male' ? 'selected' : ''}>آقا</option>
+              <option value="other" ${profile?.gender === 'other' ? 'selected' : ''}>سایر</option>
+            </select>
+          </label>
 
           <div class="form-grid form-grid--two">
             <label class="field">
@@ -214,7 +219,8 @@ export async function renderProfileView(container, session, onSignedOut) {
     e.preventDefault();
     const fd = new FormData(e.target);
     await AuthService.updateMyProfile({
-      fullName: String(fd.get('fullName') || '').trim(),
+      firstName: String(fd.get('firstName') || '').trim(),
+      lastName: String(fd.get('lastName') || '').trim(),
       gender: String(fd.get('gender') || ''),
       birthDate: String(fd.get('birthDate') || ''),
       heightCm: String(fd.get('heightCm') || ''),
@@ -223,7 +229,7 @@ export async function renderProfileView(container, session, onSignedOut) {
       dietGoal: String(fd.get('dietGoal') || 'healthy_lifestyle'),
       goalNotes: String(fd.get('goalNotes') || '').trim(),
     });
-    showToast('پروفایل با موفقیت ذخیره شد.', 'success');
+    showToast('دمت گرم! پروفایلت ذخیره شد.', 'success');
   });
 
   container.querySelector('#routine-form').addEventListener('submit', async (e) => {
@@ -240,7 +246,7 @@ export async function renderProfileView(container, session, onSignedOut) {
         workoutDays: String(fd.get('workoutDays') || '').trim(),
       },
     });
-    showToast('ترجیحات و روتین روزانه ذخیره شد.', 'success');
+    showToast('عالیه! ترجیحات و روتینت ذخیره شد.', 'success');
   });
 
   container.querySelector('#export-btn').addEventListener('click', async () => {
@@ -252,7 +258,7 @@ export async function renderProfileView(container, session, onSignedOut) {
     a.download = `diet-tracker-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('فایل پشتیبان دانلود شد.', 'success');
+    showToast('فایل پشتیبان آماده و دانلود شد!', 'success');
   });
 
   container.querySelector('#import-input').addEventListener('change', async (e) => {
@@ -261,16 +267,16 @@ export async function renderProfileView(container, session, onSignedOut) {
     try {
       const text = await file.text();
       await AuthService.importMyData(JSON.parse(text));
-      showToast('اطلاعات با موفقیت بازیابی شد.', 'success');
+      showToast('ایول! اطلاعاتت با موفقیت برگشت.', 'success');
       await renderProfileView(container, session, onSignedOut);
     } catch {
-      showToast('فایل پشتیبان معتبر نیست.', 'error');
+      showToast('اوه! این فایل پشتیبان سالم نیست.', 'error');
     }
   });
 
   container.querySelector('#logout-btn').addEventListener('click', async () => {
     await AuthService.signOut();
-    showToast('از حساب خود خارج شدید.');
+    showToast('فعلاً خداحافظ! هر وقت خواستی برگرد.');
     onSignedOut();
   });
 }

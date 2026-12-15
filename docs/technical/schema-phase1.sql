@@ -3,7 +3,9 @@
 
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  full_name TEXT NOT NULL,
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
+  username TEXT UNIQUE NOT NULL CHECK (char_length(username) >= 2),
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   gender TEXT CHECK (gender IN ('female', 'male', 'other')),
   birth_date DATE,

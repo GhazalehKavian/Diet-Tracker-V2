@@ -2,7 +2,7 @@ import { AuthService } from '../../services/auth-service.js';
 import { showToast } from '../base/app-toast.js';
 
 /**
- * Renders the Login / Sign Up component with instant feedback and clear validation.
+ * Renders the Login / Sign Up component with RTL fields and friendly Persian messaging.
  * @param {HTMLElement} container
  * @param {(session: object) => void} onAuthenticated
  */
@@ -14,16 +14,16 @@ export function renderAuthView(container, onAuthenticated) {
     container.innerHTML = `
       <div class="auth-wrapper">
         <section class="card">
-          <h2 class="card__title">${isLogin ? 'ورود به حساب کاربری' : 'ساخت حساب جدید'}</h2>
+          <h2 class="card__title">${isLogin ? 'خوش برگشتی!' : 'بیا حسابت رو بسازیم!'}</h2>
           <p class="card__subtitle">
             ${
               isLogin
-                ? 'برای مشاهده برنامه غذایی و ثبت وضعیت روزانه وارد شوید.'
-                : 'حساب اختصاصی خود را بسازید؛ اطلاعات شما کاملاً شخصی و مجزا نگه داشته می‌شود.'
+                ? 'نام کاربری و رمزت رو بزن تا بریم سراغ برنامه امروزت.'
+                : 'فقط این ۵ مورد رو پر کن تا دنیای رژیم اختصاصیت آماده بشه.'
             }
           </p>
 
-          <div class="tabs" role="tablist" aria-label="انتخاب نوع ورود">
+          <div class="tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
             <button type="button" class="tab-btn" role="tab" data-mode="login" aria-selected="${isLogin}">
               ورود
             </button>
@@ -37,26 +37,43 @@ export function renderAuthView(container, onAuthenticated) {
               isLogin
                 ? ''
                 : `
-              <label class="field">
-                <span class="field__label">نام و نام خانوادگی</span>
-                <input class="input" type="text" name="fullName" autocomplete="name" placeholder="مثلاً غزاله کاویان" required />
-              </label>
+              <div class="form-grid form-grid--two">
+                <label class="field">
+                  <span class="field__label">نام *</span>
+                  <input class="input" type="text" name="firstName" dir="rtl" autocomplete="given-name" placeholder="مثلاً نمونه" required />
+                </label>
+                <label class="field">
+                  <span class="field__label">نام خانوادگی *</span>
+                  <input class="input" type="text" name="lastName" dir="rtl" autocomplete="family-name" placeholder="مثلاً نمونه" required />
+                </label>
+              </div>
             `
             }
             <label class="field">
-              <span class="field__label">ایمیل</span>
-              <input class="input" type="email" name="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required />
+              <span class="field__label">نام کاربری *</span>
+              <input class="input" type="text" name="username" dir="rtl" autocomplete="username" minlength="2" placeholder="حداقل ۲ کاراکتر (مثلاً نمونه)" required />
             </label>
 
             <label class="field">
-              <span class="field__label">رمز عبور</span>
-              <input class="input" type="password" name="password" autocomplete="${isLogin ? 'current-password' : 'new-password'}" dir="ltr" placeholder="حداقل ۶ کاراکتر" required />
+              <span class="field__label">رمز عبور *</span>
+              <input class="input" type="password" name="password" dir="rtl" autocomplete="${isLogin ? 'current-password' : 'new-password'}" minlength="6" placeholder="حداقل ۶ کاراکتر" required />
             </label>
+
+            ${
+              isLogin
+                ? ''
+                : `
+              <label class="field">
+                <span class="field__label">تکرار رمز عبور *</span>
+                <input class="input" type="password" name="confirmPassword" dir="rtl" autocomplete="new-password" minlength="6" placeholder="دقیقاً همون رمز عبور بالا رو بنویس" required />
+              </label>
+            `
+            }
 
             <div id="auth-error" class="form-error" hidden></div>
 
             <button type="submit" class="btn btn--primary btn--full">
-              ${isLogin ? 'ورود به برنامه' : 'ساخت حساب و شروع'}
+              ${isLogin ? 'بزن بریم تو!' : 'ساخت حساب و شروع'}
             </button>
           </form>
         </section>
@@ -77,19 +94,24 @@ export function renderAuthView(container, onAuthenticated) {
       event.preventDefault();
       errorBox.hidden = true;
       const formData = new FormData(form);
-      const email = String(formData.get('email') || '');
+      const firstName = String(formData.get('firstName') || '');
+      const lastName = String(formData.get('lastName') || '');
+      const username = String(formData.get('username') || '');
       const password = String(formData.get('password') || '');
-      const fullName = String(formData.get('fullName') || '');
+      const confirmPassword = String(formData.get('confirmPassword') || '');
 
       try {
         const session = isLogin
-          ? await AuthService.signIn({ email, password })
-          : await AuthService.signUp({ fullName, email, password });
+          ? await AuthService.signIn({ username, password })
+          : await AuthService.signUp({ firstName, lastName, username, password, confirmPassword });
 
-        showToast(isLogin ? 'خوش آمدید!' : 'حساب شما با موفقیت ساخته شد.', 'success');
+        showToast(
+          isLogin ? 'ایول! با موفقیت وارد شدی.' : 'آفرین! حسابت با موفقیت ساخته شد.',
+          'success'
+        );
         onAuthenticated(session);
       } catch (err) {
-        errorBox.textContent = err.message || 'خطایی رخ داد. دوباره تلاش کنید.';
+        errorBox.textContent = err.message || 'یه مشکلی پیش اومد! دوباره تلاش کن.';
         errorBox.hidden = false;
       }
     });

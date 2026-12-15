@@ -37,21 +37,30 @@ export const AuthService = {
     return record?.value || null;
   },
 
-  async signUp({ fullName, email, password }) {
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanName = fullName.trim();
+  async signUp({ firstName, lastName, username, password, confirmPassword }) {
+    const cleanFirst = firstName.trim();
+    const cleanLast = lastName.trim();
+    const cleanUsername = username.trim().toLowerCase();
 
-    if (!cleanName) throw new Error('لطفاً نام و نام خانوادگی خود را وارد کنید.');
-    if (!cleanEmail || !cleanEmail.includes('@')) {
-      throw new Error('لطفاً یک ایمیل معتبر وارد کنید.');
+    if (!cleanFirst) {
+      throw new Error('اسمت رو ننوشتی! لطفاً نامت رو وارد کن.');
+    }
+    if (!cleanLast) {
+      throw new Error('نام خانوادگیت یادت رفت! لطفاً این قسمت رو هم پر کن.');
+    }
+    if (!cleanUsername || cleanUsername.length < 2) {
+      throw new Error('نام کاربری باید حداقل ۲ کاراکتر باشه تا بتونیم بشناسیمت!');
     }
     if (!password || password.length < 6) {
-      throw new Error('رمز عبور باید حداقل ۶ کاراکتر باشد.');
+      throw new Error('رمز عبورت کوتاهه! حداقل ۶ کاراکتر براش انتخاب کن.');
+    }
+    if (password !== confirmPassword) {
+      throw new Error('رمز عبور و تکرارش با هم یکی نیستن! یه بار دیگه چک کن.');
     }
 
     const existingUsers = await storage.getAllRecords('users');
-    if (existingUsers.some((u) => u.email === cleanEmail)) {
-      throw new Error('این ایمیل قبلاً ثبت شده است. لطفاً وارد شوید.');
+    if (existingUsers.some((u) => u.username === cleanUsername)) {
+      throw new Error('ای وای! این نام کاربری قبلاً انتخاب شده. یه نام کاربری دیگه انتخاب کن.');
     }
 
     const salt = generateSalt();
@@ -61,7 +70,7 @@ export const AuthService = {
 
     const user = {
       id: userId,
-      email: cleanEmail,
+      username: cleanUsername,
       role: 'user',
       salt,
       passwordHash,
@@ -70,7 +79,10 @@ export const AuthService = {
 
     const profile = {
       userId,
-      fullName: cleanName,
+      firstName: cleanFirst,
+      lastName: cleanLast,
+      fullName: `${cleanFirst} ${cleanLast}`,
+      username: cleanUsername,
       role: 'user',
       gender: '',
       birthDate: '',
@@ -103,32 +115,32 @@ export const AuthService = {
     await storage.enqueueSync({ table: 'profiles', action: 'upsert', userId });
     await storage.putRecord('meta', {
       key: SESSION_KEY,
-      value: { userId, email: cleanEmail, role: 'user', loggedInAt: now },
+      value: { userId, username: cleanUsername, role: 'user', loggedInAt: now },
     });
 
-    return { userId, email: cleanEmail, role: 'user' };
+    return { userId, username: cleanUsername, role: 'user' };
   },
 
-  async signIn({ email, password }) {
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail || !password) {
-      throw new Error('لطفاً ایمیل و رمز عبور را وارد کنید.');
+  async signIn({ username, password }) {
+    const cleanUsername = username.trim().toLowerCase();
+    if (!cleanUsername || !password) {
+      throw new Error('نام کاربری و رمز عبورت رو وارد کن تا بریم تو!');
     }
 
     const users = await storage.getAllRecords('users');
-    const user = users.find((u) => u.email === cleanEmail);
+    const user = users.find((u) => u.username === cleanUsername);
     if (!user) {
-      throw new Error('حسابی با این ایمیل پیدا نشد.');
+      throw new Error('حسابی با این نام کاربری پیدا نشد! مطمئنی درست نوشتی؟');
     }
 
     const hash = await sha256Hex(`${user.salt}:${password}`);
     if (hash !== user.passwordHash) {
-      throw new Error('رمز عبور اشتباه است.');
+      throw new Error('رمز عبورت اشتباهه! دوباره امتحان کن.');
     }
 
     const session = {
       userId: user.id,
-      email: user.email,
+      username: user.username,
       role: user.role,
       loggedInAt: new Date().toISOString(),
     };
@@ -142,19 +154,25 @@ export const AuthService = {
 
   async getMyProfile() {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
     return storage.getRecord('profiles', session.userId);
   },
 
   async updateMyProfile(updates) {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
 
     const existing = await storage.getRecord('profiles', session.userId);
+    const nextFirst = updates.firstName ?? existing?.firstName ?? '';
+    const nextLast = updates.lastName ?? existing?.lastName ?? '';
     const next = {
       ...existing,
       ...updates,
+      firstName: nextFirst,
+      lastName: nextLast,
+      fullName: `${nextFirst} ${nextLast}`.trim(),
       userId: session.userId,
+      username: session.username,
       role: session.role,
       updatedAt: new Date().toISOString(),
     };
@@ -165,13 +183,13 @@ export const AuthService = {
 
   async getMyPreferences() {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
     return storage.getRecord('preferences', session.userId);
   },
 
   async updateMyPreferences(updates) {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
 
     const existing = await storage.getRecord('preferences', session.userId);
     const next = {
@@ -187,15 +205,15 @@ export const AuthService = {
 
   async exportMyData() {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
     const [profile, preferences] = await Promise.all([
       this.getMyProfile(),
       this.getMyPreferences(),
     ]);
     return {
       exportedAt: new Date().toISOString(),
-      version: '0.2.0',
-      email: session.email,
+      version: '0.2.1',
+      username: session.username,
       profile,
       preferences,
     };
@@ -203,9 +221,9 @@ export const AuthService = {
 
   async importMyData(payload) {
     const session = await this.getCurrentSession();
-    if (!session) throw new Error('نشست کاربری فعال نیست.');
+    if (!session) throw new Error('نشست کاربری فعال نیست؛ دوباره وارد شو.');
     if (!payload || typeof payload !== 'object') {
-      throw new Error('فایل پشتیبان معتبر نیست.');
+      throw new Error('فایل پشتیبان معتبر نیست!');
     }
     if (payload.profile) {
       await this.updateMyProfile(payload.profile);
