@@ -349,14 +349,14 @@ export async function renderProfileView(container, session, onSignedOut) {
   mountJalaliDatePicker(container.querySelector('#birth-date-picker'), {
     name: 'birthDate',
     value: profile?.birthDate || '',
-    placeholder: 'روز/ماه/سال (نمونه: 15/06/1375)',
+    placeholder: 'روز/ماه/سال',
     maxToday: true,
   });
 
   mountJalaliDatePicker(container.querySelector('#diet-start-date-picker'), {
     name: 'dietStartDate',
     value: profile?.dietStartDate || '',
-    placeholder: 'روز/ماه/سال (نمونه: 01/10/1405)',
+    placeholder: 'روز/ماه/سال',
     maxToday: false,
   });
 

@@ -15,7 +15,7 @@ import { showToast } from './app-toast.js';
  */
 export function mountJalaliDatePicker(
   container,
-  { name, value = '', placeholder = 'روز/ماه/سال (نمونه: 15/06/1375)', maxToday = false }
+  { name, value = '', placeholder = 'روز/ماه/سال', maxToday = false }
 ) {
   const today = getTodayJalali();
   let selected = parseJalaliDMY(value);
