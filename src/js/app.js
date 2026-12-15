@@ -49,6 +49,10 @@ async function registerServiceWorker() {
       updateViaCache: 'none',
     });
     await registration.update();
+
+    // Check for new versions when tab regains focus or periodically while open
+    window.addEventListener('focus', () => registration.update());
+    window.setInterval(() => registration.update(), 5000);
   } catch (error) {
     console.warn('Service worker registration skipped:', error);
   }
