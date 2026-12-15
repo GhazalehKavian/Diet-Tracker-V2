@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-tracker-v0.2.3';
+const CACHE_NAME = 'diet-tracker-v0.2.4';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -35,13 +35,22 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-first when online so new versions apply automatically without Ctrl+F5;
+// falls back to cache seamlessly when offline.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).catch(() => caches.match('./index.html'));
-    })
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.ok) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return networkResponse;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+      )
   );
 });
