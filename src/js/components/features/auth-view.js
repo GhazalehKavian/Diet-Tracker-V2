@@ -27,21 +27,22 @@ export async function renderAuthView(container, onAuthenticated) {
     container.innerHTML = `
       <div class="auth-wrapper">
         <section class="card">
-          <h2 class="card__title">${isLogin ? 'خوش برگشتی!' : 'بیا حسابت رو بسازیم!'}</h2>
+          <span class="fun-pill">🥗 رفیق خوش‌اخلاق رژیم تو</span>
+          <h2 class="card__title">${isLogin ? 'خوش برگشتی رفیق! 👋' : 'بیا با هم شروع کنیم! ✨'}</h2>
           <p class="card__subtitle">
             ${
               isLogin
-                ? 'نام کاربری و رمزت رو بزن تا بریم سراغ برنامه امروزت.'
-                : 'فقط این ۵ مورد رو پر کن تا دنیای رژیم اختصاصیت آماده بشه.'
+                ? 'نام کاربری و رمزت رو بزن تا ببینیم امروز چی برات داریم.'
+                : 'فقط این ۵ تا رو پر کن تا برنامه بانمک رژیمت آماده بشه.'
             }
           </p>
 
           <div class="tabs" role="tablist" aria-label="انتخاب ورود یا ثبت‌نام">
             <button type="button" class="tab-btn" role="tab" data-mode="login" aria-selected="${isLogin}">
-              ورود
+              ورود 👋
             </button>
             <button type="button" class="tab-btn" role="tab" data-mode="signup" aria-selected="${!isLogin}">
-              ثبت‌نام
+              ثبت‌نام ✨
             </button>
           </div>
 
@@ -91,7 +92,7 @@ export async function renderAuthView(container, onAuthenticated) {
             <div id="auth-error" class="form-error" hidden></div>
 
             <button type="submit" class="btn btn--primary btn--full">
-              ${isLogin ? 'بزن بریم تو!' : 'ساخت حساب و شروع'}
+              ${isLogin ? 'بزن بریم تو! 🚀' : 'ساخت حساب و شروع 🎉'}
             </button>
           </form>
         </section>
