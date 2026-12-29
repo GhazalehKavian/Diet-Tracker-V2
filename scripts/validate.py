@@ -46,6 +46,7 @@ REQUIRED_PATHS = [
     "src/js/components/features/profile-view.js",
     "src/assets/icons/icon.svg",
     "src/assets/icons/main-emblem.png",
+    "src/assets/icons/main-emblem-animated.webp",
 ]
 
 SECRET_PATTERNS = [

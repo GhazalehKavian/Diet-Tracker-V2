@@ -3,22 +3,12 @@
  */
 export const DietIcons = {
   /**
-   * Canonical MAIN_SYSTEM_DIET_HEALTH_TRACKER emblem using the transparent 1:1 illustration asset.
+   * Canonical MAIN_SYSTEM_DIET_HEALTH_TRACKER emblem using the user's exact static PNG or animated WebP.
    * @param {{ animated?: boolean, className?: string }} [opts]
    */
   mainEmblem: ({ animated = false, className = '' } = {}) => {
-    if (!animated) {
-      return `<img class="diet-icon diet-icon--emblem ${className}" src="./assets/icons/main-emblem.png" alt="" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه" />`;
-    }
-    return `
-      <span class="emblem-stage ${className}" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه">
-        <img class="emblem-stage__img" src="./assets/icons/main-emblem.png" alt="نشان سامانه" />
-        <span class="emblem-stage__heart emblem-stage__heart--1">💗</span>
-        <span class="emblem-stage__heart emblem-stage__heart--2">💖</span>
-        <span class="emblem-stage__sparkle emblem-stage__sparkle--1">✦</span>
-        <span class="emblem-stage__sparkle emblem-stage__sparkle--2">✦</span>
-      </span>
-    `;
+    const src = animated ? './assets/icons/main-emblem-animated.webp' : './assets/icons/main-emblem.png';
+    return `<img class="diet-icon diet-icon--emblem ${className}" src="${src}" alt="نشان سامانه" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه" />`;
   },
 
   apple: () => `
