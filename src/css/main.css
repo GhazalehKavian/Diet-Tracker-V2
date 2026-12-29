@@ -1018,6 +1018,7 @@ body {
 
 .jdate__input {
   padding-left: 2.5rem;
+  text-align: right;
 }
 
 .jdate__trigger {

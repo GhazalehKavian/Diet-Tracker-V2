@@ -156,17 +156,19 @@ export function toPersianDigits(value) {
 export function formatJalaliDMY(jy, jm, jd) {
   const dd = String(jd).padStart(2, '0');
   const mm = String(jm).padStart(2, '0');
-  return `${dd}/${mm}/${jy}`;
+  return `${jy}/${mm}/${dd}`;
 }
 
 export function parseJalaliDMY(value) {
   const clean = normalizeDigits(value).trim();
-  const match = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const ymd = clean.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+  const dmy = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const match = ymd || dmy;
   if (!match) return null;
 
-  const jd = Number(match[1]);
+  const jy = Number(ymd ? match[1] : match[3]);
   const jm = Number(match[2]);
-  const jy = Number(match[3]);
+  const jd = Number(ymd ? match[3] : match[1]);
   if (jy < 1200 || jy > 1550 || jm < 1 || jm > 12) return null;
   if (jd < 1 || jd > jalaaliMonthLength(jy, jm)) return null;
 

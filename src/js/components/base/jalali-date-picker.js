@@ -159,7 +159,7 @@ export function mountJalaliDatePicker(
     }
     const parsed = parseJalaliDMY(raw);
     if (!parsed) {
-      showToast('فرمت تاریخ باید روز/ماه/سال باشه (نمونه: 15/06/1375)', 'error');
+      showToast('فرمت تاریخ باید به شکل سال/ماه/روز باشه (نمونه: 1375/06/15)', 'error');
       input.value = selected ? formatJalaliDMY(selected.jy, selected.jm, selected.jd) : '';
       return;
     }
