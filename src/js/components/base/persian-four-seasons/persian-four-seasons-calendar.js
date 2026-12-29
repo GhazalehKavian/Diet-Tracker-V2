@@ -355,8 +355,13 @@ export class PersianCalendarComponent {
   _render() {
     if (!this.popover) return;
     const baseTheme = MONTH_THEMES[this.viewMonth];
-    const activeTarget = this.selected || { jy: this.viewYear, jm: this.viewMonth, jd: 15 };
-    const occasion = SpecialOccasions.detect(activeTarget.jy, activeTarget.jm, activeTarget.jd);
+    const selectedInView = Boolean(
+      this.selected && this.selected.jy === this.viewYear && this.selected.jm === this.viewMonth
+    );
+    const activeTarget = selectedInView ? this.selected : { jy: this.viewYear, jm: this.viewMonth, jd: 15 };
+    const occasion = selectedInView
+      ? SpecialOccasions.detect(activeTarget.jy, activeTarget.jm, activeTarget.jd)
+      : null;
     const activeTheme = occasion ? { ...baseTheme, ...occasion.themeOverride } : baseTheme;
 
     this._applyTheme(activeTheme);
