@@ -4,7 +4,7 @@ import { renderProfileView } from './components/features/profile-view.js';
 import { showToast } from './components/base/app-toast.js';
 
 const THEME_KEY = 'diet_v2_theme';
-const RUNNING_VERSION = '0.2.41';
+const RUNNING_VERSION = '0.2.42';
 let isRefreshing = false;
 
 /**
