@@ -49,9 +49,29 @@ export async function renderProfileView(container, session, onSignedOut) {
   };
 
   container.innerHTML = `
-    <div class="profile-layout">
-      <!-- Card 1: Personal Info & Diet Goal -->
-      <section class="card">
+    <div class="profile-shell">
+      <nav class="profile-nav" aria-label="دسترسی سریع بخش‌های پروفایل">
+        <button type="button" class="profile-nav__item is-active" data-target="card-personal">
+          <span class="profile-nav__num">۱</span>
+          <span>پروفایل و اطلاعات شخصی</span>
+        </button>
+        <button type="button" class="profile-nav__item" data-target="card-preferences">
+          <span class="profile-nav__num">۲</span>
+          <span>علایق، حساسیت‌ها و داروها</span>
+        </button>
+        <button type="button" class="profile-nav__item" data-target="card-routine">
+          <span class="profile-nav__num">۳</span>
+          <span>روتین روزانه و برنامه ورزش</span>
+        </button>
+        <button type="button" class="profile-nav__item" data-target="card-backup">
+          <span class="profile-nav__num">۴</span>
+          <span>وضعیت ذخیره‌سازی و پشتیبان</span>
+        </button>
+      </nav>
+
+      <div class="profile-layout">
+        <!-- Card 1: Personal Info & Diet Goal -->
+        <section class="card" id="card-personal">
         <h2 class="card__title">پروفایل و اطلاعات شخصی</h2>
         <p class="card__subtitle">اطلاعات این بخش فقط برای حساب <strong>${escapeHtml(session.username)}</strong> نگه داشته می‌شه.</p>
 
@@ -128,7 +148,7 @@ export async function renderProfileView(container, session, onSignedOut) {
       </section>
 
       <!-- Card 2: Likes, Dislikes, Allergies & Medications -->
-      <section class="card">
+      <section class="card" id="card-preferences">
         <h2 class="card__title">علایق، حساسیت‌ها و داروها</h2>
         <p class="card__subtitle">این اطلاعات کمک می‌کنه برنامه دقیقاً مطابق سلیقه و وضعیت بدنی تو باشه.</p>
 
@@ -145,7 +165,7 @@ export async function renderProfileView(container, session, onSignedOut) {
       </section>
 
       <!-- Card 3: Daily Routine, Eating Window & Workout Schedule -->
-      <section class="card">
+      <section class="card" id="card-routine">
         <h2 class="card__title">روتین روزانه و برنامه ورزش</h2>
         <p class="card__subtitle">ساعت‌های خواب، بازه خوردن و روزهای ورزش خودت رو مشخص کن.</p>
 
@@ -209,7 +229,7 @@ export async function renderProfileView(container, session, onSignedOut) {
       </section>
 
       <!-- Card 4: Storage Status, Backup & Project Memory -->
-      <section class="card">
+      <section class="card" id="card-backup">
         <h2 class="card__title">وضعیت ذخیره‌سازی و پشتیبان</h2>
         <p class="card__subtitle">
           حالت فعلی: <strong>${storageMode === 'indexeddb-offline' ? 'آفلاین محلی (IndexedDB)' : 'حافظه محلی'}</strong>
@@ -225,8 +245,23 @@ export async function renderProfileView(container, session, onSignedOut) {
           <button type="button" id="download-memory-btn" class="btn btn--secondary">دانلود memory.md</button>
         </div>
       </section>
+      </div>
     </div>
   `;
+
+  const navItems = container.querySelectorAll('.profile-nav__item');
+  navItems.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      navItems.forEach((item) => item.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const targetCard = container.querySelector(`#${btn.dataset.target}`);
+      if (!targetCard) return;
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      targetCard.classList.add('is-highlighted');
+      window.setTimeout(() => targetCard.classList.remove('is-highlighted'), 1200);
+    });
+  });
 
   function renderChipField(key, label, placeholder) {
     return `
