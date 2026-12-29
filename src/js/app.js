@@ -5,7 +5,7 @@ import { showToast } from './components/base/app-toast.js';
 import { DietIcons } from './components/base/diet-icons.js';
 
 const THEME_KEY = 'diet_v2_theme';
-const RUNNING_VERSION = '0.2.45';
+const RUNNING_VERSION = '0.2.46';
 let isRefreshing = false;
 
 /**
@@ -148,16 +148,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 function openEmblemPreview() {
+  if (document.getElementById('emblem-preview-modal')) return;
   const backdrop = document.createElement('div');
+  backdrop.id = 'emblem-preview-modal';
   backdrop.className = 'modal-backdrop';
   backdrop.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-label="نمایش بزرگ لوگوی سامانه" style="max-width: 420px;">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="نمایش بزرگ لوگوی سامانه" style="max-width: 720px;">
       <div class="modal__header">
         <strong>نشان سامانه Diet Tracker V2</strong>
         <button type="button" class="btn btn--secondary" data-close-modal>بستن</button>
       </div>
       <div class="modal__body emblem-preview-box">
-        ${DietIcons.mainEmblem({ animated: true, className: 'emblem-preview-stage' })}
+        ${DietIcons.mainEmblem({ animated: true, className: 'emblem-preview-stage', previewable: false })}
       </div>
     </div>
   `;

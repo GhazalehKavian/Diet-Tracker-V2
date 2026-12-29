@@ -4,11 +4,14 @@
 export const DietIcons = {
   /**
    * Canonical MAIN_SYSTEM_DIET_HEALTH_TRACKER emblem using the user's exact static PNG or animated WebP.
-   * @param {{ animated?: boolean, className?: string }} [opts]
+   * @param {{ animated?: boolean, className?: string, previewable?: boolean }} [opts]
    */
-  mainEmblem: ({ animated = false, className = '' } = {}) => {
+  mainEmblem: ({ animated = false, className = '', previewable = true } = {}) => {
     const src = animated ? './assets/icons/main-emblem-animated.webp' : './assets/icons/main-emblem.png';
-    return `<img class="diet-icon diet-icon--emblem ${className}" src="${src}" alt="نشان سامانه" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه" />`;
+    const previewAttrs = previewable
+      ? 'data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه"'
+      : '';
+    return `<img class="diet-icon diet-icon--emblem ${className}" src="${src}" alt="نشان سامانه" ${previewAttrs} />`;
   },
 
   apple: () => `
