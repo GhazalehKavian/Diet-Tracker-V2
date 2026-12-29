@@ -38,7 +38,7 @@ export function mountPersianTimePicker(container, { name, id = '', value = '', p
         placeholder="${toPersianDigits(placeholder)}"
         autocomplete="off"
       />
-      <button type="button" class="jdate__trigger" aria-label="انتخاب ساعت">${DietIcons.clock()}</button>
+      <button type="button" class="jdate__trigger" aria-label="انتخاب ساعت">${DietIcons.clock({ animated: false })}</button>
     </div>
     <div class="ptime__popover" hidden>
       <div class="ptime__steppers" dir="ltr">
