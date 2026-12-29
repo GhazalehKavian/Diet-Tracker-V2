@@ -116,6 +116,13 @@ body {
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.card__footer-action {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 .fun-pill {
@@ -1830,8 +1837,11 @@ body {
     padding: 2rem;
   }
   .profile-layout {
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .profile-layout > .card {
+    height: 100%;
   }
 }
 

@@ -50,11 +50,12 @@ export async function renderProfileView(container, session, onSignedOut) {
 
   container.innerHTML = `
     <div class="profile-layout">
+      <!-- Card 1: Personal Info & Diet Goal -->
       <section class="card">
         <h2 class="card__title">پروفایل و اطلاعات شخصی</h2>
-        <p class="card__subtitle">اطلاعات این صفحه فقط برای حساب <strong>${escapeHtml(session.username)}</strong> نگه داشته می‌شه.</p>
+        <p class="card__subtitle">اطلاعات این بخش فقط برای حساب <strong>${escapeHtml(session.username)}</strong> نگه داشته می‌شه.</p>
 
-        <form id="profile-form" class="form-grid">
+        <form id="profile-form" class="form-grid" style="flex: 1;">
           <div class="form-grid form-grid--two">
             <label class="field">
               <span class="field__label">نام</span>
@@ -120,96 +121,110 @@ export async function renderProfileView(container, session, onSignedOut) {
             <textarea class="textarea" name="goalNotes" rows="2" placeholder="مثلاً می‌خوام بدون استرس وعده‌هام رو منظم دنبال کنم...">${escapeHtml(profile?.goalNotes)}</textarea>
           </label>
 
-          <button type="submit" class="btn btn--primary">ذخیره پروفایل</button>
+          <div class="card__footer-action">
+            <button type="submit" class="btn btn--primary btn--full">ذخیره پروفایل</button>
+          </div>
         </form>
       </section>
 
-      <div class="form-grid">
-        <section class="card">
-          <h2 class="card__title">علایق، حساسیت‌ها و روتین روزانه</h2>
-          <p class="card__subtitle">این اطلاعات کمک می‌کنه برنامه دقیقاً مطابق سلیقه و زمان‌بندی تو باشه.</p>
+      <!-- Card 2: Likes, Dislikes, Allergies & Medications -->
+      <section class="card">
+        <h2 class="card__title">علایق، حساسیت‌ها و داروها</h2>
+        <p class="card__subtitle">این اطلاعات کمک می‌کنه برنامه دقیقاً مطابق سلیقه و وضعیت بدنی تو باشه.</p>
 
-          <div class="form-grid">
-            ${renderChipField('likes', 'غذاهای مورد علاقه', 'نمونه: ماهی، آووکادو')}
-            ${renderChipField('dislikes', 'غذاهایی که دوست ندارم', 'نمونه: کرفس، بامیه')}
-            ${renderChipField('allergies', 'حساسیت‌ها و آلرژی‌ها', 'نمونه: لاکتوز، بادام‌زمینی')}
-            ${renderChipField('medications', 'داروها یا مکمل‌ها', 'نمونه: ویتامین D، آهن')}
-          </div>
+        <div class="form-grid" style="flex: 1;">
+          ${renderChipField('likes', 'غذاهای مورد علاقه', 'نمونه: ماهی، آووکادو')}
+          ${renderChipField('dislikes', 'غذاهایی که دوست ندارم', 'نمونه: کرفس، بامیه')}
+          ${renderChipField('allergies', 'حساسیت‌ها و آلرژی‌ها', 'نمونه: لاکتوز، بادام‌زمینی')}
+          ${renderChipField('medications', 'داروها یا مکمل‌ها', 'نمونه: ویتامین D، آهن')}
+        </div>
 
-          <form id="routine-form" class="form-grid" style="margin-top: 1.25rem;">
-            <div class="form-grid form-grid--two">
-              <div class="field">
-                <span class="field__label">ساعت بیداری</span>
-                <div id="wake-time-picker"></div>
-              </div>
-              <div class="field">
-                <span class="field__label">ساعت خواب</span>
-                <div id="sleep-time-picker"></div>
-              </div>
-            </div>
+        <div class="card__footer-action">
+          <button type="button" id="save-prefs-btn" class="btn btn--primary btn--full">ذخیره علایق و حساسیت‌ها</button>
+        </div>
+      </section>
 
-            <div class="form-grid form-grid--two">
-              <div class="field">
-                <span class="field__label">شروع بازه مجاز خوردن</span>
-                <div id="eating-start-picker"></div>
-                <span class="field__hint">مثلاً ۱۰:۰۰ صبح (اختیاری)</span>
-              </div>
-              <div class="field">
-                <span class="field__label">پایان بازه مجاز خوردن</span>
-                <div id="eating-end-picker"></div>
-                <span class="field__hint">مثلاً ۱۸:۰۰ عصر (اختیاری)</span>
-              </div>
-            </div>
+      <!-- Card 3: Daily Routine, Eating Window & Workout Schedule -->
+      <section class="card">
+        <h2 class="card__title">روتین روزانه و برنامه ورزش</h2>
+        <p class="card__subtitle">ساعت‌های خواب، بازه خوردن و روزهای ورزش خودت رو مشخص کن.</p>
 
+        <form id="routine-form" class="form-grid" style="flex: 1;">
+          <div class="form-grid form-grid--two">
             <div class="field">
-              <span class="field__label">برنامه انتخابی روزها و ساعت ورزش</span>
-              <div class="workout-box">
-                <div class="weekday-picker" id="weekday-picker">
-                  ${WEEKDAYS.map(
-                    (day) => `
-                    <button type="button" class="weekday-btn" data-day="${day}" aria-pressed="false">${day}</button>
-                  `
-                  ).join('')}
-                </div>
-                <div class="form-grid form-grid--two">
-                  <div class="field">
-                    <span class="field__label">از ساعت</span>
-                    <div id="workout-start-picker"></div>
-                  </div>
-                  <div class="field">
-                    <span class="field__label">تا ساعت</span>
-                    <div id="workout-end-picker"></div>
-                  </div>
-                </div>
-                <div class="chip-input-row">
-                  <input class="input" type="text" id="workout-activity" dir="rtl" placeholder="نوع ورزش (نمونه: یوگا، پیاده‌روی)" />
-                  <button type="button" class="btn btn--secondary" id="add-workout-btn">افزودن</button>
-                </div>
-                <div class="workout-list" id="workout-list"></div>
-              </div>
+              <span class="field__label">ساعت بیداری</span>
+              <div id="wake-time-picker"></div>
             </div>
-
-            <button type="submit" class="btn btn--primary">ذخیره ترجیحات و روتین</button>
-          </form>
-        </section>
-
-        <section class="card">
-          <h2 class="card__title">وضعیت ذخیره‌سازی و پشتیبان</h2>
-          <p class="card__subtitle">
-            حالت فعلی: <strong>${storageMode === 'indexeddb-offline' ? 'آفلاین محلی (IndexedDB)' : 'حافظه محلی'}</strong>
-            · در صف همگام‌سازی: <strong>${pendingSync}</strong>
-          </p>
-          <div class="section-actions">
-            <button type="button" id="export-btn" class="btn btn--secondary">خروجی فایل پشتیبان (JSON)</button>
-            <label class="btn btn--secondary" style="cursor: pointer;">
-              بازیابی از فایل (JSON)
-              <input type="file" id="import-input" accept="application/json" hidden />
-            </label>
-            <button type="button" id="view-memory-btn" class="btn btn--secondary">مشاهده memory.md</button>
-            <button type="button" id="download-memory-btn" class="btn btn--secondary">دانلود memory.md</button>
+            <div class="field">
+              <span class="field__label">ساعت خواب</span>
+              <div id="sleep-time-picker"></div>
+            </div>
           </div>
-        </section>
-      </div>
+
+          <div class="form-grid form-grid--two">
+            <div class="field">
+              <span class="field__label">شروع بازه مجاز خوردن</span>
+              <div id="eating-start-picker"></div>
+              <span class="field__hint">مثلاً ۱۰:۰۰ صبح (اختیاری)</span>
+            </div>
+            <div class="field">
+              <span class="field__label">پایان بازه مجاز خوردن</span>
+              <div id="eating-end-picker"></div>
+              <span class="field__hint">مثلاً ۱۸:۰۰ عصر (اختیاری)</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">برنامه انتخابی روزها و ساعت ورزش</span>
+            <div class="workout-box">
+              <div class="weekday-picker" id="weekday-picker">
+                ${WEEKDAYS.map(
+                  (day) => `
+                  <button type="button" class="weekday-btn" data-day="${day}" aria-pressed="false">${day}</button>
+                `
+                ).join('')}
+              </div>
+              <div class="form-grid form-grid--two">
+                <div class="field">
+                  <span class="field__label">از ساعت</span>
+                  <div id="workout-start-picker"></div>
+                </div>
+                <div class="field">
+                  <span class="field__label">تا ساعت</span>
+                  <div id="workout-end-picker"></div>
+                </div>
+              </div>
+              <div class="chip-input-row">
+                <input class="input" type="text" id="workout-activity" dir="rtl" placeholder="نوع ورزش (نمونه: یوگا، پیاده‌روی)" />
+                <button type="button" class="btn btn--secondary" id="add-workout-btn">افزودن</button>
+              </div>
+              <div class="workout-list" id="workout-list"></div>
+            </div>
+          </div>
+
+          <div class="card__footer-action">
+            <button type="submit" class="btn btn--primary btn--full">ذخیره روتین و ورزش</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Card 4: Storage Status, Backup & Project Memory -->
+      <section class="card">
+        <h2 class="card__title">وضعیت ذخیره‌سازی و پشتیبان</h2>
+        <p class="card__subtitle">
+          حالت فعلی: <strong>${storageMode === 'indexeddb-offline' ? 'آفلاین محلی (IndexedDB)' : 'حافظه محلی'}</strong>
+          · در صف همگام‌سازی: <strong>${pendingSync}</strong>
+        </p>
+        <div class="section-actions card__footer-action">
+          <button type="button" id="export-btn" class="btn btn--secondary">خروجی فایل پشتیبان (JSON)</button>
+          <label class="btn btn--secondary" style="cursor: pointer;">
+            بازیابی از فایل (JSON)
+            <input type="file" id="import-input" accept="application/json" hidden />
+          </label>
+          <button type="button" id="view-memory-btn" class="btn btn--secondary">مشاهده memory.md</button>
+          <button type="button" id="download-memory-btn" class="btn btn--secondary">دانلود memory.md</button>
+        </div>
+      </section>
     </div>
   `;
 
@@ -425,6 +440,16 @@ export async function renderProfileView(container, session, onSignedOut) {
     showToast('دمت گرم! پروفایلت ذخیره شد.', 'success');
   });
 
+  container.querySelector('#save-prefs-btn').addEventListener('click', async () => {
+    await AuthService.updateMyPreferences({
+      likes: state.likes,
+      dislikes: state.dislikes,
+      allergies: state.allergies,
+      medications: state.medications,
+    });
+    showToast('عالیه! علایق و حساسیت‌هات ذخیره شد.', 'success');
+  });
+
   container.querySelector('#routine-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -441,7 +466,7 @@ export async function renderProfileView(container, session, onSignedOut) {
         workoutSchedules: state.workoutSchedules,
       },
     });
-    showToast('عالیه! ترجیحات و روتینت ذخیره شد.', 'success');
+    showToast('عالیه! روتین روزانه و برنامه ورزشت ذخیره شد.', 'success');
   });
 
   container.querySelector('#export-btn').addEventListener('click', async () => {
