@@ -413,7 +413,7 @@ export async function renderProfileView(container, session, onSignedOut) {
     maxToday: true,
   });
 
-  mountJalaliDatePicker(container.querySelector('#diet-start-date-picker'), {
+  mountPersianFourSeasonsCalendar(container.querySelector('#diet-start-date-picker'), {
     name: 'dietStartDate',
     value: profile?.dietStartDate || '',
     placeholder: 'روز/ماه/سال',

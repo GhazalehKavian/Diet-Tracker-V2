@@ -137,7 +137,7 @@ export const MONTH_THEMES = {
     name: 'اسفند',
     season: 'زمستان',
     effect: 'sprout',
-    effectLabel: 'جوانه‌های بهاری',
+    effectLabel: 'برف ملایم و جوانه‌های بهاری',
     isDark: false,
     bg1: '#e0f2fe', bg2: '#dcfce7',
     surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.88)',
@@ -159,31 +159,24 @@ export function getChaharshanbeSuriDay(jy) {
 
 export class SpecialOccasions {
   static haftSinItems = {
-    1: { title: 'نوروز • روز اول', desc: 'سیب و سنبل بهاری', emoji: '🍎', item: 'apple_hyacinth' },
-    2: { title: 'نوروز • روز دوم', desc: 'سماق و گل یاس', emoji: '🌺', item: 'sumac_jasmine' },
-    3: { title: 'نوروز • روز سوم', desc: 'سمنو و گل مریم', emoji: '🥣', item: 'samanu_maryam' },
-    4: { title: 'نوروز • روز چهارم', desc: 'سنجد شیرین', emoji: '🌰', item: 'senjed' },
-    5: { title: 'نوروز • روز پنجم', desc: 'سبزه تازه بهاری', emoji: '🌱', item: 'sabzeh' },
-    6: {
-      title: 'نوروز • روز ششم',
-      desc: 'سکه‌های طلایی برکت',
-      emoji: '🪙',
-      item: 'coin',
-      iconHtml: '<svg style="width:24px;height:24px" viewBox="0 0 24 24" fill="none"><circle cx="9.5" cy="13.5" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/><circle cx="14.5" cy="10.5" r="6" fill="#fde047" stroke="#b45309" stroke-width="1.6"/><circle cx="14.5" cy="10.5" r="3.4" stroke="#ca8a04" stroke-width="1.2"/></svg>',
+    1: {
+      title: 'نوروز • روز اول',
+      desc: 'سفره هفت‌سین کامل با دو شمع روشن، آینه و دیوان حافظ',
+      emoji: '🕯️',
+      item: 'haftsin_full',
+      iconHtml: '<svg style="width:24px;height:24px" viewBox="0 0 24 24" fill="none"><rect x="2" y="15" width="20" height="5" rx="2" fill="#0d9488"/><ellipse cx="12" cy="14" rx="4.5" ry="2.2" fill="#22c55e"/><rect x="5" y="10" width="2.2" height="6" rx="1" fill="#dc2626"/><rect x="16.8" y="10" width="2.2" height="6" rx="1" fill="#dc2626"/><ellipse cx="6.1" cy="8.2" rx="1.2" ry="1.8" fill="#facc15"/><ellipse cx="17.9" cy="8.2" rx="1.2" ry="1.8" fill="#facc15"/><ellipse cx="12" cy="8" rx="3" ry="3.8" fill="#bae6fd" stroke="#d97706" stroke-width="1.2"/></svg>',
     },
-    7: { title: 'نوروز • روز هفتم', desc: 'سرکه قرمز سنتی', emoji: '🍷', item: 'vinegar' },
-    8: { title: 'نوروز • روز هشتم', desc: 'سیر سپید سلامتی', emoji: '🧄', item: 'garlic' },
-    9: { title: 'نوروز • روز نهم', desc: 'آینه روشنایی', emoji: '🪞', item: 'mirror' },
-    10: { title: 'نوروز • روز دهم', desc: 'تخم‌مرغ‌های رنگی‌رنگی هفت‌سین', emoji: '🥚', item: 'colored_eggs' },
-    11: { title: 'نوروز • روز یازدهم', desc: 'ماهی قرمز تنگ بلور', emoji: '🐠', item: 'goldfish' },
-    12: { title: 'نوروز • روز دوازدهم', desc: 'شمع و گل روشنایی', emoji: '🕯️', item: 'candle_flower' },
+    2: { title: 'نوروز • روز دوم', desc: 'سکه، آینه، تخم‌مرغ‌های رنگی و گل یاس صورتی', emoji: '🪙', item: 'day2_combo' },
+    3: { title: 'نوروز • روز سوم', desc: 'سیب سرخ، گلدان سنبل و سرکه قرمز', emoji: '🍎', item: 'day3_combo' },
+    4: { title: 'نوروز • روز چهارم', desc: 'سمنو، گل مریم، سنجد و سبزه تازه', emoji: '🌱', item: 'day4_combo' },
   };
 
   static detect(jy, jm, jd) {
     const g = JalaliUtils.toGregorian(jy, jm, jd);
 
-    if (jm === 1 && jd >= 1 && jd <= 12) {
+    if (jm === 1 && jd >= 1 && jd <= 4) {
       const hs = this.haftSinItems[jd];
+      const isDay1 = jd === 1;
       return {
         id: 'nowruz',
         subItem: hs.item,
@@ -192,11 +185,20 @@ export class SpecialOccasions {
         emoji: hs.emoji,
         iconHtml: hs.iconHtml || null,
         effect: 'nowruz',
-        themeOverride: {
-          bg1: '#ecfdf5', bg2: '#fce7f3',
-          accent: '#10b981', accent2: '#ec4899',
-          selectedBg: '#ec4899', isDark: false,
-        },
+        themeOverride: isDay1
+          ? {
+              bg1: '#dcebf5', bg2: '#f0f7fb',
+              surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.88)',
+              border: 'rgba(234,117,91,0.34)', accent: '#ea755b', accent2: '#9333ea',
+              text: '#1e293b', muted: '#475569', greg: '#64748b',
+              todayRing: '#ea755b', selectedBg: '#dc2626', selectedText: '#ffffff',
+              isDark: false,
+            }
+          : {
+              bg1: '#ecfdf5', bg2: '#fce7f3',
+              accent: '#10b981', accent2: '#ec4899',
+              selectedBg: '#ec4899', isDark: false,
+            },
       };
     }
 
@@ -211,6 +213,40 @@ export class SpecialOccasions {
           bg1: '#dcfce7', bg2: '#fef9c3',
           accent: '#16a34a', accent2: '#ef4444',
           selectedBg: '#16a34a', isDark: false,
+        },
+      };
+    }
+
+    if (jm === 10 && (jd === 18 || jd === 19)) {
+      return {
+        id: 'dey_18_19',
+        title: `${JalaliUtils.toFaDigits(jd)} دی`,
+        desc: 'یادبود ۱۸ و ۱۹ دی با تم تیره و نور طلایی',
+        emoji: '🕯️',
+        effect: 'dey_18_19',
+        themeOverride: {
+          bg1: '#090706', bg2: '#1f160f',
+          surface: 'rgba(255,255,255,0.09)', surfaceStrong: 'rgba(255,255,255,0.18)',
+          border: 'rgba(217,119,6,0.38)', accent: '#d97706', accent2: '#facc15',
+          text: '#fef3c7', muted: '#fde68a', greg: '#d6d3d1',
+          todayRing: '#facc15', selectedBg: '#b45309', selectedText: '#ffffff',
+          isDark: true,
+        },
+      };
+    }
+
+    if (jm === 12 && jd === 5) {
+      return {
+        id: 'sepandarmazgan',
+        title: 'جشن سپندارمذگان (روز عشق ایرانی)',
+        desc: 'قلب‌های رنگی و تپنده به پاس مهر و عشق',
+        emoji: '💖',
+        effect: 'sepandarmazgan',
+        themeOverride: {
+          bg1: '#fce7f3', bg2: '#f3e8ff',
+          accent: '#ec4899', accent2: '#a855f7',
+          text: '#500724', muted: '#9d174d',
+          selectedBg: '#db2777', isDark: false,
         },
       };
     }
@@ -253,8 +289,8 @@ export class SpecialOccasions {
       return {
         id: 'newyear',
         title: 'سال نو میلادی مبارک!',
-        desc: 'آسمان رنگی، برف، کاغذرنگی و درخت کاج برفی چراغانی',
-        emoji: '🎄',
+        desc: 'آتش‌بازی درخشان، آسمان رنگی، برف، کاغذرنگی و درخت کاج برفی',
+        emoji: '🎆',
         effect: 'newyear',
         themeOverride: {
           bg1: '#0b1026', bg2: '#1e1b4b',
@@ -313,22 +349,6 @@ export class SpecialOccasions {
           accent: '#1d4ed8', accent2: '#475569',
           text: '#0f172a', muted: '#334155',
           selectedBg: '#1e40af', isDark: false,
-        },
-      };
-    }
-
-    if (jm === 11 && jd === 29) {
-      return {
-        id: 'sepandarmazgan',
-        title: 'جشن سپندارمذگان (روز عشق ایرانی)',
-        desc: 'قلب‌های رنگی و تپنده به پاس مهر و عشق',
-        emoji: '💖',
-        effect: 'sepandarmazgan',
-        themeOverride: {
-          bg1: '#fce7f3', bg2: '#f3e8ff',
-          accent: '#ec4899', accent2: '#a855f7',
-          text: '#500724', muted: '#9d174d',
-          selectedBg: '#db2777', isDark: false,
         },
       };
     }

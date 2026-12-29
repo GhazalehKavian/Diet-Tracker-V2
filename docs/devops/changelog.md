@@ -11,6 +11,12 @@
 
 ---
 
+## [v0.3.7] - 2026-12-29
+- **نوع نسخه:** `PATCH` (اتصال تقویم چهارفصل به فیلد «تاریخ شروع رژیم» و بروزرسانی مناسبت‌ها و موشن‌های جدید)
+- **تغییرات:**
+  - فیلد «تاریخ شروع رژیم» (`#diet-start-date-picker`) در [profile-view.js](file:///d:/Git/diet/Diet-v2/src/js/components/features/profile-view.js) به `mountPersianFourSeasonsCalendar` (`maxToday: false`) متصل شد.
+  - مناسبت‌های جدید شامل ۱ تا ۴ فروردین، ۱۸ و ۱۹ دی، ۵ اسفند (سپندارمذگان)، آتش‌بازی سال نو میلادی و افکت‌های جدید ۱۲ ماهه (دوچرخه فروردین، ابر و چتر اردیبهشت، پروانه‌های چندرنگ خرداد، کمان تیر، اقلام جدید مرداد، قاصدک‌های شهریور، برگ‌های آذر و بلورهای ۶‌ضلعی زمستان) در [calendar-themes.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/calendar-themes.js) و [seasonal-motion-engine.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/seasonal-motion-engine.js) پیاده‌سازی شد.
+
 ## [v0.3.6] - 2026-12-29
 - **نوع نسخه:** `PATCH` (اعمال تم و رنگ پیش‌فرض هر ماه هنگام جابه‌جایی بین ماه‌ها در تقویم)
 - **تغییرات:**

@@ -465,13 +465,15 @@ export class PersianCalendarComponent {
 
     const occasionsList = [
       { label: '🍉 شب یلدا', fn: () => this._jumpToJalali(1405, 9, 30) },
-      { label: '🎄 سال نو میلادی', fn: () => this._jumpToGregorian(2027, 1, 1) },
+      { label: '🎆 سال نو میلادی', fn: () => this._jumpToGregorian(2027, 1, 1) },
       { label: '🎃 هالووین', fn: () => this._jumpToGregorian(2026, 10, 31) },
       { label: '🔥 چهارشنبه‌سوری', fn: () => this._jumpToJalali(1405, 12, getChaharshanbeSuriDay(1405)) },
       { label: '🌳 روز درختکاری', fn: () => this._jumpToJalali(1405, 12, 15) },
       { label: '💐 روز جهانی زن', fn: () => this._jumpToGregorian(2026, 3, 8) },
       { label: '🎁 روز جهانی مرد', fn: () => this._jumpToGregorian(2026, 11, 19) },
-      { label: '💖 سپندارمذگان', fn: () => this._jumpToJalali(1405, 11, 29) },
+      { label: '💖 سپندارمذگان (۵ اسفند)', fn: () => this._jumpToJalali(1405, 12, 5) },
+      { label: '🕯️ ۱۸ دی', fn: () => this._jumpToJalali(1405, 10, 18) },
+      { label: '🕯️ ۱۹ دی', fn: () => this._jumpToJalali(1405, 10, 19) },
       { label: '🌿 سیزده‌بدر', fn: () => this._jumpToJalali(1405, 1, 13) },
     ];
 
@@ -487,12 +489,11 @@ export class PersianCalendarComponent {
     });
 
     const nowruzBox = this.popover.querySelector('#nowruzTestButtons');
-    let nrHtml = '';
-    for (let d = 1; d <= 13; d += 1) {
+    const nrDays = [1, 2, 3, 4, 13];
+    nowruzBox.innerHTML = nrDays.map((d) => {
       const emoji = d === 13 ? '🌿' : SpecialOccasions.haftSinItems[d].emoji;
-      nrHtml += `<button type="button" data-nr="${d}" class="cal-test-chip cal-test-chip--nr">${emoji} ${JalaliUtils.toFaDigits(d)}</button>`;
-    }
-    nowruzBox.innerHTML = nrHtml;
+      return `<button type="button" data-nr="${d}" class="cal-test-chip cal-test-chip--nr">${emoji} ${JalaliUtils.toFaDigits(d)}</button>`;
+    }).join('');
     nowruzBox.querySelectorAll('button[data-nr]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this._jumpToJalali(1405, 1, Number(btn.getAttribute('data-nr')));
