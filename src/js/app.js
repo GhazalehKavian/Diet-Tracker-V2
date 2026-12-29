@@ -53,6 +53,18 @@ async function registerServiceWorker() {
       scope: './',
       updateViaCache: 'none',
     });
+
+    registration.addEventListener('updatefound', () => {
+      const installing = registration.installing;
+      if (!installing) return;
+      installing.addEventListener('statechange', () => {
+        if (installing.state === 'activated' && navigator.serviceWorker.controller && !isRefreshing) {
+          isRefreshing = true;
+          window.location.reload();
+        }
+      });
+    });
+
     await registration.update();
 
     // Check for new versions when tab regains focus or periodically while open

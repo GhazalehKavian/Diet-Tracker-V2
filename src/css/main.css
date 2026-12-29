@@ -1203,6 +1203,15 @@ body {
   border-top-color: var(--cal-soft);
 }
 
+.jdate__popover[data-season] .search-select__option.is-selected {
+  background: var(--cal-accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .jdate__popover[data-season] .search-select__option.is-selected {
+  color: #0b1412;
+}
+
 .jdate__header {
   display: flex;
   align-items: center;

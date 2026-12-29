@@ -1,3 +1,5 @@
+import { normalizeDigits } from '../../utils/jalali.js';
+
 /**
  * Reusable Searchable Dropdown component for fields with more than 2 options.
  * Keeps a hidden input synced so standard FormData(form) works seamlessly.
@@ -34,9 +36,9 @@ export function mountSearchSelect(
   const listEl = container.querySelector('.search-select__list');
 
   function renderOptions() {
-    const q = query.trim().toLowerCase();
+    const q = normalizeDigits(query).trim().toLowerCase();
     const filtered = q
-      ? options.filter((opt) => opt.label.toLowerCase().includes(q))
+      ? options.filter((opt) => normalizeDigits(opt.label).toLowerCase().includes(q))
       : options;
 
     if (filtered.length === 0) {
@@ -92,7 +94,12 @@ export function mountSearchSelect(
     }, 160);
   }
 
-  trigger.addEventListener('click', () => (isOpen ? close() : open()));
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isOpen) close();
+    else open();
+  });
+  panel.addEventListener('click', (e) => e.stopPropagation());
   searchInput.addEventListener('input', (e) => {
     query = e.target.value;
     renderOptions();
