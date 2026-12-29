@@ -23,6 +23,7 @@ REQUIRED_PATHS = [
     "docs/devops/shortkeys-guide.md",
     "docs/devops/changelog.md",
     "docs/plans/roadmap.md",
+    "docs/icon/clear-delete-data-broom.md",
     "src/index.html",
     "src/manifest.webmanifest",
     "src/sw.js",

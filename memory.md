@@ -55,7 +55,7 @@
   - `memory.md` — منبع حقیقت واحد وضعیت پروژه (همین فایل)
   - `VERSION` — نسخه فعلی پروژه بر اساس SemVer (`0.1.0`)
   - `src/` — سورس کد اپلیکیشن و PWA (`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `assets/`)
-  - `docs/` — تمامی مستندات به تفکیک `business/`, `technical/`, `devops/`, `plans/`
+  - `docs/` — تمامی مستندات به تفکیک `business/`, `technical/`, `devops/`, `plans/`, `icon/` (پرامپت هر آیکون در فایل مجزا)
   - `scripts/` — اسکریپت‌های اعتبارسنجی و نصب هوک (`validate.py`, `setup-hooks.py`)
   - `tests/` — تست‌های خودکار (`test_structure.py`)
 
