@@ -1842,11 +1842,31 @@ body {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* PersianFourSeasonsCalendar Modal Component */
+/* PersianFourSeasonsCalendar Anchored Popover Component */
+.p4s-field {
+  position: relative;
+}
+
+.p4s-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 65;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.p4s-popover[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 .p4s-modal {
   position: relative;
-  width: min(440px, 94vw);
-  max-height: 90dvh;
+  width: min(410px, 92vw);
+  max-height: 78dvh;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);

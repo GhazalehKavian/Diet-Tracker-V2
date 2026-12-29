@@ -42,7 +42,21 @@ export class PersianCalendarComponent {
     this.input = this.container.querySelector('.jdate__input');
     this.trigger = this.container.querySelector('#calendarTriggerBtn');
 
-    this.trigger.addEventListener('click', () => this.open());
+    this.trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.modalBackdrop) this.close();
+      else this.open();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (this.modalBackdrop && !this.container.contains(e.target)) {
+        this.close();
+      }
+    });
+
+    this.container.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.modalBackdrop) this.close();
+    });
     this.input.addEventListener('blur', () => {
       const raw = this.input.value.trim();
       if (!raw) {
@@ -74,10 +88,10 @@ export class PersianCalendarComponent {
 
   open() {
     if (this.modalBackdrop) return;
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop p4s-backdrop';
-    backdrop.innerHTML = `
-      <div class="p4s-modal" dir="rtl" role="dialog" aria-modal="true" aria-label="تقویم چهارفصل تاریخ تولد">
+    const popover = document.createElement('div');
+    popover.className = 'p4s-popover';
+    popover.innerHTML = `
+      <div class="p4s-modal" dir="rtl" role="dialog" aria-label="تقویم چهارفصل تاریخ تولد">
         <canvas class="p4s-canvas"></canvas>
         <div class="p4s-content">
           <div class="p4s-header">
@@ -136,11 +150,12 @@ export class PersianCalendarComponent {
       </div>
     `;
 
-    document.body.appendChild(backdrop);
-    this.modalBackdrop = backdrop;
-    requestAnimationFrame(() => backdrop.setAttribute('data-visible', 'true'));
+    this.container.appendChild(popover);
+    this.modalBackdrop = popover;
+    popover.addEventListener('click', (e) => e.stopPropagation());
+    requestAnimationFrame(() => popover.setAttribute('data-visible', 'true'));
 
-    const canvas = backdrop.querySelector('.p4s-canvas');
+    const canvas = popover.querySelector('.p4s-canvas');
     this.engine = new SeasonalMotionEngine(canvas);
     this.engine.start();
 
@@ -150,19 +165,16 @@ export class PersianCalendarComponent {
 
   close() {
     if (!this.modalBackdrop) return;
-    const backdrop = this.modalBackdrop;
+    const popover = this.modalBackdrop;
     this.modalBackdrop = null;
     this.engine?.stop();
     this.engine = null;
-    backdrop.removeAttribute('data-visible');
-    window.setTimeout(() => backdrop.remove(), 200);
+    popover.removeAttribute('data-visible');
+    window.setTimeout(() => popover.remove(), 170);
   }
 
   _wireModalEvents() {
     const b = this.modalBackdrop;
-    b.addEventListener('click', (e) => {
-      if (e.target === b) this.close();
-    });
     b.querySelector('.p4s-close-btn').addEventListener('click', () => this.close());
     b.querySelector('.p4s-clear-btn').addEventListener('click', () => {
       this.selected = null;
