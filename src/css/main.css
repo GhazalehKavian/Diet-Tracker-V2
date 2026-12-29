@@ -48,8 +48,9 @@ body {
 }
 
 .brand__logo {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -429,72 +430,82 @@ body {
 .auth-heading {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 
 .auth-heading__emblem {
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 58px;
+  height: 58px;
   flex-shrink: 0;
 }
 
-/* Main Emblem Motion */
-.diet-icon--emblem.is-animated .emblem-boy,
-.diet-icon--emblem.is-animated .emblem-girl {
-  transform-origin: center 40px;
+/* Main Emblem Motion Stage (transparent PNG + subtle breathing & floating accents) */
+.emblem-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   animation: emblemBreathe 2.8s var(--ease-in-out) infinite;
 }
 
-.diet-icon--emblem.is-animated .emblem-girl {
-  animation-delay: 0.35s;
+.emblem-stage__heart,
+.emblem-stage__sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 0.65rem;
+  line-height: 1;
 }
 
-.diet-icon--emblem.is-animated .emblem-girl-wink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: girlWink 3.4s ease-in-out infinite;
+.emblem-stage__heart--1 {
+  top: 2px;
+  left: 0;
+  animation: emblemHeartFloat 2.4s var(--ease-in-out) infinite;
 }
 
-.diet-icon--emblem.is-animated .emblem-center-heart {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dietHeartbeat 1.4s var(--ease-out) infinite;
+.emblem-stage__heart--2 {
+  top: 14px;
+  left: -4px;
+  font-size: 0.55rem;
+  animation: emblemHeartFloat 2.4s var(--ease-in-out) 0.7s infinite;
 }
 
-.diet-icon--emblem.is-animated .emblem-hearts {
-  animation: emblemHeartFloat 2.6s var(--ease-in-out) infinite;
-}
-
-.diet-icon--emblem.is-animated .emblem-sparkles {
+.emblem-stage__sparkle--1 {
+  top: 0;
+  right: 4px;
+  color: #fbbf24;
   animation: broomShimmer 2s ease-in-out infinite;
+}
+
+.emblem-stage__sparkle--2 {
+  bottom: 2px;
+  left: 6px;
+  color: #fde047;
+  animation: broomShimmer 2s ease-in-out 0.9s infinite;
 }
 
 @keyframes emblemBreathe {
   0%, 100% {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-1.2px);
-  }
-}
-
-@keyframes girlWink {
-  0%, 82%, 100% {
-    transform: scaleY(1);
-  }
-  90% {
-    transform: scaleY(0.25);
+    transform: translateY(-1.5px) scale(1.03);
   }
 }
 
 @keyframes emblemHeartFloat {
   0%, 100% {
-    opacity: 0.75;
-    transform: translateY(0);
+    opacity: 0.7;
+    transform: translateY(0) scale(0.95);
   }
   50% {
     opacity: 1;
-    transform: translateY(-2.5px);
+    transform: translateY(-3px) scale(1.1);
   }
 }
 
@@ -1824,12 +1835,9 @@ body {
   .diet-icon--clock.is-animated .clock-sparkles,
   .diet-icon--calendar.is-animated .cal-page,
   .diet-icon--calendar.is-animated .cal-sparkles,
-  .diet-icon--emblem.is-animated .emblem-boy,
-  .diet-icon--emblem.is-animated .emblem-girl,
-  .diet-icon--emblem.is-animated .emblem-girl-wink,
-  .diet-icon--emblem.is-animated .emblem-center-heart,
-  .diet-icon--emblem.is-animated .emblem-hearts,
-  .diet-icon--emblem.is-animated .emblem-sparkles {
+  .emblem-stage__img,
+  .emblem-stage__heart,
+  .emblem-stage__sparkle {
     animation: none;
   }
 }

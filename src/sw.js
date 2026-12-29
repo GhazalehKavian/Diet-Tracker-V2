@@ -1,9 +1,10 @@
-const CACHE_NAME = 'diet-tracker-v0.2.39';
+const CACHE_NAME = 'diet-tracker-v0.2.40';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/icons/icon.svg',
+  './assets/icons/main-emblem.png',
   './assets/memory.md',
   './css/tokens.css',
   './css/main.css',

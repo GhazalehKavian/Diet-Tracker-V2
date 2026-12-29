@@ -45,6 +45,7 @@ REQUIRED_PATHS = [
     "src/js/components/features/auth-view.js",
     "src/js/components/features/profile-view.js",
     "src/assets/icons/icon.svg",
+    "src/assets/icons/main-emblem.png",
 ]
 
 SECRET_PATTERNS = [

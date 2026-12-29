@@ -3,82 +3,23 @@
  */
 export const DietIcons = {
   /**
-   * Canonical MAIN_SYSTEM_DIET_HEALTH_TRACKER emblem: Iranian boy & girl with 3-section plate & heartbeat.
+   * Canonical MAIN_SYSTEM_DIET_HEALTH_TRACKER emblem using the transparent 1:1 illustration asset.
    * @param {{ animated?: boolean, className?: string }} [opts]
    */
-  mainEmblem: ({ animated = false, className = '' } = {}) => `
-    <svg class="diet-icon diet-icon--emblem ${animated ? 'is-animated' : ''} ${className}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <!-- Glowing mint-green heartbeat pulse line & central heart -->
-      <path class="emblem-pulse-line" d="M6 48h15l4-7 5 11 4-8 3 4h21" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="emblem-center-heart" d="M32 54.5s-4.5-2.8-4.5-6a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c0 3.2-4.5 6-4.5 6Z" fill="#fb7185" stroke="#e11d48" stroke-width="0.7"/>
-
-      <!-- Tiny golden sparkles -->
-      <g class="emblem-sparkles">
-        <path d="M10 14l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#fbbf24"/>
-        <path d="M53 12l.7 1.4 1.4.7-1.4.7-.7 1.4-.7-1.4-1.4-.7 1.4-.7z" fill="#fde047"/>
-        <circle cx="32" cy="11" r="1.3" fill="#fbbf24"/>
-      </g>
-
-      <!-- Left character: Friendly Iranian boy in pastel green hoodie -->
-      <g class="emblem-boy">
-        <!-- Hoodie body -->
-        <path d="M10 38c0-5 4-8 8.5-8s8.5 3 8.5 8v6H10v-6Z" fill="#86efac" stroke="#15803d" stroke-width="1.1"/>
-        <!-- Head & thick dark hair -->
-        <circle cx="18.5" cy="24" r="6.8" fill="#fde6c4" stroke="#8d5b34" stroke-width="1"/>
-        <path d="M11.6 23.5c0-4.5 3.2-7.5 7.2-7.5 3.8 0 6.8 2.8 6.8 6.8-1.8-1.6-4.5-2.1-7-1.5-2.5.6-4.8 1.2-7 2.2Z" fill="#1e293b"/>
-        <!-- Expressive eyebrows & glossy eyes -->
-        <path d="M15 22.3l2.2-.5M20 21.8l2.2.5" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/>
-        <circle cx="16.2" cy="24.2" r="0.95" fill="#1e293b"/>
-        <circle cx="21" cy="24.2" r="0.95" fill="#1e293b"/>
-        <circle cx="14.6" cy="25.6" r="0.9" fill="#fda4af"/>
-        <path d="M17 26.5c.8.7 2.2.7 3 0" stroke="#78492a" stroke-width="0.95" stroke-linecap="round"/>
-      </g>
-
-      <!-- Right character: Friendly Iranian girl in soft purple hoodie with ponytail & bow -->
-      <g class="emblem-girl">
-        <!-- Dark ponytail + bow -->
-        <path d="M51 20c3.5 0 5.5 3 4.8 7.5-.8 1.2-2.2 1.2-3.2 0-.6-2.5-1-5-1.6-7.5Z" fill="#1e293b"/>
-        <circle cx="51" cy="19.5" r="1.8" fill="#c084fc" stroke="#7e22ce" stroke-width="0.7"/>
-        <!-- Hoodie body -->
-        <path d="M37 38c0-5 4-8 8.5-8s8.5 3 8.5 8v6H37v-6Z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.1"/>
-        <!-- Peace sign fingers -->
-        <path d="M37.5 34l-1.5-4.5M39.5 34l-.3-4.6" stroke="#fde6c4" stroke-width="1.5" stroke-linecap="round"/>
-        <!-- Head & hair -->
-        <circle cx="45.5" cy="24" r="6.8" fill="#fde6c4" stroke="#8d5b34" stroke-width="1"/>
-        <path d="M38.8 23.2c0-4.4 3.1-7.2 6.8-7.2 3.8 0 6.8 2.8 6.8 6.8-2-1.5-4.4-1.8-6.8-1.2-2.4.6-4.5 1-6.8 1.6Z" fill="#1e293b"/>
-        <!-- Right eye open & still; left eye winking -->
-        <circle cx="43.2" cy="24.2" r="0.95" fill="#1e293b"/>
-        <circle cx="42.9" cy="23.9" r="0.3" fill="#ffffff"/>
-        <path class="emblem-girl-wink" d="M46.6 24.4c.5-.7 1.6-.7 2.1 0" stroke="#1e293b" stroke-width="1.1" stroke-linecap="round"/>
-        <circle cx="49.5" cy="25.6" r="0.9" fill="#fda4af"/>
-        <path d="M44.2 26.5c.8.7 2.1.7 2.9 0" stroke="#78492a" stroke-width="0.95" stroke-linecap="round"/>
-      </g>
-
-      <!-- Floating hearts around girl -->
-      <g class="emblem-hearts">
-        <path d="M56 26.5s-2-1.3-2-2.7a1.1 1.1 0 0 1 2-.7 1.1 1.1 0 0 1 2 .7c0 1.4-2 2.7-2 2.7Z" fill="#fb7185"/>
-        <path d="M35 17s-1.5-1-1.5-2a.85.85 0 0 1 1.5-.5.85.85 0 0 1 1.5.5c0 1-1.5 2-1.5 2Z" fill="#f472b6"/>
-      </g>
-
-      <!-- Side bowls: nuts (left) & fruit (right) -->
-      <ellipse cx="14.5" cy="43.5" rx="4.2" ry="2.4" fill="#fde68a" stroke="#a86f42" stroke-width="0.9"/>
-      <circle cx="13.5" cy="42.8" r="1" fill="#c68b59"/>
-      <circle cx="15.5" cy="42.9" r="1" fill="#a16207"/>
-
-      <ellipse cx="49.5" cy="43.5" rx="4.2" ry="2.4" fill="#fde68a" stroke="#a86f42" stroke-width="0.9"/>
-      <circle cx="48.5" cy="42.8" r="1.1" fill="#fb7185"/>
-      <circle cx="50.6" cy="42.9" r="1.1" fill="#fb923c"/>
-
-      <!-- Center 3-section cream dinner plate -->
-      <ellipse cx="32" cy="41.5" rx="11.5" ry="7" fill="#fef9c3" stroke="#a86f42" stroke-width="1.2"/>
-      <path d="M32 34.5v7l-9 3.5M32 41.5l9 3.5" stroke="#d49a6a" stroke-width="0.9"/>
-      <!-- Section 1: protein/meat; Section 2: salad & yogurt; Section 3: bread/rice/potato -->
-      <ellipse cx="27.5" cy="39" rx="2.6" ry="1.6" fill="#d97706"/>
-      <circle cx="36" cy="39" r="2.2" fill="#4ade80"/>
-      <circle cx="37.5" cy="40.2" r="1.5" fill="#ffffff"/>
-      <ellipse cx="32" cy="45" rx="3.5" ry="1.6" fill="#fde047"/>
-    </svg>
-  `,
+  mainEmblem: ({ animated = false, className = '' } = {}) => {
+    if (!animated) {
+      return `<img class="diet-icon diet-icon--emblem ${className}" src="./assets/icons/main-emblem.png" alt="" aria-hidden="true" />`;
+    }
+    return `
+      <span class="emblem-stage ${className}" aria-hidden="true">
+        <img class="emblem-stage__img" src="./assets/icons/main-emblem.png" alt="" />
+        <span class="emblem-stage__heart emblem-stage__heart--1">💗</span>
+        <span class="emblem-stage__heart emblem-stage__heart--2">💖</span>
+        <span class="emblem-stage__sparkle emblem-stage__sparkle--1">✦</span>
+        <span class="emblem-stage__sparkle emblem-stage__sparkle--2">✦</span>
+      </span>
+    `;
+  },
 
   apple: () => `
     <svg class="diet-icon diet-icon--float" viewBox="0 0 28 28" fill="none" aria-hidden="true">
