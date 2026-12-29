@@ -25,6 +25,7 @@ REQUIRED_PATHS = [
     "docs/plans/roadmap.md",
     "docs/icon/clear-delete-data-broom.md",
     "docs/icon/select-time-meal-reminder-clock.md",
+    "docs/icon/select-date-calendar.md",
     "src/index.html",
     "src/manifest.webmanifest",
     "src/sw.js",

@@ -81,7 +81,7 @@ export function mountJalaliDatePicker(
         placeholder="${placeholder}"
         autocomplete="off"
       />
-      <button type="button" class="jdate__trigger" aria-label="باز کردن تقویم شمسی">${DietIcons.calendar()}</button>
+      <button type="button" class="jdate__trigger" aria-label="باز کردن تقویم شمسی">${DietIcons.calendar({ animated: false })}</button>
     </div>
     <div class="jdate__popover" hidden>
       <div class="jdate__bg-motif" aria-hidden="true"></div>

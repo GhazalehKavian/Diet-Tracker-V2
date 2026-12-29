@@ -250,6 +250,25 @@ body {
   }
 }
 
+/* Wooden Calendar SELECT_DATE_CALENDAR Motion (when animated) */
+.diet-icon--calendar.is-animated .cal-page {
+  transform-origin: 18px 8px;
+  animation: calPageFlip 2.4s var(--ease-in-out) infinite;
+}
+
+.diet-icon--calendar.is-animated .cal-sparkles {
+  animation: broomShimmer 2s ease-in-out infinite;
+}
+
+@keyframes calPageFlip {
+  0%, 100% {
+    transform: perspective(120px) rotateX(0deg);
+  }
+  45% {
+    transform: perspective(120px) rotateX(18deg);
+  }
+}
+
 .eraser-btn__tooltip {
   position: absolute;
   bottom: calc(100% + 6px);
@@ -1730,7 +1749,9 @@ body {
   .diet-icon--broom.is-animated .broom-sparkles,
   .diet-icon--clock.is-animated .clock-minute-hand,
   .diet-icon--clock.is-animated .clock-hour-hand,
-  .diet-icon--clock.is-animated .clock-sparkles {
+  .diet-icon--clock.is-animated .clock-sparkles,
+  .diet-icon--calendar.is-animated .cal-page,
+  .diet-icon--calendar.is-animated .cal-sparkles {
     animation: none;
   }
 }

@@ -46,13 +46,52 @@ export const DietIcons = {
     </svg>
   `,
 
-  calendar: () => `
-    <svg class="diet-icon diet-icon--wiggle" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <rect x="4" y="6" width="20" height="18" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
-      <path d="M4 11h20v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1Z" fill="#f59e0b"/>
-      <circle cx="10.5" cy="16.2" r="1" fill="#78350f" class="kawaii-eye"/>
-      <circle cx="17.5" cy="16.2" r="1" fill="#78350f" class="kawaii-eye"/>
-      <path d="M12.5 18.2c.8.8 2.2.8 3 0" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/>
+  /**
+   * Canonical SELECT_DATE_CALENDAR icon: Warm wooden calendar matching broom & clock palette.
+   * @param {{ animated?: boolean }} [opts]
+   */
+  calendar: ({ animated = false } = {}) => `
+    <svg class="diet-icon diet-icon--calendar ${animated ? 'is-animated' : ''}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="calWood" x1="6" y1="6" x2="30" y2="14" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d49a6a"/>
+          <stop offset="100%" stop-color="#a86f42"/>
+        </linearGradient>
+        <linearGradient id="calDial" x1="8" y1="12" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef9c3"/>
+          <stop offset="100%" stop-color="#fde68a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Tiny golden sparkles -->
+      <g class="cal-sparkles">
+        <path d="M5.5 10l.65 1.35 1.35.65-1.35.65-.65 1.35-.65-1.35-1.35-.65 1.35-.65z" fill="#fbbf24"/>
+        <path d="M30.8 24.2l.55 1.15 1.15.55-1.15.55-.55 1.15-.55-1.15-1.15-.55 1.15-.55z" fill="#fde047"/>
+      </g>
+
+      <!-- Wooden calendar body -->
+      <g class="cal-page">
+        <rect x="7" y="8" width="22" height="21" rx="5" fill="url(#calDial)" stroke="#78492a" stroke-width="1.2"/>
+        <path d="M7 13c0-2.76 2.24-5 5-5h12c2.76 0 5 2.24 5 5v1.5H7V13Z" fill="url(#calWood)" stroke="#78492a" stroke-width="1.1"/>
+
+        <!-- Muted brown binding rings -->
+        <rect x="12" y="5.8" width="2.4" height="4.4" rx="1.2" fill="#78492a"/>
+        <rect x="21.6" y="5.8" width="2.4" height="4.4" rx="1.2" fill="#78492a"/>
+
+        <!-- Warm smile, glossy dark eyes & rosy cheeks -->
+        <circle cx="13.5" cy="19.2" r="1.1" fill="#1e293b"/>
+        <circle cx="13.15" cy="18.85" r="0.35" fill="#ffffff"/>
+        <circle cx="22.5" cy="19.2" r="1.1" fill="#1e293b"/>
+        <circle cx="22.15" cy="18.85" r="0.35" fill="#ffffff"/>
+        <circle cx="11.6" cy="20.7" r="1" fill="#fda4af" opacity="0.9"/>
+        <circle cx="24.4" cy="20.7" r="1" fill="#fda4af" opacity="0.9"/>
+        <path d="M16.2 20.6c.9.8 2.7.8 3.6 0" stroke="#5c361d" stroke-width="1.1" stroke-linecap="round"/>
+
+        <!-- Subtle date grid dots + golden glowing selected date square -->
+        <circle cx="12.5" cy="24.8" r="1.05" fill="#8d5b34" opacity="0.45"/>
+        <circle cx="17.8" cy="24.8" r="1.05" fill="#8d5b34" opacity="0.45"/>
+        <rect x="21.2" y="23" width="3.8" height="3.8" rx="1" fill="#fbbf24" stroke="#b45309" stroke-width="0.75"/>
+      </g>
     </svg>
   `,
 
