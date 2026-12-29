@@ -958,9 +958,11 @@ body {
 }
 
 .search-select--compact .search-select__panel {
-  width: 150px;
-  left: auto;
-  right: 0;
+  width: 175px;
+  left: 0;
+  right: auto;
+  background: var(--bg-surface);
+  z-index: 50;
 }
 
 /* Header Door Logout Button + "بدرود" Tooltip */
@@ -1236,6 +1238,10 @@ body {
 .jdate__popover > *:not(.jdate__bg-motif) {
   position: relative;
   z-index: 1;
+}
+
+.jdate__popover > .jdate__header {
+  z-index: 10;
 }
 
 .jdate__season-note {
