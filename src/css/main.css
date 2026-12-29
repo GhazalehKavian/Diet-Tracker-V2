@@ -2103,6 +2103,37 @@ body {
   padding-top: 0.35rem;
 }
 
+.p4s-footer__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.p4s-close-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, transform 140ms var(--ease-out);
+}
+
+.p4s-close-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.p4s-modal.is-dark .p4s-close-icon-btn {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
 .section-actions {
   display: flex;
   flex-wrap: wrap;

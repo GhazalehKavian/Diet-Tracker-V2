@@ -5,7 +5,7 @@ import { showToast } from './components/base/app-toast.js';
 import { DietIcons } from './components/base/diet-icons.js';
 
 const THEME_KEY = 'diet_v2_theme';
-const RUNNING_VERSION = '0.3.2';
+const RUNNING_VERSION = '0.3.3';
 let isRefreshing = false;
 
 /**

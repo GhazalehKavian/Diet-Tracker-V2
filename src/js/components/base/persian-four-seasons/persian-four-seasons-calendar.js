@@ -140,11 +140,13 @@ export class PersianCalendarComponent {
 
           <div class="p4s-footer">
             <button type="button" class="btn btn--secondary p4s-today-btn">برو به امروز</button>
-            <button type="button" class="eraser-btn p4s-clear-btn" aria-label="پاک کردن">
-              ${DietIcons.broom({ animated: true })}
-              <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
-            </button>
-            <button type="button" class="btn btn--primary p4s-close-btn">بستن</button>
+            <div class="p4s-footer__actions">
+              <button type="button" class="eraser-btn p4s-clear-btn" aria-label="پاک کردن">
+                ${DietIcons.broom({ animated: true })}
+                <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
+              </button>
+              <button type="button" class="p4s-close-icon-btn p4s-close-btn" aria-label="بستن" title="بستن">✕</button>
+            </div>
           </div>
         </div>
       </div>
