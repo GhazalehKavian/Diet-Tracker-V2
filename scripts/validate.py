@@ -37,6 +37,7 @@ REQUIRED_PATHS = [
     "src/js/components/base/diet-icons.js",
     "src/js/components/base/search-select.js",
     "src/js/components/base/jalali-date-picker.js",
+    "src/js/components/base/persian-time-picker.js",
     "src/js/components/features/auth-view.js",
     "src/js/components/features/profile-view.js",
     "src/assets/icons/icon.svg",

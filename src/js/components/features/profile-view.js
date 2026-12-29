@@ -3,6 +3,8 @@ import { storage } from '../../storage/indexeddb-adapter.js';
 import { showToast } from '../base/app-toast.js';
 import { mountSearchSelect } from '../base/search-select.js';
 import { mountJalaliDatePicker } from '../base/jalali-date-picker.js';
+import { mountPersianTimePicker } from '../base/persian-time-picker.js';
+import { toPersianDigits } from '../../utils/jalali.js';
 
 const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
 const DIET_GOAL_OPTIONS = [
@@ -135,27 +137,27 @@ export async function renderProfileView(container, session, onSignedOut) {
 
           <form id="routine-form" class="form-grid" style="margin-top: 1.25rem;">
             <div class="form-grid form-grid--two">
-              <label class="field">
+              <div class="field">
                 <span class="field__label">ساعت بیداری</span>
-                <input class="input" type="time" name="wakeTime" value="${escapeHtml(routine.wakeTime || '07:00')}" />
-              </label>
-              <label class="field">
+                <div id="wake-time-picker"></div>
+              </div>
+              <div class="field">
                 <span class="field__label">ساعت خواب</span>
-                <input class="input" type="time" name="sleepTime" value="${escapeHtml(routine.sleepTime || '23:00')}" />
-              </label>
+                <div id="sleep-time-picker"></div>
+              </div>
             </div>
 
             <div class="form-grid form-grid--two">
-              <label class="field">
+              <div class="field">
                 <span class="field__label">شروع بازه مجاز خوردن</span>
-                <input class="input" type="time" name="eatingWindowStart" value="${escapeHtml(routine.eatingWindowStart || '')}" />
+                <div id="eating-start-picker"></div>
                 <span class="field__hint">مثلاً ۱۰:۰۰ صبح (اختیاری)</span>
-              </label>
-              <label class="field">
+              </div>
+              <div class="field">
                 <span class="field__label">پایان بازه مجاز خوردن</span>
-                <input class="input" type="time" name="eatingWindowEnd" value="${escapeHtml(routine.eatingWindowEnd || '')}" />
+                <div id="eating-end-picker"></div>
                 <span class="field__hint">مثلاً ۱۸:۰۰ عصر (اختیاری)</span>
-              </label>
+              </div>
             </div>
 
             <div class="field">
@@ -169,14 +171,14 @@ export async function renderProfileView(container, session, onSignedOut) {
                   ).join('')}
                 </div>
                 <div class="form-grid form-grid--two">
-                  <label class="field">
+                  <div class="field">
                     <span class="field__label">از ساعت</span>
-                    <input class="input" type="time" id="workout-start" value="17:30" />
-                  </label>
-                  <label class="field">
+                    <div id="workout-start-picker"></div>
+                  </div>
+                  <div class="field">
                     <span class="field__label">تا ساعت</span>
-                    <input class="input" type="time" id="workout-end" value="19:00" />
-                  </label>
+                    <div id="workout-end-picker"></div>
+                  </div>
                 </div>
                 <div class="chip-input-row">
                   <input class="input" type="text" id="workout-activity" dir="rtl" placeholder="نوع ورزش (نمونه: یوگا، پیاده‌روی)" />
@@ -259,7 +261,7 @@ export async function renderProfileView(container, session, onSignedOut) {
         <div class="workout-item">
           <span>
             <strong>${escapeHtml(item.days.join('، '))}</strong>
-            · ${escapeHtml(item.startTime)} تا ${escapeHtml(item.endTime)}
+            · ${escapeHtml(toPersianDigits(item.startTime))} تا ${escapeHtml(toPersianDigits(item.endTime))}
             · ${escapeHtml(item.activity)}
           </span>
           <button type="button" class="chip__remove" data-workout-remove="${index}" aria-label="حذف ورزش">×</button>
@@ -358,6 +360,44 @@ export async function renderProfileView(container, session, onSignedOut) {
     value: profile?.dietStartDate || '',
     placeholder: 'روز/ماه/سال',
     maxToday: false,
+  });
+
+  mountPersianTimePicker(container.querySelector('#wake-time-picker'), {
+    name: 'wakeTime',
+    value: routine.wakeTime || '07:00',
+    placeholder: '۰۷:۰۰',
+  });
+
+  mountPersianTimePicker(container.querySelector('#sleep-time-picker'), {
+    name: 'sleepTime',
+    value: routine.sleepTime || '23:00',
+    placeholder: '۲۳:۰۰',
+  });
+
+  mountPersianTimePicker(container.querySelector('#eating-start-picker'), {
+    name: 'eatingWindowStart',
+    value: routine.eatingWindowStart || '',
+    placeholder: '--:--',
+  });
+
+  mountPersianTimePicker(container.querySelector('#eating-end-picker'), {
+    name: 'eatingWindowEnd',
+    value: routine.eatingWindowEnd || '',
+    placeholder: '--:--',
+  });
+
+  mountPersianTimePicker(container.querySelector('#workout-start-picker'), {
+    name: 'workoutStart',
+    id: 'workout-start',
+    value: '17:30',
+    placeholder: '۱۷:۳۰',
+  });
+
+  mountPersianTimePicker(container.querySelector('#workout-end-picker'), {
+    name: 'workoutEnd',
+    id: 'workout-end',
+    value: '19:00',
+    placeholder: '۱۹:۰۰',
   });
 
   container.querySelector('#profile-form').addEventListener('submit', async (e) => {

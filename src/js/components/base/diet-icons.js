@@ -55,4 +55,13 @@ export const DietIcons = {
       <path d="M12.5 18.2c.8.8 2.2.8 3 0" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/>
     </svg>
   `,
+
+  clock: () => `
+    <svg class="diet-icon diet-icon--wiggle" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <circle cx="14" cy="14" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.7"/>
+      <path d="M14 8.5V14l3.5 2" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="10.5" cy="11.5" r=".9" fill="#0f172a" class="kawaii-eye"/>
+      <circle cx="17.5" cy="11.5" r=".9" fill="#0f172a" class="kawaii-eye"/>
+    </svg>
+  `,
 };
