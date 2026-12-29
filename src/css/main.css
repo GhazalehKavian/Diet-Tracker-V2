@@ -163,8 +163,13 @@ body {
 }
 
 .eraser-btn .diet-icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.chip .eraser-btn .diet-icon {
+  width: 1.55rem;
+  height: 1.55rem;
 }
 
 /* Kawaii Broom CLEAR_DELETE_DATA Motion */
