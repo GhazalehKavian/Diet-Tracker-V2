@@ -1,135 +1,356 @@
-import { toGregorian, jalaaliMonthLength, getJalaliWeekdayIndex } from '../../../utils/jalali.js';
+import { JalaliUtils } from '../../../utils/jalali.js';
 
 export const MONTH_THEMES = {
-  1: { name: 'فروردین', season: 'بهار', motion: 'blossoms', bg: 'linear-gradient(155deg, #ecfdf5 0%, #fce7f3 100%)', accent: '#db2777', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  2: { name: 'اردیبهشت', season: 'بهار', motion: 'springRain', bg: 'linear-gradient(155deg, #d1fae5 0%, #fef9c3 100%)', accent: '#059669', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  3: { name: 'خرداد', season: 'بهار', motion: 'butterflies', bg: 'linear-gradient(155deg, #ccfbf1 0%, #e0f2fe 100%)', accent: '#0d9488', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  4: { name: 'تیر', season: 'تابستان', motion: 'summerSparkles', bg: 'linear-gradient(155deg, #fef3c7 0%, #fde68a 100%)', accent: '#d97706', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  5: { name: 'مرداد', season: 'تابستان', motion: 'summerVacation', bg: 'linear-gradient(155deg, #e0f2fe 0%, #fef08a 100%)', accent: '#0284c7', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  6: { name: 'شهریور', season: 'تابستان', motion: 'dandelion', bg: 'linear-gradient(155deg, #ffedd5 0%, #fefce8 100%)', accent: '#ea580c', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  7: { name: 'مهر', season: 'پاییز', motion: 'autumnLeaves', bg: 'linear-gradient(155deg, #fed7aa 0%, #ffedd5 100%)', accent: '#c2410c', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  8: { name: 'آبان', season: 'پاییز', motion: 'autumnRain', bg: 'linear-gradient(155deg, #cbd5e1 0%, #fed7aa 100%)', accent: '#475569', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  9: { name: 'آذر', season: 'پاییز', motion: 'crimsonLeaves', bg: 'linear-gradient(155deg, #fee2e2 0%, #fef3c7 100%)', accent: '#b91c1c', cellBg: 'rgba(255,255,255,0.68)', isDark: false },
-  10: { name: 'دی', season: 'زمستان', motion: 'deySnowTree', bg: 'linear-gradient(155deg, #e0f2fe 0%, #f0f9ff 100%)', accent: '#0284c7', cellBg: 'rgba(255,255,255,0.72)', isDark: false },
-  11: { name: 'بهمن', season: 'زمستان', motion: 'bahmanSnow', bg: 'linear-gradient(155deg, #dbeafe 0%, #f8fafc 100%)', accent: '#2563eb', cellBg: 'rgba(255,255,255,0.72)', isDark: false },
-  12: { name: 'اسفند', season: 'زمستان', motion: 'esfandSprouts', bg: 'linear-gradient(155deg, #e0f2fe 0%, #dcfce7 100%)', accent: '#16a34a', cellBg: 'rgba(255,255,255,0.72)', isDark: false },
+  1: {
+    name: 'فروردین',
+    season: 'بهار',
+    effect: 'blossom',
+    effectLabel: 'شکوفه‌های بهاری',
+    isDark: false,
+    bg1: '#ecfdf5', bg2: '#fce7f3',
+    surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(16,185,129,0.24)', accent: '#10b981', accent2: '#ec4899',
+    text: '#0f172a', muted: '#475569', greg: '#64748b',
+    todayRing: '#ec4899', selectedBg: '#10b981', selectedText: '#ffffff',
+  },
+  2: {
+    name: 'اردیبهشت',
+    season: 'بهار',
+    effect: 'springRainFlowers',
+    effectLabel: 'باران بهاری و گلبرگ',
+    isDark: false,
+    bg1: '#d1fae5', bg2: '#fef9c3',
+    surface: 'rgba(255,255,255,0.66)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(5,150,105,0.24)', accent: '#059669', accent2: '#eab308',
+    text: '#064e3b', muted: '#047857', greg: '#475569',
+    todayRing: '#ca8a04', selectedBg: '#059669', selectedText: '#ffffff',
+  },
+  3: {
+    name: 'خرداد',
+    season: 'بهار',
+    effect: 'butterflies',
+    effectLabel: 'پروانه‌های رنگی',
+    isDark: false,
+    bg1: '#ccfbf1', bg2: '#e0f2fe',
+    surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.9)',
+    border: 'rgba(20,184,166,0.25)', accent: '#0d9488', accent2: '#0284c7',
+    text: '#134e4a', muted: '#0f766e', greg: '#475569',
+    todayRing: '#0284c7', selectedBg: '#0d9488', selectedText: '#ffffff',
+  },
+  4: {
+    name: 'تیر',
+    season: 'تابستان',
+    effect: 'goldenSparkle',
+    effectLabel: 'ذرات درخشان طلایی',
+    isDark: false,
+    bg1: '#fef3c7', bg2: '#fde68a',
+    surface: 'rgba(255,255,255,0.62)', surfaceStrong: 'rgba(255,255,255,0.86)',
+    border: 'rgba(217,119,6,0.26)', accent: '#d97706', accent2: '#f59e0b',
+    text: '#451a03', muted: '#92400e', greg: '#78350f',
+    todayRing: '#b45309', selectedBg: '#d97706', selectedText: '#ffffff',
+  },
+  5: {
+    name: 'مرداد',
+    season: 'تابستان',
+    effect: 'summerVacation',
+    effectLabel: 'تعطیلات تابستانی و ساحل',
+    isDark: false,
+    bg1: '#e0f2fe', bg2: '#fef3c7',
+    surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.9)',
+    border: 'rgba(14,165,233,0.26)', accent: '#0284c7', accent2: '#f97316',
+    text: '#0c4a6e', muted: '#0369a1', greg: '#475569',
+    todayRing: '#f97316', selectedBg: '#0284c7', selectedText: '#ffffff',
+  },
+  6: {
+    name: 'شهریور',
+    season: 'تابستان',
+    effect: 'dandelions',
+    effectLabel: 'پرواز قاصدک‌ها',
+    isDark: false,
+    bg1: '#ffedd5', bg2: '#fef9c3',
+    surface: 'rgba(255,255,255,0.66)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(234,88,12,0.24)', accent: '#ea580c', accent2: '#f59e0b',
+    text: '#431407', muted: '#9a3412', greg: '#7c2d12',
+    todayRing: '#ea580c', selectedBg: '#ea580c', selectedText: '#ffffff',
+  },
+  7: {
+    name: 'مهر',
+    season: 'پاییز',
+    effect: 'autumnLeaves',
+    effectLabel: 'برگ‌ریزان پاییزی',
+    isDark: false,
+    bg1: '#ffedd5', bg2: '#fecdd3',
+    surface: 'rgba(255,255,255,0.66)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(234,88,12,0.25)', accent: '#ea580c', accent2: '#e11d48',
+    text: '#431407', muted: '#9a3412', greg: '#64748b',
+    todayRing: '#e11d48', selectedBg: '#ea580c', selectedText: '#ffffff',
+  },
+  8: {
+    name: 'آبان',
+    season: 'پاییز',
+    effect: 'autumnRain',
+    effectLabel: 'باران نرم پاییزی',
+    isDark: false,
+    bg1: '#e2e8f0', bg2: '#ffedd5',
+    surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(100,116,139,0.28)', accent: '#475569', accent2: '#f97316',
+    text: '#0f172a', muted: '#475569', greg: '#64748b',
+    todayRing: '#f97316', selectedBg: '#475569', selectedText: '#ffffff',
+  },
+  9: {
+    name: 'آذر',
+    season: 'پاییز',
+    effect: 'crimsonLeaves',
+    effectLabel: 'برگ‌ریزان سرخ پاییزی',
+    isDark: false,
+    bg1: '#fee2e2', bg2: '#fef3c7',
+    surface: 'rgba(255,255,255,0.66)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(220,38,38,0.24)', accent: '#dc2626', accent2: '#d97706',
+    text: '#450a0a', muted: '#991b1b', greg: '#64748b',
+    todayRing: '#d97706', selectedBg: '#dc2626', selectedText: '#ffffff',
+  },
+  10: {
+    name: 'دی',
+    season: 'زمستان',
+    effect: 'snowXmas',
+    effectLabel: 'برف و درخت کاج برفی',
+    isDark: false,
+    bg1: '#e0f2fe', bg2: '#f0f9ff',
+    surface: 'rgba(255,255,255,0.64)', surfaceStrong: 'rgba(255,255,255,0.86)',
+    border: 'rgba(14,165,233,0.25)', accent: '#0284c7', accent2: '#eab308',
+    text: '#0c4a6e', muted: '#0369a1', greg: '#475569',
+    todayRing: '#eab308', selectedBg: '#0284c7', selectedText: '#ffffff',
+  },
+  11: {
+    name: 'بهمن',
+    season: 'زمستان',
+    effect: 'blizzard',
+    effectLabel: 'برف و کولاک ملایم',
+    isDark: false,
+    bg1: '#dbeafe', bg2: '#f8fafc',
+    surface: 'rgba(255,255,255,0.66)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(59,130,246,0.22)', accent: '#2563eb', accent2: '#38bdf8',
+    text: '#1e3a8a', muted: '#1d4ed8', greg: '#64748b',
+    todayRing: '#0284c7', selectedBg: '#2563eb', selectedText: '#ffffff',
+  },
+  12: {
+    name: 'اسفند',
+    season: 'زمستان',
+    effect: 'sprout',
+    effectLabel: 'جوانه‌های بهاری',
+    isDark: false,
+    bg1: '#e0f2fe', bg2: '#dcfce7',
+    surface: 'rgba(255,255,255,0.68)', surfaceStrong: 'rgba(255,255,255,0.88)',
+    border: 'rgba(34,197,94,0.24)', accent: '#16a34a', accent2: '#0284c7',
+    text: '#14532d', muted: '#15803d', greg: '#475569',
+    todayRing: '#0284c7', selectedBg: '#16a34a', selectedText: '#ffffff',
+  },
 };
 
-const HAFT_SIN_LABELS = {
-  1: 'نوروز روز اول · سیب و سنبل',
-  2: 'نوروز روز دوم · سماق و گل یاس',
-  3: 'نوروز روز سوم · سمنو و گل مریم',
-  4: 'نوروز روز چهارم · سنجد',
-  5: 'نوروز روز پنجم · سبزه',
-  6: 'نوروز روز ششم · سکه طلایی',
-  7: 'نوروز روز هفتم · سرکه قرمز',
-  8: 'نوروز روز هشتم · سیر',
-  9: 'نوروز روز نهم · آینه',
-  10: 'نوروز روز دهم · تخم‌مرغ رنگی',
-  11: 'نوروز روز یازدهم · ماهی قرمز',
-  12: 'نوروز روز دوازدهم · شمع و گل',
-};
-
-function isChaharshanbeSuri(jy, jm, jd) {
-  if (jm !== 12) return false;
-  const len = jalaaliMonthLength(jy, 12);
-  // Last Wednesday of Esfand (weekdayIndex 4 = Chaharshanbeh)
-  for (let d = len; d >= 1; d -= 1) {
-    if (getJalaliWeekdayIndex(jy, 12, d) === 4) {
-      return d === jd;
+export function getChaharshanbeSuriDay(jy) {
+  const lastDay = JalaliUtils.jalaaliMonthLength(jy, 12);
+  for (let d = lastDay; d >= lastDay - 7; d -= 1) {
+    if (JalaliUtils.getJalaliWeekdayIndex(jy, 12, d) === 3) {
+      return d;
     }
   }
-  return false;
+  return lastDay - 1;
 }
 
-export const SpecialOccasions = {
-  detect(jy, jm, jd) {
-    const { gm, gd } = toGregorian(jy, jm, jd);
+export class SpecialOccasions {
+  static haftSinItems = {
+    1: { title: 'نوروز • روز اول', desc: 'سیب و سنبل بهاری', emoji: '🍎', item: 'apple_hyacinth' },
+    2: { title: 'نوروز • روز دوم', desc: 'سماق و گل یاس', emoji: '🌺', item: 'sumac_jasmine' },
+    3: { title: 'نوروز • روز سوم', desc: 'سمنو و گل مریم', emoji: '🥣', item: 'samanu_maryam' },
+    4: { title: 'نوروز • روز چهارم', desc: 'سنجد شیرین', emoji: '🌰', item: 'senjed' },
+    5: { title: 'نوروز • روز پنجم', desc: 'سبزه تازه بهاری', emoji: '🌱', item: 'sabzeh' },
+    6: {
+      title: 'نوروز • روز ششم',
+      desc: 'سکه‌های طلایی برکت',
+      emoji: '🪙',
+      item: 'coin',
+      iconHtml: '<svg style="width:24px;height:24px" viewBox="0 0 24 24" fill="none"><circle cx="9.5" cy="13.5" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/><circle cx="14.5" cy="10.5" r="6" fill="#fde047" stroke="#b45309" stroke-width="1.6"/><circle cx="14.5" cy="10.5" r="3.4" stroke="#ca8a04" stroke-width="1.2"/></svg>',
+    },
+    7: { title: 'نوروز • روز هفتم', desc: 'سرکه قرمز سنتی', emoji: '🍷', item: 'vinegar' },
+    8: { title: 'نوروز • روز هشتم', desc: 'سیر سپید سلامتی', emoji: '🧄', item: 'garlic' },
+    9: { title: 'نوروز • روز نهم', desc: 'آینه روشنایی', emoji: '🪞', item: 'mirror' },
+    10: { title: 'نوروز • روز دهم', desc: 'تخم‌مرغ‌های رنگی‌رنگی هفت‌سین', emoji: '🥚', item: 'colored_eggs' },
+    11: { title: 'نوروز • روز یازدهم', desc: 'ماهی قرمز تنگ بلور', emoji: '🐠', item: 'goldfish' },
+    12: { title: 'نوروز • روز دوازدهم', desc: 'شمع و گل روشنایی', emoji: '🕯️', item: 'candle_flower' },
+  };
+
+  static detect(jy, jm, jd) {
+    const g = JalaliUtils.toGregorian(jy, jm, jd);
 
     if (jm === 1 && jd >= 1 && jd <= 12) {
+      const hs = this.haftSinItems[jd];
       return {
-        key: `nowruz_${jd}`,
-        label: HAFT_SIN_LABELS[jd],
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #ecfdf5 0%, #fce7f3 100%)', accent: '#db2777' },
+        id: 'nowruz',
+        subItem: hs.item,
+        title: hs.title,
+        desc: hs.desc,
+        emoji: hs.emoji,
+        iconHtml: hs.iconHtml || null,
+        effect: 'nowruz',
+        themeOverride: {
+          bg1: '#ecfdf5', bg2: '#fce7f3',
+          accent: '#10b981', accent2: '#ec4899',
+          selectedBg: '#ec4899', isDark: false,
+        },
       };
     }
+
     if (jm === 1 && jd === 13) {
       return {
-        key: 'sizdah_bedar',
-        label: 'سیزده‌به‌در · روز طبیعت',
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #dcfce7 0%, #e0f2fe 100%)', accent: '#15803d' },
+        id: 'sizdah',
+        title: 'سیزده‌بدر (روز طبیعت)',
+        desc: 'سبزه گره‌زده با روبان قرمز، پروانه‌ها و برگ‌های سبز',
+        emoji: '🌿',
+        effect: 'sizdah',
+        themeOverride: {
+          bg1: '#dcfce7', bg2: '#fef9c3',
+          accent: '#16a34a', accent2: '#ef4444',
+          selectedBg: '#16a34a', isDark: false,
+        },
       };
     }
+
     if (jm === 12 && jd === 15) {
       return {
-        key: 'arbor_day',
-        label: 'روز درختکاری',
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #dcfce7 0%, #fef9c3 100%)', accent: '#16a34a' },
+        id: 'arbor_day',
+        title: 'روز درختکاری',
+        desc: 'کاشت نهال‌های تازه، آبپاش و جوانه‌های سبز بهاری',
+        emoji: '🌳',
+        effect: 'arbor_day',
+        themeOverride: {
+          bg1: '#dcfce7', bg2: '#e0f2fe',
+          accent: '#15803d', accent2: '#0284c7',
+          text: '#14532d', muted: '#166534',
+          selectedBg: '#15803d', isDark: false,
+        },
       };
     }
+
     if (jm === 9 && jd === 30) {
       return {
-        key: 'yalda',
-        label: 'شب یلدا · بلندترین شب سال',
-        isDark: true,
-        palette: { bg: 'linear-gradient(155deg, #1f0a12 0%, #3b0d1e 100%)', accent: '#fb7185' },
+        id: 'yalda',
+        title: 'شب یلدا مبارک',
+        desc: 'بلندترین شب سال با هندوانه، انار، آجیل و دیوان حافظ',
+        emoji: '🍉',
+        effect: 'yalda',
+        themeOverride: {
+          bg1: '#2a0818', bg2: '#4c1130',
+          surface: 'rgba(255,255,255,0.12)', surfaceStrong: 'rgba(255,255,255,0.22)',
+          border: 'rgba(251,191,36,0.34)', accent: '#f43f5e', accent2: '#fbbf24',
+          text: '#fff1f2', muted: '#fecdd3', greg: '#fda4af',
+          todayRing: '#fbbf24', selectedBg: '#e11d48', selectedText: '#ffffff',
+          isDark: true,
+        },
       };
     }
+
+    if (g.gm === 1 && g.gd === 1) {
+      return {
+        id: 'newyear',
+        title: 'سال نو میلادی مبارک!',
+        desc: 'آسمان رنگی، برف، کاغذرنگی و درخت کاج برفی چراغانی',
+        emoji: '🎄',
+        effect: 'newyear',
+        themeOverride: {
+          bg1: '#0b1026', bg2: '#1e1b4b',
+          surface: 'rgba(255,255,255,0.12)', surfaceStrong: 'rgba(255,255,255,0.22)',
+          border: 'rgba(147,197,253,0.34)', accent: '#38bdf8', accent2: '#f472b6',
+          text: '#f8fafc', muted: '#cbd5e1', greg: '#93c5fd',
+          todayRing: '#fde047', selectedBg: '#ec4899', selectedText: '#ffffff',
+          isDark: true,
+        },
+      };
+    }
+
+    if (g.gm === 10 && g.gd === 31) {
+      return {
+        id: 'halloween',
+        title: 'شب هالووین',
+        desc: 'کدو تنبل، خفاش، روح سفید، تار عنکبوت و کلاه جادوگر',
+        emoji: '🎃',
+        effect: 'halloween',
+        themeOverride: {
+          bg1: '#1a0b2e', bg2: '#3b1546',
+          surface: 'rgba(255,255,255,0.11)', surfaceStrong: 'rgba(255,255,255,0.2)',
+          border: 'rgba(249,115,22,0.4)', accent: '#f97316', accent2: '#a855f7',
+          text: '#fff7ed', muted: '#fed7aa', greg: '#fdba74',
+          todayRing: '#f97316', selectedBg: '#ea580c', selectedText: '#ffffff',
+          isDark: true,
+        },
+      };
+    }
+
+    if (g.gm === 3 && g.gd === 8) {
+      return {
+        id: 'womens_day',
+        title: 'روز جهانی زن مبارک',
+        desc: 'شکوه گل‌ها و گلبرگ‌های یاسی و صورتی',
+        emoji: '💐',
+        effect: 'womens_day',
+        themeOverride: {
+          bg1: '#fdf2f8', bg2: '#f3e8ff',
+          accent: '#d946ef', accent2: '#ec4899',
+          text: '#4a044e', muted: '#86198f',
+          selectedBg: '#c026d3', isDark: false,
+        },
+      };
+    }
+
+    if (g.gm === 11 && g.gd === 19) {
+      return {
+        id: 'mens_day',
+        title: 'روز جهانی مرد مبارک',
+        desc: 'تم مدرن آبی و طوسی با کادو، کراوات، عینک و ساعت از جهات مختلف',
+        emoji: '🎁',
+        effect: 'mens_day',
+        themeOverride: {
+          bg1: '#dbeafe', bg2: '#e2e8f0',
+          accent: '#1d4ed8', accent2: '#475569',
+          text: '#0f172a', muted: '#334155',
+          selectedBg: '#1e40af', isDark: false,
+        },
+      };
+    }
+
     if (jm === 11 && jd === 29) {
       return {
-        key: 'sepandarmazgan',
-        label: 'سپندارمذگان · روز عشق ایرانی',
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #fdf2f8 0%, #fce7f3 100%)', accent: '#e11d48' },
+        id: 'sepandarmazgan',
+        title: 'جشن سپندارمذگان (روز عشق ایرانی)',
+        desc: 'قلب‌های رنگی و تپنده به پاس مهر و عشق',
+        emoji: '💖',
+        effect: 'sepandarmazgan',
+        themeOverride: {
+          bg1: '#fce7f3', bg2: '#f3e8ff',
+          accent: '#ec4899', accent2: '#a855f7',
+          text: '#500724', muted: '#9d174d',
+          selectedBg: '#db2777', isDark: false,
+        },
       };
     }
-    if (isChaharshanbeSuri(jy, jm, jd)) {
-      return {
-        key: 'chaharshanbe_suri',
-        label: 'چهارشنبه‌سوری · زردی من از تو',
-        isDark: true,
-        palette: { bg: 'linear-gradient(155deg, #1c1008 0%, #3b1708 100%)', accent: '#fb923c' },
-      };
-    }
-    if (gm === 1 && gd === 1) {
-      return {
-        key: 'new_year',
-        label: 'سال نو میلادی (۱ ژانویه)',
-        isDark: true,
-        palette: { bg: 'linear-gradient(155deg, #0b1630 0%, #1e2952 100%)', accent: '#38bdf8' },
-      };
-    }
-    if (gm === 10 && gd === 31) {
-      return {
-        key: 'halloween',
-        label: 'هالووین (۳۱ اکتبر)',
-        isDark: true,
-        palette: { bg: 'linear-gradient(155deg, #1a0f24 0%, #2d1409 100%)', accent: '#f97316' },
-      };
-    }
-    if (gm === 3 && gd === 8) {
-      return {
-        key: 'womens_day',
-        label: 'روز جهانی زن (۸ مارس)',
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #fae8ff 0%, #fce7f3 100%)', accent: '#c026d3' },
-      };
-    }
-    if (gm === 11 && gd === 19) {
-      return {
-        key: 'mens_day',
-        label: 'روز جهانی مرد (۱۹ نوامبر)',
-        isDark: false,
-        palette: { bg: 'linear-gradient(155deg, #e0f2fe 0%, #e2e8f0 100%)', accent: '#1d4ed8' },
-      };
-    }
-    return null;
-  },
 
-  hasDot(jy, jm, jd) {
-    return Boolean(this.detect(jy, jm, jd));
-  },
-};
+    if (jm === 12 && jd === getChaharshanbeSuriDay(jy)) {
+      return {
+        id: 'chaharshanbe',
+        title: 'چهارشنبه‌سوری مبارک',
+        desc: 'سرخی تو از من، زردی من از تو — آتش، هیزم و جرقه‌های شبانه',
+        emoji: '🔥',
+        effect: 'chaharshanbe',
+        themeOverride: {
+          bg1: '#1f0b09', bg2: '#45120a',
+          surface: 'rgba(255,255,255,0.1)', surfaceStrong: 'rgba(255,255,255,0.2)',
+          border: 'rgba(249,115,22,0.42)', accent: '#f97316', accent2: '#facc15',
+          text: '#fff7ed', muted: '#fed7aa', greg: '#fdba74',
+          todayRing: '#facc15', selectedBg: '#ea580c', selectedText: '#ffffff',
+          isDark: true,
+        },
+      };
+    }
+
+    return null;
+  }
+}

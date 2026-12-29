@@ -1,9 +1,13 @@
 import { JalaliUtils } from '../../../utils/jalali.js';
 import { DietIcons } from '../diet-icons.js';
-import { mountSearchSelect } from '../search-select.js';
 import { showToast } from '../app-toast.js';
-import { MONTH_THEMES, SpecialOccasions } from './calendar-themes.js';
+import { MONTH_THEMES, SpecialOccasions, getChaharshanbeSuriDay } from './calendar-themes.js';
 import { SeasonalMotionEngine } from './seasonal-motion-engine.js';
+
+const G_MONTHS_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
 
 export class PersianCalendarComponent {
   constructor(container, { name, value = '', placeholder = 'سال/ماه/روز', maxToday = true }) {
@@ -15,8 +19,7 @@ export class PersianCalendarComponent {
     this.selected = JalaliUtils.parseJalaliDMY(value);
     this.viewYear = this.selected ? this.selected.jy : this.today.jy;
     this.viewMonth = this.selected ? this.selected.jm : this.today.jm;
-    this.activeDay = this.selected ? this.selected.jd : this.today.jd;
-    this.modalBackdrop = null;
+    this.popover = null;
     this.engine = null;
     this._mountInput();
   }
@@ -44,19 +47,20 @@ export class PersianCalendarComponent {
 
     this.trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (this.modalBackdrop) this.close();
+      if (this.popover) this.close();
       else this.open();
     });
 
     document.addEventListener('click', (e) => {
-      if (this.modalBackdrop && !this.container.contains(e.target)) {
+      if (this.popover && !this.container.contains(e.target)) {
         this.close();
       }
     });
 
     this.container.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.modalBackdrop) this.close();
+      if (e.key === 'Escape' && this.popover) this.close();
     });
+
     this.input.addEventListener('blur', () => {
       const raw = this.input.value.trim();
       if (!raw) {
@@ -65,7 +69,7 @@ export class PersianCalendarComponent {
       }
       const parsed = JalaliUtils.parseJalaliDMY(raw);
       if (!parsed) {
-        showToast('فرمت تاریخ باید به شکل سال/ماه/روز باشه (نمونه: 1375/06/15)', 'error');
+        showToast('فرمت تاریخ باید به شکل روز/ماه/سال باشه', 'error');
         this.input.value = this.selected
           ? JalaliUtils.formatJalaliDMY(this.selected.jy, this.selected.jm, this.selected.jd)
           : '';
@@ -81,71 +85,96 @@ export class PersianCalendarComponent {
       this.selected = parsed;
       this.viewYear = parsed.jy;
       this.viewMonth = parsed.jm;
-      this.activeDay = parsed.jd;
       this.input.value = JalaliUtils.formatJalaliDMY(parsed.jy, parsed.jm, parsed.jd);
     });
   }
 
   open() {
-    if (this.modalBackdrop) return;
+    if (this.popover) return;
     const popover = document.createElement('div');
     popover.className = 'p4s-popover';
     popover.innerHTML = `
-      <div class="p4s-modal" dir="rtl" role="dialog" aria-label="تقویم چهارفصل تاریخ تولد">
-        <canvas class="p4s-canvas"></canvas>
-        <div class="p4s-content">
-          <div class="p4s-header">
-            <div class="p4s-nav-row">
-              <button type="button" class="p4s-nav-btn" data-nav="prev-year" title="سال قبل">«</button>
-              <button type="button" class="p4s-nav-btn" data-nav="prev-month" title="ماه قبل">‹</button>
-              <div class="p4s-dual-selectors">
-                <div class="p4s-selector-row">
-                  <div id="jMonthSelect"></div>
-                  <div id="jYearSelect"></div>
-                </div>
-                <div class="p4s-selector-row p4s-selector-row--greg" dir="ltr">
-                  <div id="gMonthSelect"></div>
-                  <div id="gYearSelect"></div>
-                </div>
+      <div id="calendarCard" class="calendar-card" dir="rtl" role="dialog" aria-label="تقویم شمسی چهارفصل">
+        <canvas id="seasonCanvas"></canvas>
+
+        <div class="calendar-content">
+          <!-- هدر و انتخابگر دوگانه -->
+          <div class="cal-glass-bar cal-header-bar">
+            <div class="cal-meta-row">
+              <div class="cal-meta-title">
+                <span id="themeBadgeDot" class="cal-theme-dot"></span>
+                <span id="themeTitleText" class="cal-theme-title">فروردین • شکوفه‌های بهاری</span>
               </div>
-              <button type="button" class="p4s-nav-btn" data-nav="next-month" title="ماه بعد">›</button>
-              <button type="button" class="p4s-nav-btn" data-nav="next-year" title="سال بعد">»</button>
+              <span id="selectedDateSummary" class="cal-date-summary"></span>
             </div>
-            <div class="p4s-occasion-banner" id="p4s-occasion-banner"></div>
+
+            <!-- ردیف بالا: ناوبری و انتخابگر شمسی -->
+            <div class="cal-nav-row">
+              <div class="cal-nav-group">
+                <button id="prevYearBtn" type="button" class="cal-nav-btn" title="سال قبل">«</button>
+                <button id="prevMonthBtn" type="button" class="cal-nav-btn" title="ماه قبل">‹</button>
+              </div>
+
+              <div class="cal-select-group">
+                <select id="jMonthSelect" class="cal-select cal-select--month" aria-label="ماه شمسی"></select>
+                <select id="jYearSelect" class="cal-select cal-select--year" aria-label="سال شمسی"></select>
+              </div>
+
+              <div class="cal-nav-group">
+                <button id="nextMonthBtn" type="button" class="cal-nav-btn" title="ماه بعد">›</button>
+                <button id="nextYearBtn" type="button" class="cal-nav-btn" title="سال بعد">»</button>
+              </div>
+            </div>
+
+            <!-- ردیف پایین: انتخابگر میلادی بدون لیبل اضافه -->
+            <div class="cal-select-group cal-select-group--greg">
+              <select id="gMonthSelect" class="cal-select cal-select--month" aria-label="ماه میلادی"></select>
+              <select id="gYearSelect" class="cal-select cal-select--year" aria-label="سال میلادی"></select>
+            </div>
           </div>
 
-          <div class="p4s-weekdays">
-            ${JalaliUtils.JALALI_WEEKDAYS_SHORT.map((w) => `<span>${w}</span>`).join('')}
+          <!-- بنر مناسبت ویژه -->
+          <div id="occasionBanner" class="cal-glass-bar cal-occasion-banner is-hidden">
+            <span id="occasionIconBox" class="cal-occasion-icon"></span>
+            <div class="cal-occasion-info">
+              <div id="occasionTitle" class="cal-occasion-title"></div>
+              <div id="occasionDesc" class="cal-occasion-desc"></div>
+            </div>
           </div>
-          <div class="p4s-grid" id="p4s-grid"></div>
 
-          <details class="p4s-test-panel">
+          <!-- نام روزهای هفته -->
+          <div class="cal-weekdays">
+            <div>ش</div>
+            <div>ی</div>
+            <div>د</div>
+            <div>س</div>
+            <div>چ</div>
+            <div>پ</div>
+            <div class="cal-weekday-friday">ج</div>
+          </div>
+
+          <!-- شبکه روزها -->
+          <div id="calendarGrid" class="cal-grid"></div>
+
+          <!-- پنل تست سریع -->
+          <details class="cal-test-details">
             <summary>تست سریع ماه‌ها و مناسبت‌ها</summary>
-            <div class="p4s-test-chips">
-              ${Object.entries(MONTH_THEMES).map(([m, t]) => `<button type="button" class="p4s-test-btn" data-test-month="${m}">${t.name}</button>`).join('')}
-              <button type="button" class="p4s-test-btn" data-test-date="1405/01/01">۱ فروردین</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/01/06">۶ فروردین (سکه)</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/01/10">۱۰ فروردین</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/01/13">سیزده‌به‌در</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/09/30">شب یلدا</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/11/29">سپندارمذگان</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/12/15">روز درختکاری</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/12/26">چهارشنبه‌سوری</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/10/11">سال نو میلادی</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/08/09">هالووین</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/12/17">روز زن</button>
-              <button type="button" class="p4s-test-btn" data-test-date="1405/08/28">روز مرد</button>
+            <div class="cal-test-sections">
+              <div id="monthTestButtons" class="cal-test-grid"></div>
+              <div id="occasionTestButtons" class="cal-test-grid"></div>
+              <div id="nowruzTestButtons" class="cal-test-grid cal-test-grid--nowruz"></div>
             </div>
           </details>
 
-          <div class="p4s-footer">
-            <button type="button" class="btn btn--secondary p4s-today-btn">برو به امروز</button>
-            <div class="p4s-footer__actions">
-              <button type="button" class="eraser-btn p4s-clear-btn" aria-label="پاک کردن">
+          <!-- فوتر -->
+          <div class="cal-footer">
+            <button id="todayBtn" type="button" class="cal-today-btn">برو به امروز</button>
+            <div class="cal-footer-actions">
+              <button id="clearCalBtn" type="button" class="eraser-btn cal-clear-btn" aria-label="پاک کردن">
                 ${DietIcons.broom({ animated: true })}
                 <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
               </button>
-              <button type="button" class="p4s-close-icon-btn p4s-close-btn" aria-label="بستن" title="بستن">✕</button>
+              <button id="closeCalBtn" type="button" class="cal-close-btn" aria-label="بستن" title="بستن">✕</button>
             </div>
           </div>
         </div>
@@ -153,226 +182,315 @@ export class PersianCalendarComponent {
     `;
 
     this.container.appendChild(popover);
-    this.modalBackdrop = popover;
+    this.popover = popover;
+    this.card = popover.querySelector('#calendarCard');
+    this.canvas = popover.querySelector('#seasonCanvas');
+
+    this.jMonthSelect = popover.querySelector('#jMonthSelect');
+    this.jYearSelect = popover.querySelector('#jYearSelect');
+    this.gMonthSelect = popover.querySelector('#gMonthSelect');
+    this.gYearSelect = popover.querySelector('#gYearSelect');
+
+    this.prevYearBtn = popover.querySelector('#prevYearBtn');
+    this.prevMonthBtn = popover.querySelector('#prevMonthBtn');
+    this.nextMonthBtn = popover.querySelector('#nextMonthBtn');
+    this.nextYearBtn = popover.querySelector('#nextYearBtn');
+
+    this.grid = popover.querySelector('#calendarGrid');
+    this.themeTitleText = popover.querySelector('#themeTitleText');
+    this.selectedDateSummary = popover.querySelector('#selectedDateSummary');
+
+    this.occasionBanner = popover.querySelector('#occasionBanner');
+    this.occasionIconBox = popover.querySelector('#occasionIconBox');
+    this.occasionTitle = popover.querySelector('#occasionTitle');
+    this.occasionDesc = popover.querySelector('#occasionDesc');
+
+    this.todayBtn = popover.querySelector('#todayBtn');
+    this.clearCalBtn = popover.querySelector('#clearCalBtn');
+    this.closeCalBtn = popover.querySelector('#closeCalBtn');
+
     popover.addEventListener('click', (e) => e.stopPropagation());
-    requestAnimationFrame(() => popover.setAttribute('data-visible', 'true'));
 
-    const canvas = popover.querySelector('.p4s-canvas');
-    this.engine = new SeasonalMotionEngine(canvas);
-    this.engine.start();
+    this.engine = new SeasonalMotionEngine(this.canvas);
+    this._populateSelects();
+    this._buildTestPanel();
+    this._bindModalEvents();
+    this._render();
 
-    this._wireModalEvents();
-    this._renderModal();
+    requestAnimationFrame(() => {
+      if (this.popover) {
+        this.popover.setAttribute('data-visible', 'true');
+        this.engine?.resize();
+      }
+    });
   }
 
   close() {
-    if (!this.modalBackdrop) return;
-    const popover = this.modalBackdrop;
-    this.modalBackdrop = null;
+    if (!this.popover) return;
     this.engine?.stop();
     this.engine = null;
-    popover.removeAttribute('data-visible');
-    window.setTimeout(() => popover.remove(), 170);
+    this.popover.remove();
+    this.popover = null;
   }
 
-  _wireModalEvents() {
-    const b = this.modalBackdrop;
-    b.querySelector('.p4s-close-btn').addEventListener('click', () => this.close());
-    b.querySelector('.p4s-clear-btn').addEventListener('click', () => {
+  _populateSelects() {
+    this.jMonthSelect.innerHTML = JalaliUtils.JALALI_MONTHS
+      .map((m, i) => `<option value="${i + 1}">${m}</option>`)
+      .join('');
+
+    const maxJYear = this.maxToday ? this.today.jy : 1450;
+    let jYearsHtml = '';
+    for (let y = 1300; y <= maxJYear; y += 1) {
+      jYearsHtml += `<option value="${y}">${JalaliUtils.toFaDigits(y)}</option>`;
+    }
+    this.jYearSelect.innerHTML = jYearsHtml;
+
+    this.gMonthSelect.innerHTML = JalaliUtils.GREGORIAN_MONTHS
+      .map((m, i) => `<option value="${i + 1}">${m}</option>`)
+      .join('');
+
+    const maxGYear = this.maxToday ? new Date().getFullYear() : 2071;
+    let gYearsHtml = '';
+    for (let y = 1921; y <= maxGYear; y += 1) {
+      gYearsHtml += `<option value="${y}">${y}</option>`;
+    }
+    this.gYearSelect.innerHTML = gYearsHtml;
+  }
+
+  _bindModalEvents() {
+    this.closeCalBtn.addEventListener('click', () => this.close());
+
+    this.clearCalBtn.addEventListener('click', () => {
       this.selected = null;
       this.input.value = '';
-      this.close();
-    });
-    b.querySelector('.p4s-today-btn').addEventListener('click', () => {
       this.viewYear = this.today.jy;
       this.viewMonth = this.today.jm;
-      this.activeDay = this.today.jd;
+      this._render();
+    });
+
+    this.todayBtn.addEventListener('click', () => {
       this.selected = { ...this.today };
+      this.viewYear = this.today.jy;
+      this.viewMonth = this.today.jm;
       this.input.value = JalaliUtils.formatJalaliDMY(this.today.jy, this.today.jm, this.today.jd);
-      this._renderModal();
+      this._render();
     });
 
-    const minYear = 1300;
-    const maxYear = this.maxToday ? this.today.jy : this.today.jy + 10;
+    this.prevMonthBtn.addEventListener('click', () => this._shiftMonth(-1));
+    this.nextMonthBtn.addEventListener('click', () => this._shiftMonth(1));
+    this.prevYearBtn.addEventListener('click', () => this._shiftYear(-1));
+    this.nextYearBtn.addEventListener('click', () => this._shiftYear(1));
 
-    b.querySelector('[data-nav="prev-month"]').addEventListener('click', () => {
-      this.viewMonth -= 1;
-      if (this.viewMonth < 1) {
-        this.viewMonth = 12;
-        this.viewYear = Math.max(minYear, this.viewYear - 1);
-      }
-      this._renderModal();
-    });
-    b.querySelector('[data-nav="next-month"]').addEventListener('click', () => {
-      this.viewMonth += 1;
-      if (this.viewMonth > 12) {
-        this.viewMonth = 1;
-        this.viewYear = Math.min(maxYear, this.viewYear + 1);
-      }
-      this._renderModal();
-    });
-    b.querySelector('[data-nav="prev-year"]').addEventListener('click', () => {
-      this.viewYear = Math.max(minYear, this.viewYear - 1);
-      this._renderModal();
-    });
-    b.querySelector('[data-nav="next-year"]').addEventListener('click', () => {
-      this.viewYear = Math.min(maxYear, this.viewYear + 1);
-      this._renderModal();
+    this.jMonthSelect.addEventListener('change', (e) => {
+      this.viewMonth = Number(e.target.value);
+      this._render();
     });
 
-    b.querySelectorAll('[data-test-month]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.viewMonth = Number(btn.dataset.testMonth);
-        this.activeDay = 15;
-        this._renderModal();
-      });
+    this.jYearSelect.addEventListener('change', (e) => {
+      this.viewYear = Number(e.target.value);
+      this._render();
     });
 
-    b.querySelectorAll('[data-test-date]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const parsed = JalaliUtils.parseJalaliDMY(btn.dataset.testDate);
-        if (!parsed) return;
-        this.viewYear = parsed.jy;
-        this.viewMonth = parsed.jm;
-        this.activeDay = parsed.jd;
-        this._renderModal();
-      });
-    });
+    this.gMonthSelect.addEventListener('change', () => this._jumpFromGregorianSelect());
+    this.gYearSelect.addEventListener('change', () => this._jumpFromGregorianSelect());
   }
 
-  _renderModal() {
-    if (!this.modalBackdrop) return;
-    const modal = this.modalBackdrop.querySelector('.p4s-modal');
-    const monthTheme = MONTH_THEMES[this.viewMonth] || MONTH_THEMES[1];
-    const occasion = SpecialOccasions.detect(this.viewYear, this.viewMonth, this.activeDay);
-
-    const activeBg = occasion?.palette?.bg || monthTheme.bg;
-    const activeAccent = occasion?.palette?.accent || monthTheme.accent;
-    const isDark = Boolean(occasion ? occasion.isDark : monthTheme.isDark);
-
-    modal.style.background = activeBg;
-    modal.style.setProperty('--p4s-accent', activeAccent);
-    modal.classList.toggle('is-dark', isDark);
-
-    this.engine?.setScene(monthTheme.motion, occasion?.key || null);
-
-    const banner = modal.querySelector('#p4s-occasion-banner');
-    banner.textContent = occasion
-      ? occasion.label
-      : `${monthTheme.name} · فصل ${monthTheme.season}`;
-
-    this._renderDualSelectors(modal);
-    this._renderGrid(modal);
+  _jumpFromGregorianSelect() {
+    const gm = Number(this.gMonthSelect.value);
+    const gy = Number(this.gYearSelect.value);
+    const j = JalaliUtils.toJalaali(gy, gm, 15);
+    this.viewYear = j.jy;
+    this.viewMonth = j.jm;
+    this._render();
   }
 
-  _renderDualSelectors(modal) {
-    const minJYear = 1300;
-    const maxJYear = this.maxToday ? this.today.jy : this.today.jy + 10;
-
-    mountSearchSelect(modal.querySelector('#jMonthSelect'), {
-      name: 'p4s_j_month',
-      compact: true,
-      value: String(this.viewMonth),
-      options: JalaliUtils.JALALI_MONTHS.map((m, idx) => ({ value: String(idx + 1), label: m })),
-      onChange: (val) => {
-        this.viewMonth = Number(val);
-        this._renderModal();
-      },
-    });
-
-    mountSearchSelect(modal.querySelector('#jYearSelect'), {
-      name: 'p4s_j_year',
-      compact: true,
-      value: String(this.viewYear),
-      options: Array.from({ length: maxJYear - minJYear + 1 }, (_, i) => {
-        const y = maxJYear - i;
-        return { value: String(y), label: JalaliUtils.toFaDigits(y) };
-      }),
-      onChange: (val) => {
-        this.viewYear = Number(val);
-        this._renderModal();
-      },
-    });
-
-    const greg = JalaliUtils.toGregorian(this.viewYear, this.viewMonth, 15);
-    const todayGreg = JalaliUtils.toGregorian(this.today.jy, this.today.jm, this.today.jd);
-    const minGYear = 1921;
-    const maxGYear = this.maxToday ? todayGreg.gy : todayGreg.gy + 10;
-
-    mountSearchSelect(modal.querySelector('#gMonthSelect'), {
-      name: 'p4s_g_month',
-      compact: true,
-      value: String(greg.gm),
-      options: JalaliUtils.GREGORIAN_MONTHS.map((m, idx) => ({ value: String(idx + 1), label: m })),
-      onChange: (val) => {
-        const j = JalaliUtils.toJalaali(greg.gy, Number(val), 15);
-        this.viewYear = Math.min(maxJYear, Math.max(minJYear, j.jy));
-        this.viewMonth = j.jm;
-        this._renderModal();
-      },
-    });
-
-    mountSearchSelect(modal.querySelector('#gYearSelect'), {
-      name: 'p4s_g_year',
-      compact: true,
-      value: String(greg.gy),
-      options: Array.from({ length: maxGYear - minGYear + 1 }, (_, i) => {
-        const y = maxGYear - i;
-        return { value: String(y), label: String(y) };
-      }),
-      onChange: (val) => {
-        const j = JalaliUtils.toJalaali(Number(val), greg.gm, 15);
-        this.viewYear = Math.min(maxJYear, Math.max(minJYear, j.jy));
-        this.viewMonth = j.jm;
-        this._renderModal();
-      },
-    });
+  _shiftMonth(delta) {
+    this.viewMonth += delta;
+    if (this.viewMonth > 12) {
+      this.viewMonth = 1;
+      this.viewYear += 1;
+    } else if (this.viewMonth < 1) {
+      this.viewMonth = 12;
+      this.viewYear -= 1;
+    }
+    this._render();
   }
 
-  _renderGrid(modal) {
-    const grid = modal.querySelector('#p4s-grid');
-    const daysInMonth = JalaliUtils.jalaaliMonthLength(this.viewYear, this.viewMonth);
-    const startOffset = JalaliUtils.getJalaliWeekdayIndex(this.viewYear, this.viewMonth, 1);
+  _shiftYear(delta) {
+    const maxY = this.maxToday ? this.today.jy : 1450;
+    this.viewYear = Math.min(maxY, Math.max(1300, this.viewYear + delta));
+    this._render();
+  }
 
-    const cells = [];
-    for (let i = 0; i < startOffset; i += 1) {
-      cells.push('<span class="p4s-empty"></span>');
+  _jumpToJalali(jy, jm, jd) {
+    this.selected = { jy, jm, jd };
+    this.viewYear = jy;
+    this.viewMonth = jm;
+    this._render();
+  }
+
+  _jumpToGregorian(gy, gm, gd) {
+    const j = JalaliUtils.toJalaali(gy, gm, gd);
+    this._jumpToJalali(j.jy, j.jm, j.jd);
+  }
+
+  _applyTheme(themeObj) {
+    const r = this.card.style;
+    r.setProperty('--cal-bg-1', themeObj.bg1);
+    r.setProperty('--cal-bg-2', themeObj.bg2);
+    r.setProperty('--cal-surface', themeObj.surface);
+    r.setProperty('--cal-surface-strong', themeObj.surfaceStrong);
+    r.setProperty('--cal-border', themeObj.border);
+    r.setProperty('--cal-accent', themeObj.accent);
+    r.setProperty('--cal-accent-2', themeObj.accent2);
+    r.setProperty('--cal-text', themeObj.text);
+    r.setProperty('--cal-muted', themeObj.muted);
+    r.setProperty('--cal-greg', themeObj.greg);
+    r.setProperty('--cal-today-ring', themeObj.todayRing);
+    r.setProperty('--cal-selected-bg', themeObj.selectedBg);
+    r.setProperty('--cal-selected-text', themeObj.selectedText);
+    this.card.classList.toggle('is-dark', Boolean(themeObj.isDark));
+  }
+
+  _render() {
+    if (!this.popover) return;
+    const baseTheme = MONTH_THEMES[this.viewMonth];
+    const activeTarget = this.selected || { jy: this.viewYear, jm: this.viewMonth, jd: 15 };
+    const occasion = SpecialOccasions.detect(activeTarget.jy, activeTarget.jm, activeTarget.jd);
+    const activeTheme = occasion ? { ...baseTheme, ...occasion.themeOverride } : baseTheme;
+
+    this._applyTheme(activeTheme);
+    this.engine.setEffect(
+      occasion ? occasion.effect : baseTheme.effect,
+      occasion ? occasion.subItem || null : null
+    );
+
+    this.jMonthSelect.value = String(this.viewMonth);
+    this.jYearSelect.value = String(this.viewYear);
+    const midGreg = JalaliUtils.toGregorian(this.viewYear, this.viewMonth, 15);
+    this.gMonthSelect.value = String(midGreg.gm);
+    this.gYearSelect.value = String(midGreg.gy);
+
+    const selG = JalaliUtils.toGregorian(activeTarget.jy, activeTarget.jm, activeTarget.jd);
+    this.themeTitleText.textContent = occasion
+      ? occasion.title
+      : `${baseTheme.name} • ${baseTheme.effectLabel}`;
+    this.selectedDateSummary.textContent = this.selected
+      ? `${JalaliUtils.toFaDigits(this.selected.jd)} ${JalaliUtils.JALALI_MONTHS[this.selected.jm - 1]} ${JalaliUtils.toFaDigits(this.selected.jy)}`
+      : '';
+
+    if (occasion) {
+      this.occasionBanner.classList.remove('is-hidden');
+      this.occasionIconBox.innerHTML = occasion.iconHtml
+        ? occasion.iconHtml
+        : `<span class="cal-occasion-emoji">${occasion.emoji}</span>`;
+      this.occasionTitle.textContent = occasion.title;
+      this.occasionDesc.textContent = `${occasion.desc} (${selG.gd} ${G_MONTHS_SHORT[selG.gm - 1]} ${selG.gy})`;
+    } else {
+      this.occasionBanner.classList.add('is-hidden');
     }
 
-    for (let day = 1; day <= daysInMonth; day += 1) {
-      const candidate = { jy: this.viewYear, jm: this.viewMonth, jd: day };
-      const isFuture = this.maxToday && JalaliUtils.compareJalali(candidate, this.today) > 0;
-      const isToday = JalaliUtils.compareJalali(candidate, this.today) === 0;
-      const isSelected = this.selected && JalaliUtils.compareJalali(candidate, this.selected) === 0;
-      const hasDot = SpecialOccasions.hasDot(this.viewYear, this.viewMonth, day);
-      const { gd } = JalaliUtils.toGregorian(this.viewYear, this.viewMonth, day);
+    const monthLen = JalaliUtils.jalaaliMonthLength(this.viewYear, this.viewMonth);
+    const firstWeekday = JalaliUtils.getJalaliWeekdayIndex(this.viewYear, this.viewMonth, 1);
 
-      cells.push(`
-        <button
-          type="button"
-          class="p4s-day ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''}"
-          data-day="${day}"
-          ${isFuture ? 'disabled' : ''}
-        >
-          <span class="p4s-day-num">${JalaliUtils.toFaDigits(day)}</span>
-          <span class="cal-greg-num">${gd}</span>
-          ${hasDot ? '<span class="cal-occasion-dot" aria-hidden="true"></span>' : ''}
+    let html = '';
+    for (let i = 0; i < firstWeekday; i += 1) {
+      html += '<div class="cal-day-cell is-other-month"></div>';
+    }
+
+    for (let d = 1; d <= monthLen; d += 1) {
+      const weekday = (firstWeekday + d - 1) % 7;
+      const isFriday = weekday === 6;
+      const cellDate = { jy: this.viewYear, jm: this.viewMonth, jd: d };
+      const isToday = JalaliUtils.compareJalali(cellDate, this.today) === 0;
+      const isSelected = Boolean(this.selected && JalaliUtils.compareJalali(cellDate, this.selected) === 0);
+      const isFuture = this.maxToday && JalaliUtils.compareJalali(cellDate, this.today) > 0;
+      const g = JalaliUtils.toGregorian(this.viewYear, this.viewMonth, d);
+      const occ = SpecialOccasions.detect(this.viewYear, this.viewMonth, d);
+
+      const classes = [
+        'cal-day-cell',
+        isFriday ? 'is-friday' : '',
+        isToday ? 'is-today' : '',
+        isSelected ? 'is-selected' : '',
+      ].filter(Boolean).join(' ');
+
+      html += `
+        <button type="button" class="${classes}" data-day="${d}" ${isFuture ? 'disabled' : ''}>
+          ${occ ? `<span class="cal-occasion-dot" title="${occ.title}"></span>` : ''}
+          <span class="cal-jalali-num">${JalaliUtils.toFaDigits(d)}</span>
+          <span class="cal-greg-num">${g.gd}</span>
         </button>
-      `);
+      `;
     }
 
-    while (cells.length < 42) {
-      cells.push('<span class="p4s-empty"></span>');
-    }
+    this.grid.innerHTML = html;
 
-    grid.innerHTML = cells.join('');
-    grid.querySelectorAll('.p4s-day').forEach((btn) => {
+    this.grid.querySelectorAll('button[data-day]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const day = Number(btn.dataset.day);
-        this.activeDay = day;
-        this.selected = { jy: this.viewYear, jm: this.viewMonth, jd: day };
-        this.input.value = JalaliUtils.formatJalaliDMY(this.viewYear, this.viewMonth, day);
-        this._renderModal();
+        const d = Number(btn.getAttribute('data-day'));
+        this.selected = { jy: this.viewYear, jm: this.viewMonth, jd: d };
+        this.input.value = JalaliUtils.formatJalaliDMY(this.viewYear, this.viewMonth, d);
+        this._render();
+      });
+    });
+
+    setTimeout(() => this.engine?.resize(), 10);
+  }
+
+  _buildTestPanel() {
+    const monthBox = this.popover.querySelector('#monthTestButtons');
+    monthBox.innerHTML = JalaliUtils.JALALI_MONTHS.map((name, idx) => {
+      const m = idx + 1;
+      const th = MONTH_THEMES[m];
+      return `
+        <button type="button" data-month="${m}" class="cal-test-chip">
+          <span class="cal-test-dot" style="background:${th.accent}"></span>
+          <span>${name}</span>
+        </button>
+      `;
+    }).join('');
+
+    monthBox.querySelectorAll('button[data-month]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = Number(btn.getAttribute('data-month'));
+        this._jumpToJalali(this.viewYear, m, 15);
+      });
+    });
+
+    const occasionsList = [
+      { label: '🍉 شب یلدا', fn: () => this._jumpToJalali(1405, 9, 30) },
+      { label: '🎄 سال نو میلادی', fn: () => this._jumpToGregorian(2027, 1, 1) },
+      { label: '🎃 هالووین', fn: () => this._jumpToGregorian(2026, 10, 31) },
+      { label: '🔥 چهارشنبه‌سوری', fn: () => this._jumpToJalali(1405, 12, getChaharshanbeSuriDay(1405)) },
+      { label: '🌳 روز درختکاری', fn: () => this._jumpToJalali(1405, 12, 15) },
+      { label: '💐 روز جهانی زن', fn: () => this._jumpToGregorian(2026, 3, 8) },
+      { label: '🎁 روز جهانی مرد', fn: () => this._jumpToGregorian(2026, 11, 19) },
+      { label: '💖 سپندارمذگان', fn: () => this._jumpToJalali(1405, 11, 29) },
+      { label: '🌿 سیزده‌بدر', fn: () => this._jumpToJalali(1405, 1, 13) },
+    ];
+
+    const occBox = this.popover.querySelector('#occasionTestButtons');
+    occBox.innerHTML = occasionsList
+      .map((o, i) => `<button type="button" data-occ="${i}" class="cal-test-chip">${o.label}</button>`)
+      .join('');
+
+    occBox.querySelectorAll('button[data-occ]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        occasionsList[Number(btn.getAttribute('data-occ'))].fn();
+      });
+    });
+
+    const nowruzBox = this.popover.querySelector('#nowruzTestButtons');
+    let nrHtml = '';
+    for (let d = 1; d <= 13; d += 1) {
+      const emoji = d === 13 ? '🌿' : SpecialOccasions.haftSinItems[d].emoji;
+      nrHtml += `<button type="button" data-nr="${d}" class="cal-test-chip cal-test-chip--nr">${emoji} ${JalaliUtils.toFaDigits(d)}</button>`;
+    }
+    nowruzBox.innerHTML = nrHtml;
+    nowruzBox.querySelectorAll('button[data-nr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this._jumpToJalali(1405, 1, Number(btn.getAttribute('data-nr')));
       });
     });
   }
