@@ -2,7 +2,10 @@
  * Reusable Searchable Dropdown component for fields with more than 2 options.
  * Keeps a hidden input synced so standard FormData(form) works seamlessly.
  */
-export function mountSearchSelect(container, { name, options, value = '', placeholder = 'انتخاب کن...' }) {
+export function mountSearchSelect(
+  container,
+  { name, options, value = '', placeholder = 'انتخاب کن...', compact = false, onChange = null }
+) {
   let selectedValue = value;
   let isOpen = false;
   let query = '';
@@ -10,6 +13,7 @@ export function mountSearchSelect(container, { name, options, value = '', placeh
   const selectedOption = () => options.find((opt) => opt.value === selectedValue);
 
   container.classList.add('search-select');
+  if (compact) container.classList.add('search-select--compact');
   container.innerHTML = `
     <input type="hidden" name="${name}" value="${selectedValue}" />
     <button type="button" class="search-select__trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -56,11 +60,13 @@ export function mountSearchSelect(container, { name, options, value = '', placeh
       .join('');
 
     listEl.querySelectorAll('.search-select__option').forEach((item) => {
-      item.addEventListener('click', () => {
+      item.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         selectedValue = item.dataset.value;
         hiddenInput.value = selectedValue;
         labelEl.textContent = selectedOption()?.label || placeholder;
         close();
+        if (typeof onChange === 'function') onChange(selectedValue);
       });
     });
   }

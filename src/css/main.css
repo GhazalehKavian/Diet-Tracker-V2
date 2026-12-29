@@ -894,6 +894,21 @@ body {
   color: var(--text-muted);
 }
 
+/* Compact Search-Dropdown inside Calendar Header */
+.search-select--compact .search-select__trigger {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 76px;
+  border-radius: 8px;
+}
+
+.search-select--compact .search-select__panel {
+  width: 150px;
+  left: auto;
+  right: 0;
+}
+
 /* Header Door Logout Button + "بدرود" Tooltip */
 .door-logout-btn {
   position: relative;
@@ -1262,58 +1277,50 @@ body {
   transform: scale(1);
 }
 
-.ptime__cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.ptime__steppers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  padding: 0.25rem 0;
 }
 
-.ptime__col {
+.ptime__unit {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-.ptime__col-title {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.ptime__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  max-height: 170px;
-  overflow-y: auto;
-  padding-inline: 0.15rem;
-}
-
-.ptime__item {
-  border: none;
+.ptime__step-btn {
+  width: 58px;
+  height: 28px;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.35rem;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-  transition: background-color 120ms ease;
-}
-
-.ptime__item:hover {
   background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms var(--ease-out);
 }
 
-.ptime__item.is-selected {
-  background: var(--accent-primary);
-  color: #ffffff;
+.ptime__step-btn:active {
+  transform: scale(0.95);
+}
+
+.ptime__num-input {
+  width: 58px;
+  text-align: center;
+  font-size: 1.05rem;
   font-weight: 700;
+  padding: 0.35rem;
 }
 
-[data-theme="dark"] .ptime__item.is-selected {
-  color: #0b1412;
+.ptime__colon {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 1.25rem;
 }
 
 /* Auth Layout */

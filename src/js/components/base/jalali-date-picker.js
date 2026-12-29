@@ -11,6 +11,7 @@ import {
 } from '../../utils/jalali.js';
 import { showToast } from './app-toast.js';
 import { DietIcons } from './diet-icons.js';
+import { mountSearchSelect } from './search-select.js';
 
 /**
  * Reusable Jalali (Persian) Date Picker supporting DD/MM/YYYY manual entry and calendar selection.
@@ -48,7 +49,7 @@ export function mountJalaliDatePicker(
         </div>
         <div class="jdate__title">
           <span class="jdate__month-label"></span>
-          <select class="jdate__year-select" aria-label="انتخاب سال"></select>
+          <div class="jdate__year-select-wrap"></div>
         </div>
         <div class="jdate__nav-group">
           <button type="button" class="jdate__nav-btn" data-action="next-month" title="ماه بعد">›</button>
@@ -70,15 +71,29 @@ export function mountJalaliDatePicker(
   const trigger = container.querySelector('.jdate__trigger');
   const popover = container.querySelector('.jdate__popover');
   const monthLabel = container.querySelector('.jdate__month-label');
-  const yearSelect = container.querySelector('.jdate__year-select');
+  const yearSelectWrap = container.querySelector('.jdate__year-select-wrap');
   const grid = container.querySelector('.jdate__grid');
 
   const minYear = 1300;
   const maxYear = maxToday ? today.jy : today.jy + 10;
-  yearSelect.innerHTML = Array.from({ length: maxYear - minYear + 1 }, (_, idx) => {
+  const yearOptions = Array.from({ length: maxYear - minYear + 1 }, (_, idx) => {
     const y = maxYear - idx;
-    return `<option value="${y}">${toPersianDigits(y)}</option>`;
-  }).join('');
+    return { value: String(y), label: toPersianDigits(y) };
+  });
+
+  function mountYearDropdown() {
+    mountSearchSelect(yearSelectWrap, {
+      name: `${name}_year_picker`,
+      options: yearOptions,
+      value: String(viewYear),
+      placeholder: toPersianDigits(viewYear),
+      compact: true,
+      onChange: (val) => {
+        viewYear = Number(val);
+        renderCalendar();
+      },
+    });
+  }
 
   function renderCalendar() {
     if (maxToday && (viewYear > today.jy || (viewYear === today.jy && viewMonth > today.jm))) {
@@ -87,7 +102,7 @@ export function mountJalaliDatePicker(
     }
 
     monthLabel.textContent = JALALI_MONTHS[viewMonth - 1];
-    yearSelect.value = String(viewYear);
+    mountYearDropdown();
 
     const season =
       viewMonth <= 3
@@ -172,11 +187,6 @@ export function mountJalaliDatePicker(
     viewYear = parsed.jy;
     viewMonth = parsed.jm;
     input.value = formatJalaliDMY(parsed.jy, parsed.jm, parsed.jd);
-  });
-
-  yearSelect.addEventListener('change', () => {
-    viewYear = Number(yearSelect.value);
-    renderCalendar();
   });
 
   container.querySelector('[data-action="prev-month"]').addEventListener('click', () => {

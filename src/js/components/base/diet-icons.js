@@ -58,10 +58,15 @@ export const DietIcons = {
 
   clock: () => `
     <svg class="diet-icon diet-icon--wiggle" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <circle cx="14" cy="14" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.7"/>
-      <path d="M14 8.5V14l3.5 2" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="10.5" cy="11.5" r=".9" fill="#0f172a" class="kawaii-eye"/>
-      <circle cx="17.5" cy="11.5" r=".9" fill="#0f172a" class="kawaii-eye"/>
+      <circle cx="8" cy="7.5" r="3" fill="#fda4af"/>
+      <circle cx="20" cy="7.5" r="3" fill="#fda4af"/>
+      <circle cx="14" cy="15.5" r="9.2" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.6"/>
+      <circle cx="11.2" cy="14.5" r="1" fill="#1e293b" class="kawaii-eye"/>
+      <circle cx="16.8" cy="14.5" r="1" fill="#1e293b" class="kawaii-eye"/>
+      <circle cx="9.6" cy="16.2" r="1.1" fill="#fda4af"/>
+      <circle cx="18.4" cy="16.2" r="1.1" fill="#fda4af"/>
+      <path d="M12.5 17.2c.8.8 2.2.8 3 0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M14 10v2.2l1.6 1" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
   `,
 };
