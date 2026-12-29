@@ -181,3 +181,40 @@ export function compareJalali(a, b) {
   if (a.jd !== b.jd) return a.jd < b.jd ? -1 : 1;
   return 0;
 }
+
+export const GREGORIAN_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+export function gregorianMonthLength(gy, gm) {
+  return new Date(gy, gm, 0).getDate();
+}
+
+export const JalaliUtils = {
+  JALALI_MONTHS,
+  GREGORIAN_MONTHS,
+  JALALI_WEEKDAYS_SHORT,
+  toJalaali,
+  toGregorian,
+  isLeapJalaaliYear,
+  jalaaliMonthLength,
+  gregorianMonthLength,
+  getTodayJalali,
+  getJalaliWeekdayIndex,
+  normalizeDigits,
+  toFaDigits: toPersianDigits,
+  formatJalaliDMY,
+  parseJalaliDMY,
+  compareJalali,
+};

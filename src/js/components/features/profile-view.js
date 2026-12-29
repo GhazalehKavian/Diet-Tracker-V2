@@ -3,6 +3,7 @@ import { storage } from '../../storage/indexeddb-adapter.js';
 import { showToast } from '../base/app-toast.js';
 import { mountSearchSelect } from '../base/search-select.js';
 import { mountJalaliDatePicker } from '../base/jalali-date-picker.js';
+import { mountPersianFourSeasonsCalendar } from '../base/persian-four-seasons/persian-four-seasons-calendar.js';
 import { mountPersianTimePicker } from '../base/persian-time-picker.js';
 import { DietIcons } from '../base/diet-icons.js';
 import { toPersianDigits } from '../../utils/jalali.js';
@@ -405,10 +406,10 @@ export async function renderProfileView(container, session, onSignedOut) {
     placeholder: 'هدفت از رژیم رو انتخاب کن...',
   });
 
-  mountJalaliDatePicker(container.querySelector('#birth-date-picker'), {
+  mountPersianFourSeasonsCalendar(container.querySelector('#birth-date-picker'), {
     name: 'birthDate',
     value: profile?.birthDate || '',
-    placeholder: 'روز/ماه/سال',
+    placeholder: 'سال/ماه/روز',
     maxToday: true,
   });
 

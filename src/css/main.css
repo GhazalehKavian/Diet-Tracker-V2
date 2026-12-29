@@ -1842,6 +1842,247 @@ body {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* PersianFourSeasonsCalendar Modal Component */
+.p4s-modal {
+  position: relative;
+  width: min(440px, 94vw);
+  max-height: 90dvh;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  font-family: "Vazirmatn", var(--font-sans);
+  color: #18221f;
+  display: flex;
+  flex-direction: column;
+}
+
+.p4s-modal.is-dark {
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.p4s-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.p4s-content {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.p4s-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.p4s-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.p4s-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.p4s-modal.is-dark .p4s-nav-btn {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.p4s-dual-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.p4s-selector-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.p4s-selector-row .search-select--compact .search-select__trigger {
+  width: 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.78);
+  color: #18221f;
+  font-size: 0.8rem;
+}
+
+.p4s-modal.is-dark .p4s-selector-row .search-select--compact .search-select__trigger {
+  background: rgba(15, 23, 42, 0.65);
+  color: #f8fafc;
+}
+
+.p4s-occasion-banner {
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--p4s-accent, var(--accent-primary));
+}
+
+.p4s-modal.is-dark .p4s-occasion-banner {
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.p4s-weekdays,
+.p4s-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.p4s-weekdays {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.p4s-grid {
+  grid-template-rows: repeat(6, 44px);
+}
+
+.p4s-day {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(4px);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+}
+
+.p4s-modal.is-dark .p4s-day {
+  background: rgba(15, 23, 42, 0.52);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.p4s-day:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.p4s-modal.is-dark .p4s-day:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.p4s-day:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.p4s-day.is-today {
+  border: 2px solid var(--p4s-accent, var(--accent-primary));
+}
+
+.p4s-day.is-selected {
+  background: var(--p4s-accent, var(--accent-primary));
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.p4s-day-num {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.cal-greg-num {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  font-size: 0.62rem;
+  opacity: 0.7;
+  line-height: 1;
+}
+
+.cal-occasion-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--p4s-accent, #e11d48);
+}
+
+.p4s-day.is-selected .cal-occasion-dot {
+  background: #ffffff;
+}
+
+.p4s-test-panel {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.78rem;
+}
+
+.p4s-modal.is-dark .p4s-test-panel {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.p4s-test-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.p4s-test-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+}
+
+.p4s-test-btn {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  color: #18221f;
+  font-family: inherit;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.p4s-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
 .section-actions {
   display: flex;
   flex-wrap: wrap;
