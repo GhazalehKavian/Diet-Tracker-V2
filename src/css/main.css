@@ -163,8 +163,59 @@ body {
 }
 
 .eraser-btn .diet-icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Kawaii Broom CLEAR_DELETE_DATA Motion */
+.diet-icon--broom.is-animated .broom-body {
+  transform-origin: 24px 6px;
+  animation: broomSweep 1.7s var(--ease-in-out) infinite;
+}
+
+.diet-icon--broom.is-animated .broom-debris {
+  animation: broomPushDebris 1.7s var(--ease-out) infinite;
+}
+
+.diet-icon--broom.is-animated .broom-trail,
+.diet-icon--broom.is-animated .broom-sparkles {
+  animation: broomShimmer 1.7s ease-in-out infinite;
+}
+
+@keyframes broomSweep {
+  0%, 100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  45% {
+    transform: rotate(-10deg) translate3d(-2px, 0.5px, 0);
+  }
+  70% {
+    transform: rotate(4deg) translate3d(1px, 0, 0);
+  }
+}
+
+@keyframes broomPushDebris {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(2px, 0, 0) scale(1);
+  }
+  55% {
+    opacity: 0.9;
+    transform: translate3d(-4px, -1px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-9px, -2px, 0) scale(0.82);
+  }
+}
+
+@keyframes broomShimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .eraser-btn__tooltip {
@@ -1640,7 +1691,11 @@ body {
   .diet-icon--pulse,
   .diet-icon--heartbeat,
   .star-border-btn__glow,
-  .jdate__particle {
+  .jdate__particle,
+  .diet-icon--broom.is-animated .broom-body,
+  .diet-icon--broom.is-animated .broom-debris,
+  .diet-icon--broom.is-animated .broom-trail,
+  .diet-icon--broom.is-animated .broom-sparkles {
     animation: none;
   }
 }

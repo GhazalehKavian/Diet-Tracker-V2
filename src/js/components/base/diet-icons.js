@@ -70,15 +70,66 @@ export const DietIcons = {
     </svg>
   `,
 
-  eraser: () => `
-    <svg class="diet-icon diet-icon--eraser" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <g transform="rotate(-18 14 14)">
-        <rect x="6" y="5" width="16" height="18" rx="4" fill="#fda4af" stroke="#e11d48" stroke-width="1.5"/>
-        <rect x="6" y="14" width="16" height="9" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
-        <circle cx="11.5" cy="10.2" r=".95" fill="#1e293b" class="kawaii-eye"/>
-        <circle cx="16.5" cy="10.2" r=".95" fill="#1e293b" class="kawaii-eye"/>
-        <path d="M12.8 11.8c.6.6 1.8.6 2.4 0" stroke="#1e293b" stroke-width="1.1" stroke-linecap="round"/>
+  /**
+   * Canonical CLEAR_DELETE_DATA icon: Kawaii straw broom sweeping pastel data cubes.
+   * @param {{ animated?: boolean }} [opts]
+   */
+  broom: ({ animated = true } = {}) => `
+    <svg class="diet-icon diet-icon--broom ${animated ? 'is-animated' : ''}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="broomStraw" x1="12" y1="14" x2="22" y2="29" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#eab308"/>
+        </linearGradient>
+        <linearGradient id="broomTrail" x1="4" y1="30" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5eead4" stop-opacity="0"/>
+          <stop offset="60%" stop-color="#5eead4" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Mint-cyan glowing sweep trail -->
+      <path class="broom-trail" d="M5 30c6 1.5 13 0.5 19-3.2" stroke="url(#broomTrail)" stroke-width="2.6" stroke-linecap="round"/>
+
+      <!-- Pastel blue & peach 3D data cubes + paper scrap + dust puff -->
+      <g class="broom-debris">
+        <rect x="4.5" y="23.5" width="4.5" height="4.5" rx="1.1" fill="#93c5fd" stroke="#3b82f6" stroke-width="0.9"/>
+        <rect x="10" y="26.2" width="3.8" height="3.8" rx="0.9" fill="#fdba74" stroke="#ea580c" stroke-width="0.9"/>
+        <path d="M8.5 21.5l2.6-1 0.8 2.2-2.6 1z" fill="#fef3c7" stroke="#d97706" stroke-width="0.7"/>
+        <circle cx="5.2" cy="29.5" r="1.6" fill="#ffffff" opacity="0.85"/>
+        <circle cx="7.4" cy="30.2" r="1.2" fill="#ffffff" opacity="0.75"/>
+      </g>
+
+      <!-- Tiny shimmering sparkles -->
+      <g class="broom-sparkles">
+        <path d="M7 17.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#5eead4"/>
+        <circle cx="29" cy="14" r="1.1" fill="#fde047"/>
+      </g>
+
+      <!-- Kawaii Straw Broom Character -->
+      <g class="broom-body">
+        <!-- Caramel-wood handle -->
+        <path d="M26.5 4.2L18.2 15.5" stroke="#8d5b34" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M26.5 4.2L18.2 15.5" stroke="#c68b59" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Muted brown bands -->
+        <rect x="14.2" y="13.8" width="7.2" height="2.6" rx="1.2" transform="rotate(34 17.8 15.1)" fill="#78492a" stroke="#5c361d" stroke-width="0.9"/>
+
+        <!-- Honey-straw bristles -->
+        <path d="M14.5 15.2l7.2 4.8c2.2 3.2 2.4 6.6 1.2 9.2-3.8 1.2-8.2-0.4-11.2-3.4 0.3-3.6 1.2-7.2 2.8-10.6z" fill="url(#broomStraw)" stroke="#a16207" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M14.2 25.5l1.3-2.5M17.2 27.3l1.1-2.6M20.2 28.1l0.6-2.4" stroke="#a16207" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+
+        <!-- Happy smiling face with glossy eyes & rosy cheeks -->
+        <circle cx="15.8" cy="20.4" r="1.05" fill="#1e293b" class="kawaii-eye"/>
+        <circle cx="15.5" cy="20" r="0.35" fill="#ffffff"/>
+        <circle cx="19.3" cy="22.1" r="1.05" fill="#1e293b" class="kawaii-eye"/>
+        <circle cx="19" cy="21.7" r="0.35" fill="#ffffff"/>
+        <circle cx="14.4" cy="21.4" r="0.9" fill="#fda4af"/>
+        <circle cx="20.3" cy="23.4" r="0.9" fill="#fda4af"/>
+        <path d="M16.2 22.3c.6.7 1.6.9 2.2.3" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/>
       </g>
     </svg>
   `,
+
+  eraser: () => DietIcons.broom({ animated: true }),
 };
