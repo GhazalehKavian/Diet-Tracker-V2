@@ -203,18 +203,24 @@ export class SeasonalMotionEngine {
 
     if (key.startsWith('nowruz_')) {
       const day = Number(key.split('_')[1]);
-      this._renderHaftSinItem(ctx, w * 0.82, h * 0.78, day);
+      this._renderHaftSinItem(ctx, w * 0.78, h * 0.74, day);
+      // Floating golden Nowruz sparkles
+      this.drawStar4(ctx, w * 0.18, h * 0.25, 8, '#fbbf24', 0.75);
+      this.drawStar4(ctx, w * 0.84, h * 0.28, 7, '#f472b6', 0.7);
     } else if (key === 'sizdah_bedar') {
-      // Knotted sabzeh with red ribbon
+      // Knotted sabzeh with red ribbon + butterflies + green leaves
       ctx.fillStyle = '#16a34a';
-      roundedRectPath(ctx, w * 0.74, h * 0.66, 36, 52, 12);
+      roundedRectPath(ctx, w * 0.68, h * 0.62, 46, 62, 16);
       ctx.fill();
       ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(w * 0.72, h * 0.76);
-      ctx.lineTo(w * 0.87, h * 0.76);
+      ctx.moveTo(w * 0.66, h * 0.74);
+      ctx.lineTo(w * 0.84, h * 0.74);
       ctx.stroke();
+      this.drawPetal(ctx, w * 0.22, h * 0.34, 10, Math.sin(this.tick * 0.15) * 0.5, '#0ea5e9');
+      this.drawPetal(ctx, w * 0.28, h * 0.34, 10, -Math.sin(this.tick * 0.15) * 0.5, '#38bdf8');
+      this.drawPetal(ctx, w * 0.18, h * 0.76, 12, -0.4, '#22c55e');
     } else if (key === 'arbor_day') {
       // Fresh green saplings
       ctx.strokeStyle = '#78350f';
@@ -281,80 +287,144 @@ export class SeasonalMotionEngine {
   }
 
   _renderHaftSinItem(ctx, cx, cy, day) {
-    if (day === 6) {
+    if (day === 1) {
+      // Red apple + purple hyacinth (Sonbol)
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(cx - 26, cy + 8, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath();
+      ctx.ellipse(cx - 20, cy - 16, 8, 4, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      // Purple hyacinth cluster
+      [0, -10, 10].forEach((dy, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#a855f7' : '#c084fc';
+        ctx.beginPath();
+        ctx.arc(cx + 18 + (idx % 2) * 6, cy - 12 + dy, 9, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (day === 2) {
+      // Crimson sumac bowl + white jasmine flowers
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath();
+      ctx.arc(cx - 16, cy + 12, 22, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      [0, 1, 2, 3, 4].forEach((i) => {
+        const a = (i * Math.PI * 2) / 5;
+        ctx.beginPath();
+        ctx.arc(cx + 18 + Math.cos(a) * 8, cy - 6 + Math.sin(a) * 8, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (day === 3) {
+      // Golden-brown samanu bowl + white tuberose
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath();
+      ctx.arc(cx - 14, cy + 12, 24, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.arc(cx + 18, cy - 16, 9, 0, Math.PI * 2);
+      ctx.arc(cx + 22, cy - 2, 8, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (day === 4) {
+      // Senjed berries + silvery-green leaves
+      ctx.fillStyle = '#92400e';
+      [-14, 0, 14].forEach((dx, i) => {
+        ctx.beginPath();
+        ctx.ellipse(cx + dx, cy + (i % 2) * 10, 10, 13, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      this.drawPetal(ctx, cx - 22, cy - 14, 12, -0.5, '#86efac');
+    } else if (day === 5) {
+      // Lush sprouting green sabzeh
+      ctx.fillStyle = '#fef3c7';
+      roundedRectPath(ctx, cx - 26, cy + 14, 52, 16, 6);
+      ctx.fill();
+      ctx.fillStyle = '#16a34a';
+      roundedRectPath(ctx, cx - 22, cy - 24, 44, 40, 14);
+      ctx.fill();
+    } else if (day === 6) {
       // Gold coins
-      [0, 12, -10].forEach((dx, i) => {
+      [0, 14, -12].forEach((dx, i) => {
         ctx.fillStyle = '#eab308';
         ctx.beginPath();
-        ctx.arc(cx + dx, cy - i * 10, 14, 0, Math.PI * 2);
+        ctx.arc(cx + dx, cy - i * 11, 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#fef08a';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       });
     } else if (day === 7) {
       // Red vinegar bottle
       ctx.fillStyle = '#dc2626';
-      roundedRectPath(ctx, cx - 14, cy - 28, 28, 44, 8);
+      roundedRectPath(ctx, cx - 16, cy - 28, 32, 48, 9);
       ctx.fill();
       ctx.fillStyle = '#991b1b';
-      roundedRectPath(ctx, cx - 6, cy - 42, 12, 16, 3);
+      roundedRectPath(ctx, cx - 7, cy - 44, 14, 18, 3);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      roundedRectPath(ctx, cx - 11, cy - 10, 22, 14, 3);
       ctx.fill();
     } else if (day === 8) {
-      // Garlic bulb
+      // Multi-clove garlic bulb with green shoots
       ctx.fillStyle = '#fef3c7';
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 18, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 4, 22, 17, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#16a34a';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 14);
-      ctx.lineTo(cx, cy - 28);
+      ctx.moveTo(cx, cy - 13);
+      ctx.lineTo(cx, cy - 30);
       ctx.stroke();
     } else if (day === 9) {
-      // Framed mirror
+      // Framed mirror with glass reflection
       ctx.fillStyle = '#b45309';
-      roundedRectPath(ctx, cx - 20, cy - 32, 40, 52, 8);
+      roundedRectPath(ctx, cx - 22, cy - 34, 44, 56, 9);
       ctx.fill();
       ctx.fillStyle = '#bae6fd';
-      roundedRectPath(ctx, cx - 15, cy - 27, 30, 42, 5);
+      roundedRectPath(ctx, cx - 16, cy - 28, 32, 44, 6);
       ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, cy - 18);
+      ctx.lineTo(cx + 8, cy);
+      ctx.stroke();
     } else if (day === 10) {
-      // 7 colored eggs
+      // 7 colored eggs with bands/dots
       const eggColors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#14b8a6'];
       eggColors.forEach((c, idx) => {
         ctx.fillStyle = c;
         ctx.beginPath();
-        ctx.ellipse(cx - 36 + idx * 11, cy + (idx % 2) * 8, 7, 10, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx - 38 + idx * 12, cy + (idx % 2) * 9, 8, 11, 0, 0, Math.PI * 2);
         ctx.fill();
       });
     } else if (day === 11) {
-      // Goldfish bowl
+      // Goldfish bowl with gentle swimming motion
       ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 25, 0, Math.PI * 2);
       ctx.stroke();
+      const swim = Math.sin(this.tick * 0.08) * 5;
       ctx.fillStyle = '#fb923c';
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 10, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + swim, cy, 11, 6, 0, 0, Math.PI * 2);
       ctx.fill();
     } else if (day === 12) {
-      // Candle & flower
+      // Candle with flickering flame & flower
       ctx.fillStyle = '#fef3c7';
-      roundedRectPath(ctx, cx - 9, cy - 24, 18, 40, 4);
+      roundedRectPath(ctx, cx - 10, cy - 24, 20, 44, 5);
       ctx.fill();
       ctx.fillStyle = '#f59e0b';
+      const flameH = 9 + Math.sin(this.tick * 0.2) * 2;
       ctx.beginPath();
-      ctx.ellipse(cx, cy - 32, 5, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy - 33, 5, flameH, 0, 0, Math.PI * 2);
       ctx.fill();
-    } else {
-      // Apple / Hyacinth / Sabzeh / Senjed / Samanu
-      ctx.fillStyle = day === 1 ? '#ef4444' : '#22c55e';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-      ctx.fill();
+      this.drawPetal(ctx, cx + 22, cy + 10, 10, 0.3, '#f472b6');
     }
   }
 

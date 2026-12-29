@@ -2027,10 +2027,15 @@ body {
   border: 2px solid var(--p4s-accent, var(--accent-primary));
 }
 
-.p4s-day.is-selected {
+.p4s-day.is-selected,
+.p4s-day.is-selected:hover:not(:disabled) {
   background: var(--p4s-accent, var(--accent-primary));
   color: #ffffff;
   font-weight: 700;
+}
+
+.p4s-day.is-selected:hover:not(:disabled) {
+  filter: brightness(0.92);
 }
 
 .p4s-day-num {
