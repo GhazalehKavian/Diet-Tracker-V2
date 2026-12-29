@@ -4,6 +4,7 @@ import { renderProfileView } from './components/features/profile-view.js';
 import { showToast } from './components/base/app-toast.js';
 
 const THEME_KEY = 'diet_v2_theme';
+const RUNNING_VERSION = '0.2.29';
 let isRefreshing = false;
 
 /**
@@ -37,15 +38,49 @@ function applyTheme(theme) {
 }
 
 /**
- * Registers the PWA service worker and auto-reloads when a new version activates.
+ * Clears all caches and reloads the page when a newer app version is detected.
+ */
+async function forceRefreshToLatest() {
+  if (isRefreshing) return;
+  isRefreshing = true;
+
+  if ('caches' in window) {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+  }
+  window.location.reload();
+}
+
+/**
+ * Polls version.json bypassing all caches so open tabs auto-reload on new releases.
+ */
+function startVersionWatcher() {
+  const checkVersion = async () => {
+    if (isRefreshing || !navigator.onLine) return;
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.version && data.version !== RUNNING_VERSION) {
+        await forceRefreshToLatest();
+      }
+    } catch {
+      // Offline or server restarting; ignore silently
+    }
+  };
+
+  window.addEventListener('focus', checkVersion);
+  window.setInterval(checkVersion, 3000);
+}
+
+/**
+ * Registers the PWA service worker for offline support.
  */
 async function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (isRefreshing) return;
-    isRefreshing = true;
-    window.location.reload();
+    forceRefreshToLatest();
   });
 
   try {
@@ -53,23 +88,7 @@ async function registerServiceWorker() {
       scope: './',
       updateViaCache: 'none',
     });
-
-    registration.addEventListener('updatefound', () => {
-      const installing = registration.installing;
-      if (!installing) return;
-      installing.addEventListener('statechange', () => {
-        if (installing.state === 'activated' && navigator.serviceWorker.controller && !isRefreshing) {
-          isRefreshing = true;
-          window.location.reload();
-        }
-      });
-    });
-
     await registration.update();
-
-    // Check for new versions when tab regains focus or periodically while open
-    window.addEventListener('focus', () => registration.update());
-    window.setInterval(() => registration.update(), 5000);
   } catch (error) {
     console.warn('Service worker registration skipped:', error);
   }
@@ -105,6 +124,7 @@ async function renderApp() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
+  startVersionWatcher();
   const logoutBtn = document.getElementById('header-logout-btn');
   logoutBtn?.addEventListener('click', async () => {
     logoutBtn.classList.add('is-leaving');

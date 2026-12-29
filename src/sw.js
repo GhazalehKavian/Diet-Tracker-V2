@@ -1,4 +1,4 @@
-const CACHE_NAME = 'diet-tracker-v0.2.28';
+const CACHE_NAME = 'diet-tracker-v0.2.29';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -45,7 +45,7 @@ self.addEventListener('activate', (event) => {
 // falls back to cache seamlessly when offline.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  if (event.request.url.endsWith('/sw.js')) return;
+  if (event.request.url.endsWith('/sw.js') || event.request.url.includes('/version.json')) return;
 
   event.respondWith(
     fetch(event.request)
