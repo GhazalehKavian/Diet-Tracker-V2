@@ -1145,12 +1145,92 @@ body {
   z-index: 0;
 }
 
-.jdate__bg-motif svg {
+.jdate__particle {
   position: absolute;
-  bottom: 24px;
-  left: 6px;
-  width: 110px;
-  height: 110px;
+  font-size: 0.95rem;
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.jdate__particle--fall {
+  top: -12%;
+  animation: motifFallDrift 4.8s linear infinite;
+}
+
+.jdate__particle--rain {
+  top: -12%;
+  font-size: 0.85rem;
+  animation: motifRain 2.1s linear infinite;
+}
+
+.jdate__particle--rise {
+  bottom: -10%;
+  animation: motifRise 4.4s var(--ease-out) infinite;
+}
+
+.jdate__particle--glow {
+  top: 18%;
+  animation: motifGlow 3.2s var(--ease-in-out) infinite;
+}
+
+@keyframes motifFallDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-18px, 290px, 0) rotate(140deg);
+  }
+}
+
+@keyframes motifRain {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, 300px, 0);
+  }
+}
+
+@keyframes motifRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  20% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -270px, 0) scale(1.1);
+  }
+}
+
+@keyframes motifGlow {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 0.46;
+    transform: scale(1.12) rotate(18deg);
+  }
 }
 
 .jdate__popover > *:not(.jdate__bg-motif) {
@@ -1553,7 +1633,8 @@ body {
   .diet-icon--wiggle,
   .diet-icon--pulse,
   .diet-icon--heartbeat,
-  .star-border-btn__glow {
+  .star-border-btn__glow,
+  .jdate__particle {
     animation: none;
   }
 }
