@@ -48,9 +48,9 @@ body {
 }
 
 .brand__logo {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 }
 
 .app-title {
@@ -424,6 +424,78 @@ body {
   margin: 0 0 0.375rem;
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+.auth-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.auth-heading__emblem {
+  width: 2.6rem;
+  height: 2.6rem;
+  flex-shrink: 0;
+}
+
+/* Main Emblem Motion */
+.diet-icon--emblem.is-animated .emblem-boy,
+.diet-icon--emblem.is-animated .emblem-girl {
+  transform-origin: center 40px;
+  animation: emblemBreathe 2.8s var(--ease-in-out) infinite;
+}
+
+.diet-icon--emblem.is-animated .emblem-girl {
+  animation-delay: 0.35s;
+}
+
+.diet-icon--emblem.is-animated .emblem-girl-wink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girlWink 3.4s ease-in-out infinite;
+}
+
+.diet-icon--emblem.is-animated .emblem-center-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dietHeartbeat 1.4s var(--ease-out) infinite;
+}
+
+.diet-icon--emblem.is-animated .emblem-hearts {
+  animation: emblemHeartFloat 2.6s var(--ease-in-out) infinite;
+}
+
+.diet-icon--emblem.is-animated .emblem-sparkles {
+  animation: broomShimmer 2s ease-in-out infinite;
+}
+
+@keyframes emblemBreathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes girlWink {
+  0%, 82%, 100% {
+    transform: scaleY(1);
+  }
+  90% {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes emblemHeartFloat {
+  0%, 100% {
+    opacity: 0.75;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2.5px);
+  }
 }
 
 .card__subtitle {
@@ -1751,7 +1823,13 @@ body {
   .diet-icon--clock.is-animated .clock-hour-hand,
   .diet-icon--clock.is-animated .clock-sparkles,
   .diet-icon--calendar.is-animated .cal-page,
-  .diet-icon--calendar.is-animated .cal-sparkles {
+  .diet-icon--calendar.is-animated .cal-sparkles,
+  .diet-icon--emblem.is-animated .emblem-boy,
+  .diet-icon--emblem.is-animated .emblem-girl,
+  .diet-icon--emblem.is-animated .emblem-girl-wink,
+  .diet-icon--emblem.is-animated .emblem-center-heart,
+  .diet-icon--emblem.is-animated .emblem-hearts,
+  .diet-icon--emblem.is-animated .emblem-sparkles {
     animation: none;
   }
 }

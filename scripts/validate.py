@@ -26,6 +26,7 @@ REQUIRED_PATHS = [
     "docs/icon/clear-delete-data-broom.md",
     "docs/icon/select-time-meal-reminder-clock.md",
     "docs/icon/select-date-calendar.md",
+    "docs/icon/main-system-diet-health-tracker.md",
     "src/index.html",
     "src/manifest.webmanifest",
     "src/sw.js",

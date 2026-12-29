@@ -29,7 +29,10 @@ export async function renderAuthView(container, onAuthenticated) {
       <div class="auth-wrapper">
         <section class="card">
           <span class="fun-pill">${DietIcons.apple()}<span>رفیق خوش‌اخلاق</span></span>
-          <h2 class="card__title">${isLogin ? 'خوش برگشتی رفیق!' : 'بیا با هم شروع کنیم!'}</h2>
+          <h2 class="card__title auth-heading">
+            ${DietIcons.mainEmblem({ animated: true, className: 'auth-heading__emblem' })}
+            <span>${isLogin ? 'خوش برگشتی رفیق!' : 'بیا با هم شروع کنیم!'}</span>
+          </h2>
           <p class="card__subtitle">
             ${
               isLogin
