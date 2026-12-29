@@ -56,17 +56,53 @@ export const DietIcons = {
     </svg>
   `,
 
-  clock: () => `
-    <svg class="diet-icon diet-icon--wiggle" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <circle cx="8" cy="7.5" r="3" fill="#fda4af"/>
-      <circle cx="20" cy="7.5" r="3" fill="#fda4af"/>
-      <circle cx="14" cy="15.5" r="9.2" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.6"/>
-      <circle cx="11.2" cy="14.5" r="1" fill="#1e293b" class="kawaii-eye"/>
-      <circle cx="16.8" cy="14.5" r="1" fill="#1e293b" class="kawaii-eye"/>
-      <circle cx="9.6" cy="16.2" r="1.1" fill="#fda4af"/>
-      <circle cx="18.4" cy="16.2" r="1.1" fill="#fda4af"/>
-      <path d="M12.5 17.2c.8.8 2.2.8 3 0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M14 10v2.2l1.6 1" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
+  /**
+   * Canonical SELECT_TIME_MEAL_REMINDER icon: Endearing wooden clock with wink & golden sparkles.
+   * @param {{ animated?: boolean }} [opts]
+   */
+  clock: ({ animated = true } = {}) => `
+    <svg class="diet-icon diet-icon--clock ${animated ? 'is-animated' : ''}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="clockDial" x1="10" y1="8" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef9c3"/>
+          <stop offset="100%" stop-color="#fde68a"/>
+        </linearGradient>
+        <linearGradient id="clockWood" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d49a6a"/>
+          <stop offset="100%" stop-color="#a86f42"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Tiny soft golden four-point sparkles around the rim -->
+      <g class="clock-sparkles">
+        <path d="M5.5 9.5l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="#fbbf24"/>
+        <path d="M30.5 22.5l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6z" fill="#fde047"/>
+        <path d="M28.5 6.2l.45.95.95.45-.95.45-.45.95-.45-.95-.95-.45.95-.45z" fill="#fbbf24"/>
+      </g>
+
+      <!-- Slightly tilted minimalist wooden clock -->
+      <g transform="rotate(-6 18 18)">
+        <circle cx="18" cy="18" r="12.2" fill="url(#clockWood)" stroke="#78492a" stroke-width="1.2"/>
+        <circle cx="18" cy="18" r="9.6" fill="url(#clockDial)" stroke="#8d5b34" stroke-width="0.9"/>
+
+        <!-- Minimalist muted brown hour markers (no numbers) -->
+        <path d="M18 9.8v1.4M18 24.8v1.4M9.8 18h1.4M24.8 18h1.4" stroke="#78492a" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- Clock hands -->
+        <path class="clock-hour-hand" d="M18 18l-2.8-2.4" stroke="#5c361d" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="clock-minute-hand" d="M18 18V12.2" stroke="#78492a" stroke-width="1.35" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="1.1" fill="#5c361d"/>
+
+        <!-- Glossy dark left eye & gentle twinkling wink on right eye -->
+        <circle cx="14.2" cy="18.6" r="1.15" fill="#1e293b"/>
+        <circle cx="13.85" cy="18.2" r="0.38" fill="#ffffff"/>
+        <path class="clock-wink" d="M20.3 18.8c.55-.75 1.75-.75 2.3 0" stroke="#1e293b" stroke-width="1.25" stroke-linecap="round"/>
+
+        <!-- Soft rosy blush cheeks & subtle warm smile -->
+        <circle cx="12.7" cy="20.4" r="1.05" fill="#fda4af" opacity="0.9"/>
+        <circle cx="23.1" cy="20.4" r="1.05" fill="#fda4af" opacity="0.9"/>
+        <path d="M16.5 21.3c.75.7 2.25.7 3 0" stroke="#5c361d" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
     </svg>
   `,
 
