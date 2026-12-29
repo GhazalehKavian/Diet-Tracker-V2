@@ -8,11 +8,11 @@ export const DietIcons = {
    */
   mainEmblem: ({ animated = false, className = '' } = {}) => {
     if (!animated) {
-      return `<img class="diet-icon diet-icon--emblem ${className}" src="./assets/icons/main-emblem.png" alt="" aria-hidden="true" />`;
+      return `<img class="diet-icon diet-icon--emblem ${className}" src="./assets/icons/main-emblem.png" alt="" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه" />`;
     }
     return `
-      <span class="emblem-stage ${className}" aria-hidden="true">
-        <img class="emblem-stage__img" src="./assets/icons/main-emblem.png" alt="" />
+      <span class="emblem-stage ${className}" data-emblem-preview role="button" tabindex="0" title="بزرگ‌نمایی لوگوی سامانه">
+        <img class="emblem-stage__img" src="./assets/icons/main-emblem.png" alt="نشان سامانه" />
         <span class="emblem-stage__heart emblem-stage__heart--1">💗</span>
         <span class="emblem-stage__heart emblem-stage__heart--2">💖</span>
         <span class="emblem-stage__sparkle emblem-stage__sparkle--1">✦</span>

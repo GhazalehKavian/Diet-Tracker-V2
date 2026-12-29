@@ -4,7 +4,7 @@ import { renderProfileView } from './components/features/profile-view.js';
 import { showToast } from './components/base/app-toast.js';
 
 const THEME_KEY = 'diet_v2_theme';
-const RUNNING_VERSION = '0.2.40';
+const RUNNING_VERSION = '0.2.41';
 let isRefreshing = false;
 
 /**
@@ -125,6 +125,13 @@ async function renderApp() {
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();
   startVersionWatcher();
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-emblem-preview]')) {
+      openEmblemPreview();
+    }
+  });
+
   const logoutBtn = document.getElementById('header-logout-btn');
   logoutBtn?.addEventListener('click', async () => {
     logoutBtn.classList.add('is-leaving');
@@ -138,3 +145,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   await registerServiceWorker();
   await renderApp();
 });
+
+function openEmblemPreview() {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'modal-backdrop';
+  backdrop.innerHTML = `
+    <div class="modal" role="dialog" aria-modal="true" aria-label="نمایش بزرگ لوگوی سامانه" style="max-width: 420px;">
+      <div class="modal__header">
+        <strong>نشان سامانه Diet Tracker V2</strong>
+        <button type="button" class="btn btn--secondary" data-close-modal>بستن</button>
+      </div>
+      <div class="modal__body emblem-preview-box">
+        <img class="emblem-preview-img" src="./assets/icons/main-emblem.png" alt="نشان سامانه Diet Tracker V2" />
+      </div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  requestAnimationFrame(() => backdrop.setAttribute('data-visible', 'true'));
+
+  const close = () => {
+    backdrop.removeAttribute('data-visible');
+    window.setTimeout(() => backdrop.remove(), 220);
+  };
+  backdrop.querySelector('[data-close-modal]').addEventListener('click', close);
+  backdrop.addEventListener('click', (ev) => {
+    if (ev.target === backdrop) close();
+  });
+}
