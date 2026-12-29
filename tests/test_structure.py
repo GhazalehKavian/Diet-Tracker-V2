@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -55,6 +56,17 @@ class ProjectStructureTests(unittest.TestCase):
         root_memory = (ROOT / "memory.md").read_text(encoding="utf-8")
         src_memory = (ROOT / "src/assets/memory.md").read_text(encoding="utf-8")
         self.assertEqual(root_memory, src_memory)
+
+    def test_all_js_relative_imports_resolve(self) -> None:
+        import_re = re.compile(r"""from\s+['"](\.[^'"]+)['"]""")
+        for js_file in (ROOT / "src/js").rglob("*.js"):
+            content = js_file.read_text(encoding="utf-8")
+            for rel_import in import_re.findall(content):
+                target = (js_file.parent / rel_import).resolve()
+                self.assertTrue(
+                    target.exists(),
+                    f"Broken JS import {rel_import!r} in {js_file.relative_to(ROOT)}",
+                )
 
 
 if __name__ == "__main__":
