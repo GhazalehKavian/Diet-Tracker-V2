@@ -1121,17 +1121,52 @@ body {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  width: min(310px, 90vw);
+  width: 312px;
+  max-width: 92vw;
   z-index: 60;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   padding: 0.75rem;
+  overflow: visible;
   transform-origin: top right;
   opacity: 0;
   transform: scale(0.97);
   transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.jdate__bg-motif {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  z-index: 0;
+}
+
+.jdate__bg-motif svg {
+  position: absolute;
+  bottom: 24px;
+  left: 6px;
+  width: 110px;
+  height: 110px;
+}
+
+.jdate__popover > *:not(.jdate__bg-motif) {
+  position: relative;
+  z-index: 1;
+}
+
+.jdate__season-note {
+  margin-top: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  background: var(--cal-soft, var(--bg-subtle));
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 .jdate__popover[data-open="true"] {
@@ -1261,15 +1296,19 @@ body {
   padding: 0.15rem 0.3rem;
 }
 
-.jdate__weekdays,
 .jdate__grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 34px);
   gap: 0.2rem;
   text-align: center;
 }
 
 .jdate__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  text-align: center;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
