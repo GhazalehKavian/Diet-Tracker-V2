@@ -69,4 +69,16 @@ export const DietIcons = {
       <path d="M14 10v2.2l1.6 1" stroke="#e11d48" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
   `,
+
+  eraser: () => `
+    <svg class="diet-icon diet-icon--eraser" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <g transform="rotate(-18 14 14)">
+        <rect x="6" y="5" width="16" height="18" rx="4" fill="#fda4af" stroke="#e11d48" stroke-width="1.5"/>
+        <rect x="6" y="14" width="16" height="9" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+        <circle cx="11.5" cy="10.2" r=".95" fill="#1e293b" class="kawaii-eye"/>
+        <circle cx="16.5" cy="10.2" r=".95" fill="#1e293b" class="kawaii-eye"/>
+        <path d="M12.8 11.8c.6.6 1.8.6 2.4 0" stroke="#1e293b" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+    </svg>
+  `,
 };

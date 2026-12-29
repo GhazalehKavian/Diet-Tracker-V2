@@ -145,6 +145,60 @@ body {
   animation: dietHeartbeat 1.35s var(--ease-out) infinite;
 }
 
+.eraser-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms var(--ease-out);
+}
+
+.eraser-btn:active {
+  transform: scale(0.92);
+}
+
+.eraser-btn .diet-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.eraser-btn__tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.94);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: var(--bg-page);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+  z-index: 80;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .eraser-btn:hover {
+    background: var(--danger-soft);
+  }
+  .eraser-btn:hover .diet-icon--eraser {
+    animation: dietWiggle 0.55s var(--ease-in-out) infinite;
+  }
+  .eraser-btn:hover .eraser-btn__tooltip,
+  .eraser-btn:focus-visible .eraser-btn__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
 /* Star-Border animated submit button (inspired by ReactBits StarBorder) */
 .star-border-btn {
   position: relative;
@@ -1085,49 +1139,68 @@ body {
   transform: scale(1);
 }
 
-/* Seasonal Jalali Calendar Palettes */
+/* Seasonal Jalali Calendar Palettes (Full Calendar Theme) */
 .jdate__popover[data-season="spring"] {
+  --cal-bg: #eefcf3;
   --cal-accent: #16a34a;
-  --cal-soft: rgba(22, 163, 74, 0.14);
+  --cal-soft: rgba(22, 163, 74, 0.16);
 }
 
 .jdate__popover[data-season="summer"] {
+  --cal-bg: #fff5ec;
   --cal-accent: #ea580c;
-  --cal-soft: rgba(234, 88, 12, 0.14);
+  --cal-soft: rgba(234, 88, 12, 0.16);
 }
 
 .jdate__popover[data-season="autumn"] {
+  --cal-bg: #fef8e7;
   --cal-accent: #d97706;
-  --cal-soft: rgba(217, 119, 6, 0.15);
+  --cal-soft: rgba(217, 119, 6, 0.17);
 }
 
 .jdate__popover[data-season="winter"] {
+  --cal-bg: #eef8ff;
   --cal-accent: #0284c7;
-  --cal-soft: rgba(2, 132, 199, 0.15);
+  --cal-soft: rgba(2, 132, 199, 0.16);
 }
 
 [data-theme="dark"] .jdate__popover[data-season="spring"] {
+  --cal-bg: #142f26;
   --cal-accent: #4ade80;
-  --cal-soft: rgba(74, 222, 128, 0.18);
+  --cal-soft: rgba(74, 222, 128, 0.2);
 }
 
 [data-theme="dark"] .jdate__popover[data-season="summer"] {
+  --cal-bg: #2e211b;
   --cal-accent: #fb923c;
-  --cal-soft: rgba(251, 146, 60, 0.18);
+  --cal-soft: rgba(251, 146, 60, 0.2);
 }
 
 [data-theme="dark"] .jdate__popover[data-season="autumn"] {
+  --cal-bg: #2c2519;
   --cal-accent: #fbbf24;
-  --cal-soft: rgba(251, 191, 36, 0.18);
+  --cal-soft: rgba(251, 191, 36, 0.2);
 }
 
 [data-theme="dark"] .jdate__popover[data-season="winter"] {
+  --cal-bg: #152b44;
   --cal-accent: #38bdf8;
-  --cal-soft: rgba(56, 189, 248, 0.18);
+  --cal-soft: rgba(56, 189, 248, 0.2);
 }
 
 .jdate__popover[data-season] {
+  background: var(--cal-bg, var(--bg-surface));
   border-color: var(--cal-accent);
+}
+
+.jdate__popover[data-season] .jdate__nav-btn,
+.jdate__popover[data-season] .jdate__today-btn {
+  border-color: var(--cal-soft);
+  background: var(--bg-surface);
+}
+
+.jdate__popover[data-season] .jdate__footer {
+  border-top-color: var(--cal-soft);
 }
 
 .jdate__header {

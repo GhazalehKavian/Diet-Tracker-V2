@@ -62,7 +62,10 @@ export function mountJalaliDatePicker(
       <div class="jdate__grid"></div>
       <div class="jdate__footer">
         <button type="button" class="btn btn--secondary jdate__today-btn">برو به امروز</button>
-        <button type="button" class="btn btn--secondary jdate__clear-btn">پاک کردن</button>
+        <button type="button" class="eraser-btn jdate__clear-btn" aria-label="پاک کردن">
+          ${DietIcons.eraser()}
+          <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
+        </button>
       </div>
     </div>
   `;

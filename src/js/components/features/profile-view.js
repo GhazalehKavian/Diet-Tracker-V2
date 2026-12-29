@@ -4,6 +4,7 @@ import { showToast } from '../base/app-toast.js';
 import { mountSearchSelect } from '../base/search-select.js';
 import { mountJalaliDatePicker } from '../base/jalali-date-picker.js';
 import { mountPersianTimePicker } from '../base/persian-time-picker.js';
+import { DietIcons } from '../base/diet-icons.js';
 import { toPersianDigits } from '../../utils/jalali.js';
 
 const WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
@@ -233,7 +234,10 @@ export async function renderProfileView(container, session, onSignedOut) {
         (item, index) => `
         <span class="chip ${warmClass}">
           <span>${escapeHtml(item)}</span>
-          <button type="button" class="chip__remove" data-chip-remove="${key}" data-index="${index}" aria-label="حذف">×</button>
+          <button type="button" class="eraser-btn" data-chip-remove="${key}" data-index="${index}" aria-label="پاک کردن">
+            ${DietIcons.eraser()}
+            <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
+          </button>
         </span>
       `
       )
@@ -264,7 +268,10 @@ export async function renderProfileView(container, session, onSignedOut) {
             · ${escapeHtml(toPersianDigits(item.startTime))} تا ${escapeHtml(toPersianDigits(item.endTime))}
             · ${escapeHtml(item.activity)}
           </span>
-          <button type="button" class="chip__remove" data-workout-remove="${index}" aria-label="حذف ورزش">×</button>
+          <button type="button" class="eraser-btn" data-workout-remove="${index}" aria-label="پاک کردن">
+            ${DietIcons.eraser()}
+            <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
+          </button>
         </div>
       `
       )

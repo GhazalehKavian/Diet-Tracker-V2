@@ -57,7 +57,10 @@ export function mountPersianTimePicker(container, { name, id = '', value = '', p
         </div>
       </div>
       <div class="jdate__footer">
-        <button type="button" class="btn btn--secondary jdate__clear-btn">پاک کردن</button>
+        <button type="button" class="eraser-btn jdate__clear-btn" aria-label="پاک کردن">
+          ${DietIcons.eraser()}
+          <span class="eraser-btn__tooltip" role="tooltip">پاک کردن</span>
+        </button>
         <button type="button" class="btn btn--primary jdate__today-btn ptime__confirm-btn">تایید</button>
       </div>
     </div>
