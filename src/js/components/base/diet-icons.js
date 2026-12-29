@@ -71,7 +71,7 @@ export const DietIcons = {
   `,
 
   /**
-   * Canonical CLEAR_DELETE_DATA icon: Kawaii straw broom sweeping pastel data cubes.
+   * Canonical CLEAR_DIET_LOGS icon: Kawaii straw broom sweeping pastel nutrition leaves, water droplets & seeds.
    * @param {{ animated?: boolean }} [opts]
    */
   broom: ({ animated = true } = {}) => `
@@ -91,13 +91,18 @@ export const DietIcons = {
       <!-- Mint-cyan glowing sweep trail -->
       <path class="broom-trail" d="M5 30c6 1.5 13 0.5 19-3.2" stroke="url(#broomTrail)" stroke-width="2.6" stroke-linecap="round"/>
 
-      <!-- Pastel blue & peach 3D data cubes + paper scrap + dust puff -->
+      <!-- Pastel green nutrition leaves, soft blue water droplets, tiny grain/seed accents & white dust puff -->
       <g class="broom-debris">
-        <rect x="4.5" y="23.5" width="4.5" height="4.5" rx="1.1" fill="#93c5fd" stroke="#3b82f6" stroke-width="0.9"/>
-        <rect x="10" y="26.2" width="3.8" height="3.8" rx="0.9" fill="#fdba74" stroke="#ea580c" stroke-width="0.9"/>
-        <path d="M8.5 21.5l2.6-1 0.8 2.2-2.6 1z" fill="#fef3c7" stroke="#d97706" stroke-width="0.7"/>
-        <circle cx="5.2" cy="29.5" r="1.6" fill="#ffffff" opacity="0.85"/>
-        <circle cx="7.4" cy="30.2" r="1.2" fill="#ffffff" opacity="0.75"/>
+        <!-- Pastel green nutrition leaf -->
+        <path d="M5 25.8c0-2.6 2.2-4.2 4.8-4-0.2 2.6-2.2 4.2-4.8 4Z" fill="#86efac" stroke="#16a34a" stroke-width="0.8"/>
+        <!-- Soft blue water droplet -->
+        <path d="M11.6 24.4c0.9 1.3 1.4 2.1 1.4 2.9a1.4 1.4 0 1 1-2.8 0c0-0.8 0.5-1.6 1.4-2.9Z" fill="#93c5fd" stroke="#2563eb" stroke-width="0.75"/>
+        <!-- Tiny grain/seed accents -->
+        <ellipse cx="8.2" cy="21.8" rx="1.2" ry="0.75" transform="rotate(-25 8.2 21.8)" fill="#fde68a" stroke="#d97706" stroke-width="0.6"/>
+        <ellipse cx="4.8" cy="22" rx="0.95" ry="0.6" transform="rotate(20 4.8 22)" fill="#fed7aa" stroke="#ea580c" stroke-width="0.55"/>
+        <!-- Soft white dust puff -->
+        <circle cx="5.4" cy="29.4" r="1.6" fill="#ffffff" opacity="0.88"/>
+        <circle cx="7.6" cy="30.1" r="1.2" fill="#ffffff" opacity="0.78"/>
       </g>
 
       <!-- Tiny shimmering sparkles -->
