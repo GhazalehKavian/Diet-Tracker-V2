@@ -2,9 +2,10 @@ import { AuthService } from './services/auth-service.js';
 import { renderAuthView } from './components/features/auth-view.js';
 import { renderProfileView } from './components/features/profile-view.js';
 import { showToast } from './components/base/app-toast.js';
+import { DietIcons } from './components/base/diet-icons.js';
 
 const THEME_KEY = 'diet_v2_theme';
-const RUNNING_VERSION = '0.2.42';
+const RUNNING_VERSION = '0.2.43';
 let isRefreshing = false;
 
 /**
@@ -156,7 +157,7 @@ function openEmblemPreview() {
         <button type="button" class="btn btn--secondary" data-close-modal>بستن</button>
       </div>
       <div class="modal__body emblem-preview-box">
-        <img class="emblem-preview-img" src="./assets/icons/main-emblem.png" alt="نشان سامانه Diet Tracker V2" />
+        ${DietIcons.mainEmblem({ animated: true, className: 'emblem-preview-stage' })}
       </div>
     </div>
   `;
