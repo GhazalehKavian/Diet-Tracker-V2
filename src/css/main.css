@@ -2004,8 +2004,17 @@ body {
   width: 112px;
 }
 
+.cal-dd--greg-month {
+  width: 124px;
+}
+
 .cal-dd--year {
   width: 88px;
+}
+
+.cal-select-group--greg {
+  padding-top: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .cal-dd.is-open {
@@ -2204,8 +2213,15 @@ body {
   gap: 0.7rem;
 }
 
-.cal-occasion-banner.is-hidden {
-  display: none;
+.occasion-banner-slot {
+  min-height: 58px;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.occasion-banner-slot.is-empty {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .cal-occasion-icon {
@@ -2241,6 +2257,9 @@ body {
   opacity: 0.82;
   line-height: 1.35;
   margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cal-weekdays,
@@ -2248,6 +2267,10 @@ body {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 0.35rem;
+}
+
+.cal-grid {
+  grid-template-rows: repeat(6, 54px);
 }
 
 .cal-weekdays {
@@ -2263,7 +2286,7 @@ body {
 
 .cal-day-cell {
   position: relative;
-  height: 48px;
+  height: 54px;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -2288,6 +2311,19 @@ body {
 .cal-day-cell:disabled {
   opacity: 0.34;
   cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .cal-day-cell {
+    height: 48px;
+    border-radius: 12px;
+  }
+  .cal-grid {
+    grid-template-rows: repeat(6, 48px);
+  }
+  .cal-jalali-num {
+    font-size: 0.98rem;
+  }
 }
 
 .cal-day-cell.is-other-month {

@@ -11,6 +11,13 @@
 
 ---
 
+## [v0.3.10] - 2026-12-30
+- **نوع نسخه:** `PATCH` (رفع باگ‌های کد جدید تقویم، تثبیت ۶ردیفه ارتفاع و تکمیل جشن‌های ایرانی در تقویم چهارفصل)
+- **تغییرات:**
+  - رفع باگ همگام‌سازی `CalDropdown` هنگام باز شدن منوی دیگر و حفظ رنگ قرمز روزهای جمعه در حالت روشن در [persian-four-seasons-calendar.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/persian-four-seasons-calendar.js) و [main.css](file:///d:/Git/diet/Diet-v2/src/css/main.css).
+  - تثبیت کامل ارتفاع تقویم با شبکه ۶ ردیفه (`42` خانه) و فضای رزروشده `.occasion-banner-slot.is-empty`.
+  - حذف شروط تکراری در [calendar-themes.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/calendar-themes.js) و تکمیل تمام متدهای رسم جشن‌های ایرانی (اردیبهشت‌گان، خردادگان، تیرگان، امردادگان، مهرگان، آبان‌گان، آذرگان، ۱۸ و ۱۹ دی، نوروز، یلدا، سپندارمذگان و...) در [seasonal-motion-engine.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/seasonal-motion-engine.js).
+
 ## [v0.3.9] - 2026-12-30
 - **نوع نسخه:** `PATCH` (افزودن کامپوننت منوی بازشوی شیشه‌ای `CalDropdown` با قابلیت جستجو و بروزرسانی تم‌ها/موشن‌های تقویم چهارفصل)
 - **تغییرات:**

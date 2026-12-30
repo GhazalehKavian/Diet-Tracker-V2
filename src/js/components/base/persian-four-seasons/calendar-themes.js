@@ -34,22 +34,22 @@ export const MONTH_THEMES = {
   4: {
     name: 'تیر',
     effect: 'goldenSparkle',
-    effectLabel: 'آرش کمانگیر • حماسه تابستان',
-    bg1: '#f5ebd6', bg2: '#e2cba5',
-    surface: 'rgba(255, 251, 235, 0.68)', surfaceStrong: 'rgba(255, 251, 235, 0.88)',
-    border: 'rgba(180, 83, 9, 0.26)', accent: '#b45309', accent2: '#d97706',
-    text: '#451a03', muted: '#78350f', greg: '#78350f',
-    todayRing: '#b45309', selectedBg: '#92400e', selectedText: '#fffbeb', isDark: false,
+    effectLabel: 'خورشید و آسمان تابستان',
+    bg1: '#e0f2fe', bg2: '#fef3c7',
+    surface: 'rgba(255, 255, 255, 0.72)', surfaceStrong: 'rgba(255, 255, 255, 0.90)',
+    border: 'rgba(14, 165, 233, 0.28)', accent: '#0284c7', accent2: '#f59e0b',
+    text: '#0c4a6e', muted: '#0369a1', greg: '#0369a1',
+    todayRing: '#f59e0b', selectedBg: '#0284c7', selectedText: '#ffffff', isDark: false,
   },
   5: {
     name: 'مرداد',
     effect: 'summerVacation',
-    effectLabel: 'ساحل و تعطیلات تابستانی',
-    bg1: '#e0f7fa', bg2: '#fff3e0',
-    surface: 'rgba(255, 255, 255, 0.72)', surfaceStrong: 'rgba(255, 255, 255, 0.90)',
-    border: 'rgba(6, 182, 212, 0.25)', accent: '#0891b2', accent2: '#f97316',
-    text: '#0f172a', muted: '#475569', greg: '#475569',
-    todayRing: '#f97316', selectedBg: '#0891b2', selectedText: '#ffffff', isDark: false,
+    effectLabel: 'گرمای تابستان و ساحل شاد',
+    bg1: '#fed7aa', bg2: '#67e8f9',
+    surface: 'rgba(255, 255, 255, 0.72)', surfaceStrong: 'rgba(255, 255, 255, 0.92)',
+    border: 'rgba(249, 115, 22, 0.35)', accent: '#ea580c', accent2: '#0891b2',
+    text: '#431407', muted: '#9a3412', greg: '#0e7490',
+    todayRing: '#06b6d4', selectedBg: '#ea580c', selectedText: '#ffffff', isDark: false,
   },
   6: {
     name: 'شهریور',
@@ -154,11 +154,11 @@ export class SpecialOccasions {
           effect: 'nowruz',
           subItem: 'haftsin_full',
           themeOverride: {
-            bg1: '#d8e8f2', bg2: '#c9dfed',
-            surface: 'rgba(255, 255, 255, 0.62)', surfaceStrong: 'rgba(255, 255, 255, 0.85)',
-            border: 'rgba(232, 108, 84, 0.35)', accent: '#e05a42', accent2: '#9d4edd',
-            text: '#1e293b', muted: '#475569', greg: '#475569',
-            todayRing: '#e05a42', selectedBg: '#e05a42', selectedText: '#ffffff', isDark: false,
+            bg1: '#0f2f44', bg2: '#134e4a',
+            surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(15, 47, 68, 0.84)',
+            border: 'rgba(251, 146, 60, 0.42)', accent: '#f97316', accent2: '#c084fc',
+            text: '#f8fafc', muted: '#fde68a', greg: '#bae6fd',
+            todayRing: '#fb923c', selectedBg: '#ea580c', selectedText: '#ffffff', isDark: true,
           },
         };
       }
@@ -168,7 +168,13 @@ export class SpecialOccasions {
         emoji: item.emoji,
         effect: 'nowruz',
         subItem: item.subItem,
-        themeOverride: { accent: '#059669', accent2: '#e11d48', selectedBg: '#059669' },
+        themeOverride: {
+          bg1: '#065f46', bg2: '#be123c',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(6, 78, 59, 0.78)',
+          border: 'rgba(253, 224, 71, 0.35)', accent: '#10b981', accent2: '#fb7185',
+          text: '#fefce8', muted: '#fde68a', greg: '#d1fae5',
+          todayRing: '#fde047', selectedBg: '#059669', selectedText: '#ffffff', isDark: true,
+        },
       };
     }
 
@@ -179,8 +185,123 @@ export class SpecialOccasions {
         emoji: '🌿',
         effect: 'blossom',
         themeOverride: {
-          bg1: '#dcfce7', bg2: '#bbf7d0', accent: '#15803d', accent2: '#ec4899',
-          selectedBg: '#15803d', todayRing: '#15803d',
+          bg1: '#14532d', bg2: '#0f766e',
+          surface: 'rgba(255, 255, 255, 0.13)', surfaceStrong: 'rgba(20, 83, 45, 0.80)',
+          border: 'rgba(134, 239, 172, 0.35)', accent: '#22c55e', accent2: '#f472b6',
+          text: '#f0fdf4', muted: '#bbf7d0', greg: '#a7f3d0',
+          selectedBg: '#16a34a', selectedText: '#ffffff', todayRing: '#4ade80', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 2 && jd === 3) {
+      return {
+        title: 'اردیبهشت‌گان • جشن راستی و پاکی',
+        desc: 'جشنی در ستایش راستی، پاکی و طبیعت که در آن مردم لباس سفید می‌پوشند و به گلستان‌ها می‌روند',
+        emoji: '🌼',
+        effect: 'ordibeheshtgan',
+        themeOverride: {
+          bg1: '#064e3b', bg2: '#155e75',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(6, 78, 59, 0.82)',
+          border: 'rgba(110, 231, 183, 0.36)', accent: '#10b981', accent2: '#facc15',
+          text: '#f0fdf4', muted: '#a7f3d0', greg: '#bae6fd',
+          todayRing: '#facc15', selectedBg: '#059669', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 3 && jd === 6) {
+      return {
+        title: 'خردادگان • جشن آب و آبادانی',
+        desc: 'آیینی برای بزرگداشت آب، آبادانی و کمال که در گذشته با رفتن به کنار چشمه‌ها و رودخانه‌ها همراه بوده است',
+        emoji: '💧',
+        effect: 'khordadgan',
+        themeOverride: {
+          bg1: '#115e59', bg2: '#1d4ed8',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(17, 94, 89, 0.82)',
+          border: 'rgba(94, 234, 212, 0.38)', accent: '#14b8a6', accent2: '#a78bfa',
+          text: '#f0fdfa', muted: '#99f6e4', greg: '#bfdbfe',
+          todayRing: '#38bdf8', selectedBg: '#0d9488', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 4 && jd === 13) {
+      return {
+        title: 'تیرگان • یادبود آرش کمانگیر',
+        desc: 'جشن گرامیداشت آب، باران و یادبود فداکاری آرش کمانگیر با آیین آب‌پاشی و بستن دستبند «تیر و باد»',
+        emoji: '🏹',
+        effect: 'tirgan',
+        themeOverride: {
+          bg1: '#075985', bg2: '#b45309',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(12, 74, 110, 0.82)',
+          border: 'rgba(253, 224, 71, 0.38)', accent: '#0ea5e9', accent2: '#f97316',
+          text: '#f0f9ff', muted: '#fde68a', greg: '#bae6fd',
+          todayRing: '#facc15', selectedBg: '#0284c7', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 5 && jd === 7) {
+      return {
+        title: 'امردادگان • جشن بی‌مرگی و جاودانگی',
+        desc: 'جشن بی‌مرگی، جاودانگی و سرسبزی طبیعت در میانه تابستان',
+        emoji: '🌿',
+        effect: 'amordadgan',
+        themeOverride: {
+          bg1: '#14532d', bg2: '#854d0e',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(20, 83, 45, 0.82)',
+          border: 'rgba(250, 204, 21, 0.38)', accent: '#22c55e', accent2: '#eab308',
+          text: '#fefce8', muted: '#bbf7d0', greg: '#fde68a',
+          todayRing: '#facc15', selectedBg: '#16a34a', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 7 && jd === 16) {
+      return {
+        title: 'مهرگان • جشن پیمان و دوستی',
+        desc: 'دومین جشن بزرگ ایرانیان پس از نوروز؛ جشن شکرگزاری برداشت محصول، پیمان، دوستی و آغاز نیمه دوم سال',
+        emoji: '🍂',
+        effect: 'mehregan',
+        themeOverride: {
+          bg1: '#450a0a', bg2: '#78350f',
+          surface: 'rgba(255, 255, 255, 0.13)', surfaceStrong: 'rgba(69, 10, 10, 0.84)',
+          border: 'rgba(245, 158, 11, 0.42)', accent: '#d97706', accent2: '#dc2626',
+          text: '#fef3c7', muted: '#fcd34d', greg: '#fed7aa',
+          todayRing: '#fbbf24', selectedBg: '#b91c1c', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 8 && jd === 10) {
+      return {
+        title: 'آبان‌گان • ستایش آب و آناهیتا',
+        desc: 'جشن ستایش آب و ایزدبانو آناهیتا که در کنار رودها و چشمه‌ها با نیایش و شادی برگزار می‌شد',
+        emoji: '🕊️',
+        effect: 'abangan',
+        themeOverride: {
+          bg1: '#042f2e', bg2: '#0c4a6e',
+          surface: 'rgba(255, 255, 255, 0.13)', surfaceStrong: 'rgba(4, 47, 46, 0.84)',
+          border: 'rgba(234, 179, 8, 0.42)', accent: '#14b8a6', accent2: '#eab308',
+          text: '#f0fdfa', muted: '#fde68a', greg: '#bae6fd',
+          todayRing: '#facc15', selectedBg: '#0d9488', selectedText: '#ffffff', isDark: true,
+        },
+      };
+    }
+
+    if (jm === 9 && jd === 9) {
+      return {
+        title: 'آذرگان • جشن آتش و گرما',
+        desc: 'آیین گرامیداشت آتش و گرما در آستانه سرمای زمستان',
+        emoji: '🔥',
+        effect: 'azargan',
+        themeOverride: {
+          bg1: '#090d16', bg2: '#431407',
+          surface: 'rgba(255, 255, 255, 0.11)', surfaceStrong: 'rgba(28, 15, 10, 0.86)',
+          border: 'rgba(251, 146, 60, 0.45)', accent: '#f97316', accent2: '#facc15',
+          text: '#fff7ed', muted: '#fde68a', greg: '#fed7aa',
+          todayRing: '#fbbf24', selectedBg: '#ea580c', selectedText: '#ffffff', isDark: true,
         },
       };
     }
@@ -224,8 +345,11 @@ export class SpecialOccasions {
         emoji: '💖',
         effect: 'sepandarmazgan',
         themeOverride: {
-          bg1: '#fdf2f8', bg2: '#fce7f3', accent: '#db2777', accent2: '#f43f5e',
-          selectedBg: '#db2777', todayRing: '#f43f5e',
+          bg1: '#831843', bg2: '#be123c',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(131, 24, 67, 0.82)',
+          border: 'rgba(249, 168, 212, 0.38)', accent: '#ec4899', accent2: '#fb7185',
+          text: '#fdf2f8', muted: '#fbcfe8', greg: '#fecdd3',
+          selectedBg: '#db2777', selectedText: '#ffffff', todayRing: '#fda4af', isDark: true,
         },
       };
     }
@@ -237,8 +361,11 @@ export class SpecialOccasions {
         emoji: '🌳',
         effect: 'arbor',
         themeOverride: {
-          bg1: '#dcfce7', bg2: '#f0fdf4', accent: '#16a34a', accent2: '#15803d',
-          selectedBg: '#16a34a', todayRing: '#16a34a',
+          bg1: '#052e16', bg2: '#15803d',
+          surface: 'rgba(255, 255, 255, 0.13)', surfaceStrong: 'rgba(20, 83, 45, 0.82)',
+          border: 'rgba(134, 239, 172, 0.35)', accent: '#22c55e', accent2: '#86efac',
+          text: '#f0fdf4', muted: '#bbf7d0', greg: '#dcfce7',
+          selectedBg: '#16a34a', selectedText: '#ffffff', todayRing: '#4ade80', isDark: true,
         },
       };
     }
@@ -298,8 +425,11 @@ export class SpecialOccasions {
         emoji: '💐',
         effect: 'womens',
         themeOverride: {
-          bg1: '#fdf4ff', bg2: '#fce7f3', accent: '#c026d3', accent2: '#ec4899',
-          selectedBg: '#c026d3', todayRing: '#ec4899',
+          bg1: '#701a75', bg2: '#9d174d',
+          surface: 'rgba(255, 255, 255, 0.14)', surfaceStrong: 'rgba(112, 26, 117, 0.82)',
+          border: 'rgba(240, 171, 252, 0.38)', accent: '#d946ef', accent2: '#f472b6',
+          text: '#fdf4ff', muted: '#f5d0fe', greg: '#fbcfe8',
+          selectedBg: '#c026d3', selectedText: '#ffffff', todayRing: '#f472b6', isDark: true,
         },
       };
     }
@@ -311,8 +441,11 @@ export class SpecialOccasions {
         emoji: '🎁',
         effect: 'mens',
         themeOverride: {
-          bg1: '#eff6ff', bg2: '#e2e8f0', accent: '#1d4ed8', accent2: '#0f172a',
-          selectedBg: '#1d4ed8', todayRing: '#1d4ed8',
+          bg1: '#1e3a8a', bg2: '#0f172a',
+          surface: 'rgba(255, 255, 255, 0.12)', surfaceStrong: 'rgba(30, 58, 138, 0.80)',
+          border: 'rgba(147, 197, 253, 0.35)', accent: '#3b82f6', accent2: '#38bdf8',
+          text: '#eff6ff', muted: '#bfdbfe', greg: '#93c5fd',
+          selectedBg: '#2563eb', selectedText: '#ffffff', todayRing: '#60a5fa', isDark: true,
         },
       };
     }

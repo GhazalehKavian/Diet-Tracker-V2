@@ -10,17 +10,22 @@ const G_MONTHS_SHORT = [
 ];
 
 /* =========================================================================
-   CalDropdown: منوی بازشو شیشه‌ای و هماهنگ با تم تقویم همراه با جستجو
+   CalDropdown: منوی بازشوی اختصاصی با قابلیت جستجو برای سال و ماه
    ========================================================================= */
 class CalDropdown {
+  static _instances = new Set();
+
   constructor(container, { options = [], searchable = false, placeholder = 'جستجو...', onChange = () => {} } = {}) {
     this.container = container;
     this.options = options;
     this.searchable = searchable;
     this.placeholder = placeholder;
     this.onChange = onChange;
-    this.value = null;
+    this.value = options.length ? options[0].value : null;
     this.isOpen = false;
+    this.filterText = '';
+
+    CalDropdown._instances.add(this);
 
     this._onDocClick = (e) => {
       if (this.isOpen && !this.container.contains(e.target)) this.close();
@@ -29,16 +34,16 @@ class CalDropdown {
       if (e.key === 'Escape' && this.isOpen) this.close();
     };
 
-    this.renderShell();
+    this.build();
     this.bindEvents();
   }
 
-  renderShell() {
+  build() {
     this.container.innerHTML = `
       <button type="button" class="cal-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
         <span class="cal-dd-label"></span>
-        <svg class="cal-dd-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg class="cal-dd-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
         </svg>
       </button>
       <div class="cal-dd-menu" role="listbox">
@@ -52,20 +57,24 @@ class CalDropdown {
     `;
     this.trigger = this.container.querySelector('.cal-dd-trigger');
     this.labelEl = this.container.querySelector('.cal-dd-label');
-    this.searchEl = this.container.querySelector('.cal-dd-search');
     this.listEl = this.container.querySelector('.cal-dd-list');
+    this.searchEl = this.container.querySelector('.cal-dd-search');
+    this.renderList();
+    this.updateLabel();
   }
 
   bindEvents() {
     this.trigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (this.isOpen) this.close();
-      else this.open();
+      this.toggle();
     });
 
     if (this.searchEl) {
+      this.searchEl.addEventListener('input', (e) => {
+        this.filterText = e.target.value.trim();
+        this.renderList();
+      });
       this.searchEl.addEventListener('click', (e) => e.stopPropagation());
-      this.searchEl.addEventListener('input', () => this.renderOptions(this.searchEl.value));
     }
 
     document.addEventListener('click', this._onDocClick);
@@ -73,28 +82,64 @@ class CalDropdown {
   }
 
   destroy() {
+    CalDropdown._instances.delete(this);
     document.removeEventListener('click', this._onDocClick);
     document.removeEventListener('keydown', this._onDocKeydown);
   }
 
+  toggle() {
+    if (this.isOpen) this.close();
+    else this.open();
+  }
+
+  open() {
+    CalDropdown._instances.forEach((dd) => {
+      if (dd !== this && dd.isOpen) dd.close();
+    });
+    this.isOpen = true;
+    this.container.classList.add('is-open');
+    this.trigger.setAttribute('aria-expanded', 'true');
+    if (this.searchEl) {
+      this.filterText = '';
+      this.searchEl.value = '';
+      this.renderList();
+      setTimeout(() => this.searchEl.focus(), 40);
+    }
+    const activeBtn = this.listEl.querySelector('.cal-dd-option.is-active');
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  close() {
+    this.isOpen = false;
+    this.container.classList.remove('is-open');
+    this.trigger.setAttribute('aria-expanded', 'false');
+  }
+
   setValue(val) {
-    this.value = Number(val);
+    this.value = val;
+    this.updateLabel();
+    this.renderList();
+  }
+
+  updateLabel() {
     const found = this.options.find((o) => o.value === this.value);
     this.labelEl.textContent = found ? found.label : '';
   }
 
-  renderOptions(query = '') {
-    const q = JalaliUtils.normalizeDigits(query).trim().toLowerCase();
-    const filtered = q
+  renderList() {
+    const queryEn = JalaliUtils.normalizeDigits(this.filterText).toLowerCase();
+    const filtered = this.filterText
       ? this.options.filter((o) => {
-          const rawVal = String(o.value).toLowerCase();
-          const rawLabel = JalaliUtils.normalizeDigits(o.label).toLowerCase();
-          return rawVal.includes(q) || rawLabel.includes(q);
+          const labelEn = JalaliUtils.normalizeDigits(o.label).toLowerCase();
+          const valStr = String(o.value).toLowerCase();
+          return labelEn.includes(queryEn) || valStr.includes(queryEn);
         })
       : this.options;
 
     if (!filtered.length) {
-      this.listEl.innerHTML = '<div class="cal-dd-empty">موردی پیدا نشد</div>';
+      this.listEl.innerHTML = '<div class="cal-dd-empty">موردی یافت نشد</div>';
       return;
     }
 
@@ -107,41 +152,14 @@ class CalDropdown {
     this.listEl.querySelectorAll('.cal-dd-option').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const newVal = Number(btn.getAttribute('data-value'));
-        this.setValue(newVal);
+        const raw = btn.getAttribute('data-value');
+        const num = Number(raw);
+        this.value = Number.isNaN(num) ? raw : num;
+        this.updateLabel();
         this.close();
-        this.onChange(newVal);
+        this.onChange(this.value);
       });
     });
-  }
-
-  open() {
-    document.querySelectorAll('.cal-dd.is-open').forEach((el) => {
-      if (el !== this.container) {
-        el.classList.remove('is-open');
-        const tr = el.querySelector('.cal-dd-trigger');
-        if (tr) tr.setAttribute('aria-expanded', 'false');
-      }
-    });
-    this.isOpen = true;
-    this.container.classList.add('is-open');
-    this.trigger.setAttribute('aria-expanded', 'true');
-    if (this.searchEl) this.searchEl.value = '';
-    this.renderOptions('');
-
-    const activeBtn = this.listEl.querySelector('.cal-dd-option.is-active');
-    if (activeBtn) {
-      activeBtn.scrollIntoView({ block: 'center', behavior: 'instant' });
-    }
-    if (this.searchEl) {
-      setTimeout(() => this.searchEl.focus(), 40);
-    }
-  }
-
-  close() {
-    this.isOpen = false;
-    this.container.classList.remove('is-open');
-    this.trigger.setAttribute('aria-expanded', 'false');
   }
 }
 
@@ -263,15 +281,15 @@ export class PersianCalendarComponent {
               </div>
             </div>
 
-            <!-- ردیف پایین: انتخابگر میلادی بدون لیبل اضافه -->
+            <!-- ردیف پایین: انتخابگر میلادی -->
             <div class="cal-select-group cal-select-group--greg">
-              <div id="gMonthDD" class="cal-dd cal-dd--month"></div>
+              <div id="gMonthDD" class="cal-dd cal-dd--greg-month"></div>
               <div id="gYearDD" class="cal-dd cal-dd--year"></div>
             </div>
           </div>
 
-          <!-- بنر مناسبت ویژه -->
-          <div id="occasionBanner" class="cal-glass-bar cal-occasion-banner is-hidden">
+          <!-- بنر مناسبت ویژه با ارتفاع رزروشده برای ثابت ماندن اندازه تقویم -->
+          <div id="occasionBanner" class="occasion-banner-slot is-empty cal-glass-bar cal-occasion-banner">
             <span id="occasionIconBox" class="cal-occasion-icon"></span>
             <div class="cal-occasion-info">
               <div id="occasionTitle" class="cal-occasion-title"></div>
@@ -535,14 +553,17 @@ export class PersianCalendarComponent {
       : '';
 
     if (occasion) {
-      this.occasionBanner.classList.remove('is-hidden');
+      this.occasionBanner.classList.remove('is-empty');
       this.occasionIconBox.innerHTML = occasion.iconHtml
         ? occasion.iconHtml
         : `<span class="cal-occasion-emoji">${occasion.emoji}</span>`;
       this.occasionTitle.textContent = occasion.title;
       this.occasionDesc.textContent = `${occasion.desc} (${selG.gd} ${G_MONTHS_SHORT[selG.gm - 1]} ${selG.gy})`;
     } else {
-      this.occasionBanner.classList.add('is-hidden');
+      this.occasionBanner.classList.add('is-empty');
+      this.occasionIconBox.innerHTML = '';
+      this.occasionTitle.textContent = '';
+      this.occasionDesc.textContent = '';
     }
 
     const monthLen = JalaliUtils.jalaaliMonthLength(this.viewYear, this.viewMonth);
@@ -577,6 +598,11 @@ export class PersianCalendarComponent {
           <span class="cal-greg-num">${g.gd}</span>
         </button>
       `;
+    }
+
+    const filledCells = firstWeekday + monthLen;
+    for (let i = filledCells; i < 42; i += 1) {
+      html += '<div class="cal-day-cell is-other-month"></div>';
     }
 
     this.grid.innerHTML = html;
@@ -614,6 +640,13 @@ export class PersianCalendarComponent {
     });
 
     const occasionsList = [
+      { label: '🌼 اردیبهشت‌گان (۳ اردیبهشت)', fn: () => this._jumpToJalali(1405, 2, 3) },
+      { label: '💧 خردادگان (۶ خرداد)', fn: () => this._jumpToJalali(1405, 3, 6) },
+      { label: '🏹 تیرگان (۱۳ تیر)', fn: () => this._jumpToJalali(1405, 4, 13) },
+      { label: '🌿 امردادگان (۷ مرداد)', fn: () => this._jumpToJalali(1405, 5, 7) },
+      { label: '🍂 مهرگان (۱۶ مهر)', fn: () => this._jumpToJalali(1405, 7, 16) },
+      { label: '🕊️ آبان‌گان (۱۰ آبان)', fn: () => this._jumpToJalali(1405, 8, 10) },
+      { label: '🔥 آذرگان (۹ آذر)', fn: () => this._jumpToJalali(1405, 9, 9) },
       { label: '🍉 شب یلدا', fn: () => this._jumpToJalali(1405, 9, 30) },
       { label: '🎆 سال نو میلادی', fn: () => this._jumpToGregorian(2027, 1, 1) },
       { label: '🎃 هالووین', fn: () => this._jumpToGregorian(2026, 10, 31) },
