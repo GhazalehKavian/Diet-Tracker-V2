@@ -11,6 +11,12 @@
 
 ---
 
+## [v0.3.9] - 2026-12-30
+- **نوع نسخه:** `PATCH` (افزودن کامپوننت منوی بازشوی شیشه‌ای `CalDropdown` با قابلیت جستجو و بروزرسانی تم‌ها/موشن‌های تقویم چهارفصل)
+- **تغییرات:**
+  - جایگزینی `<select>` های ساده با کامپوننت اختصاصی `CalDropdown` (`.cal-dd`, `.cal-dd-menu`, `.cal-dd-search`) در [persian-four-seasons-calendar.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/persian-four-seasons-calendar.js) و [main.css](file:///d:/Git/diet/Diet-v2/src/css/main.css) با پشتیبانی از جستجوی سال و هماهنگی با تم تیره/روشن.
+  - بروزرسانی [calendar-themes.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/calendar-themes.js)، [seasonal-motion-engine.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/seasonal-motion-engine.js) و سند فنی [persian-four-seasons-calendar.md](file:///d:/Git/diet/Diet-v2/docs/technical/persian-four-seasons-calendar.md).
+
 ## [v0.3.8] - 2026-12-30
 - **نوع نسخه:** `PATCH` (پیاده‌سازی کامل موتور رسم تقویم چهارفصل برای تاریخ تولد و تاریخ شروع رژیم + ایجاد سند فنی کامپوننت)
 - **تغییرات:**

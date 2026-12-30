@@ -1927,6 +1927,8 @@ body {
 }
 
 .cal-header-bar {
+  position: relative;
+  z-index: 50;
   padding: 0.75rem;
   display: flex;
   flex-direction: column;
@@ -1992,41 +1994,179 @@ body {
   flex: 1;
 }
 
-.cal-select {
+/* کامپوننت Dropdown اختصاصی و هماهنگ با تم تقویم */
+.cal-dd {
+  position: relative;
+  display: inline-block;
+}
+
+.cal-dd--month {
+  width: 112px;
+}
+
+.cal-dd--year {
+  width: 88px;
+}
+
+.cal-dd.is-open {
+  z-index: 80;
+}
+
+.cal-dd-trigger {
+  width: 100%;
   background: var(--cal-surface-strong);
   color: var(--cal-text);
   border: 1px solid var(--cal-border);
   border-radius: 12px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   font-family: inherit;
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   outline: none;
   cursor: pointer;
-  transition: all 0.25s ease;
-  appearance: none;
-  -webkit-appearance: none;
-  text-align: center;
-  text-align-last: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: all 0.22s ease;
+  user-select: none;
 }
 
-.cal-select--month {
-  width: 104px;
+.cal-dd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.cal-select--year {
-  width: 78px;
-}
-
-.cal-select:hover,
-.cal-select:focus {
+.cal-dd-trigger:hover,
+.cal-dd.is-open .cal-dd-trigger {
   border-color: var(--cal-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cal-accent) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cal-accent) 20%, transparent);
 }
 
-.calendar-card.is-dark .cal-select option {
-  background: #1e293b;
-  color: #f8fafc;
+.cal-dd-caret {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cal-dd.is-open .cal-dd-caret {
+  transform: rotate(180deg);
+}
+
+.cal-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 170px;
+  background: var(--cal-surface-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--cal-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.32);
+  padding: 6px;
+  z-index: 60;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.calendar-card.is-dark .cal-dd-menu {
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+.cal-dd.is-open .cal-dd-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.cal-dd-search-wrap {
+  padding: 2px 2px 6px;
+  border-bottom: 1px solid var(--cal-border);
+  margin-bottom: 4px;
+}
+
+.cal-dd-search {
+  width: 100%;
+  background: var(--cal-surface);
+  color: var(--cal-text);
+  border: 1px solid var(--cal-border);
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cal-dd-search::placeholder {
+  color: var(--cal-muted);
+  opacity: 0.8;
+}
+
+.cal-dd-search:focus {
+  border-color: var(--cal-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cal-accent) 22%, transparent);
+}
+
+.cal-dd-list {
+  max-height: 176px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--cal-accent) 45%, transparent) transparent;
+}
+
+.cal-dd-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cal-dd-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cal-accent) 45%, transparent);
+  border-radius: 999px;
+}
+
+.cal-dd-option {
+  width: 100%;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cal-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cal-dd-option:hover {
+  background: color-mix(in srgb, var(--cal-accent) 16%, transparent);
+}
+
+.cal-dd-option.is-active {
+  background: var(--cal-accent);
+  color: #ffffff;
+}
+
+.cal-dd-empty {
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--cal-muted);
 }
 
 .cal-nav-btn {

@@ -9,6 +9,142 @@ const G_MONTHS_SHORT = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
+/* =========================================================================
+   CalDropdown: منوی بازشو شیشه‌ای و هماهنگ با تم تقویم همراه با جستجو
+   ========================================================================= */
+class CalDropdown {
+  constructor(container, { options = [], searchable = false, placeholder = 'جستجو...', onChange = () => {} } = {}) {
+    this.container = container;
+    this.options = options;
+    this.searchable = searchable;
+    this.placeholder = placeholder;
+    this.onChange = onChange;
+    this.value = null;
+    this.isOpen = false;
+
+    this._onDocClick = (e) => {
+      if (this.isOpen && !this.container.contains(e.target)) this.close();
+    };
+    this._onDocKeydown = (e) => {
+      if (e.key === 'Escape' && this.isOpen) this.close();
+    };
+
+    this.renderShell();
+    this.bindEvents();
+  }
+
+  renderShell() {
+    this.container.innerHTML = `
+      <button type="button" class="cal-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="cal-dd-label"></span>
+        <svg class="cal-dd-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="cal-dd-menu" role="listbox">
+        ${this.searchable ? `
+          <div class="cal-dd-search-wrap">
+            <input type="text" class="cal-dd-search" placeholder="${this.placeholder}" autocomplete="off" inputmode="numeric" />
+          </div>
+        ` : ''}
+        <div class="cal-dd-list"></div>
+      </div>
+    `;
+    this.trigger = this.container.querySelector('.cal-dd-trigger');
+    this.labelEl = this.container.querySelector('.cal-dd-label');
+    this.searchEl = this.container.querySelector('.cal-dd-search');
+    this.listEl = this.container.querySelector('.cal-dd-list');
+  }
+
+  bindEvents() {
+    this.trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (this.isOpen) this.close();
+      else this.open();
+    });
+
+    if (this.searchEl) {
+      this.searchEl.addEventListener('click', (e) => e.stopPropagation());
+      this.searchEl.addEventListener('input', () => this.renderOptions(this.searchEl.value));
+    }
+
+    document.addEventListener('click', this._onDocClick);
+    document.addEventListener('keydown', this._onDocKeydown);
+  }
+
+  destroy() {
+    document.removeEventListener('click', this._onDocClick);
+    document.removeEventListener('keydown', this._onDocKeydown);
+  }
+
+  setValue(val) {
+    this.value = Number(val);
+    const found = this.options.find((o) => o.value === this.value);
+    this.labelEl.textContent = found ? found.label : '';
+  }
+
+  renderOptions(query = '') {
+    const q = JalaliUtils.normalizeDigits(query).trim().toLowerCase();
+    const filtered = q
+      ? this.options.filter((o) => {
+          const rawVal = String(o.value).toLowerCase();
+          const rawLabel = JalaliUtils.normalizeDigits(o.label).toLowerCase();
+          return rawVal.includes(q) || rawLabel.includes(q);
+        })
+      : this.options;
+
+    if (!filtered.length) {
+      this.listEl.innerHTML = '<div class="cal-dd-empty">موردی پیدا نشد</div>';
+      return;
+    }
+
+    this.listEl.innerHTML = filtered.map((o) => `
+      <button type="button" class="cal-dd-option ${o.value === this.value ? 'is-active' : ''}" data-value="${o.value}">
+        ${o.label}
+      </button>
+    `).join('');
+
+    this.listEl.querySelectorAll('.cal-dd-option').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const newVal = Number(btn.getAttribute('data-value'));
+        this.setValue(newVal);
+        this.close();
+        this.onChange(newVal);
+      });
+    });
+  }
+
+  open() {
+    document.querySelectorAll('.cal-dd.is-open').forEach((el) => {
+      if (el !== this.container) {
+        el.classList.remove('is-open');
+        const tr = el.querySelector('.cal-dd-trigger');
+        if (tr) tr.setAttribute('aria-expanded', 'false');
+      }
+    });
+    this.isOpen = true;
+    this.container.classList.add('is-open');
+    this.trigger.setAttribute('aria-expanded', 'true');
+    if (this.searchEl) this.searchEl.value = '';
+    this.renderOptions('');
+
+    const activeBtn = this.listEl.querySelector('.cal-dd-option.is-active');
+    if (activeBtn) {
+      activeBtn.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+    if (this.searchEl) {
+      setTimeout(() => this.searchEl.focus(), 40);
+    }
+  }
+
+  close() {
+    this.isOpen = false;
+    this.container.classList.remove('is-open');
+    this.trigger.setAttribute('aria-expanded', 'false');
+  }
+}
+
 export class PersianCalendarComponent {
   constructor(container, { name, value = '', placeholder = 'سال/ماه/روز', maxToday = true }) {
     this.container = container;
@@ -21,6 +157,7 @@ export class PersianCalendarComponent {
     this.viewMonth = this.selected ? this.selected.jm : this.today.jm;
     this.popover = null;
     this.engine = null;
+    this.dropdowns = [];
     this._mountInput();
   }
 
@@ -38,12 +175,12 @@ export class PersianCalendarComponent {
           placeholder="${this.placeholder}"
           autocomplete="off"
         />
-        <button type="button" id="calendarTriggerBtn" class="jdate__trigger" aria-label="باز کردن تقویم چهارفصل">${DietIcons.calendar({ animated: false })}</button>
+        <button type="button" class="jdate__trigger" aria-label="باز کردن تقویم چهارفصل">${DietIcons.calendar({ animated: false })}</button>
       </div>
     `;
 
     this.input = this.container.querySelector('.jdate__input');
-    this.trigger = this.container.querySelector('#calendarTriggerBtn');
+    this.trigger = this.container.querySelector('.jdate__trigger');
 
     this.trigger.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -116,8 +253,8 @@ export class PersianCalendarComponent {
               </div>
 
               <div class="cal-select-group">
-                <select id="jMonthSelect" class="cal-select cal-select--month" aria-label="ماه شمسی"></select>
-                <select id="jYearSelect" class="cal-select cal-select--year" aria-label="سال شمسی"></select>
+                <div id="jMonthDD" class="cal-dd cal-dd--month"></div>
+                <div id="jYearDD" class="cal-dd cal-dd--year"></div>
               </div>
 
               <div class="cal-nav-group">
@@ -128,8 +265,8 @@ export class PersianCalendarComponent {
 
             <!-- ردیف پایین: انتخابگر میلادی بدون لیبل اضافه -->
             <div class="cal-select-group cal-select-group--greg">
-              <select id="gMonthSelect" class="cal-select cal-select--month" aria-label="ماه میلادی"></select>
-              <select id="gYearSelect" class="cal-select cal-select--year" aria-label="سال میلادی"></select>
+              <div id="gMonthDD" class="cal-dd cal-dd--month"></div>
+              <div id="gYearDD" class="cal-dd cal-dd--year"></div>
             </div>
           </div>
 
@@ -186,10 +323,10 @@ export class PersianCalendarComponent {
     this.card = popover.querySelector('#calendarCard');
     this.canvas = popover.querySelector('#seasonCanvas');
 
-    this.jMonthSelect = popover.querySelector('#jMonthSelect');
-    this.jYearSelect = popover.querySelector('#jYearSelect');
-    this.gMonthSelect = popover.querySelector('#gMonthSelect');
-    this.gYearSelect = popover.querySelector('#gYearSelect');
+    this.jMonthSelect = popover.querySelector('#jMonthDD');
+    this.jYearSelect = popover.querySelector('#jYearDD');
+    this.gMonthSelect = popover.querySelector('#gMonthDD');
+    this.gYearSelect = popover.querySelector('#gYearDD');
 
     this.prevYearBtn = popover.querySelector('#prevYearBtn');
     this.prevMonthBtn = popover.querySelector('#prevMonthBtn');
@@ -227,6 +364,8 @@ export class PersianCalendarComponent {
 
   close() {
     if (!this.popover) return;
+    this.dropdowns.forEach((dd) => dd.destroy());
+    this.dropdowns = [];
     this.engine?.stop();
     this.engine = null;
     this.popover.remove();
@@ -234,27 +373,53 @@ export class PersianCalendarComponent {
   }
 
   _populateSelects() {
-    this.jMonthSelect.innerHTML = JalaliUtils.JALALI_MONTHS
-      .map((m, i) => `<option value="${i + 1}">${m}</option>`)
-      .join('');
-
+    const jMonthOpts = JalaliUtils.JALALI_MONTHS.map((m, i) => ({ value: i + 1, label: m }));
     const maxJYear = this.maxToday ? this.today.jy : 1450;
-    let jYearsHtml = '';
+    const jYearOpts = [];
     for (let y = 1300; y <= maxJYear; y += 1) {
-      jYearsHtml += `<option value="${y}">${JalaliUtils.toFaDigits(y)}</option>`;
+      jYearOpts.push({ value: y, label: JalaliUtils.toFaDigits(y) });
     }
-    this.jYearSelect.innerHTML = jYearsHtml;
 
-    this.gMonthSelect.innerHTML = JalaliUtils.GREGORIAN_MONTHS
-      .map((m, i) => `<option value="${i + 1}">${m}</option>`)
-      .join('');
-
+    const gMonthOpts = JalaliUtils.GREGORIAN_MONTHS.map((m, i) => ({ value: i + 1, label: m }));
     const maxGYear = this.maxToday ? new Date().getFullYear() : 2071;
-    let gYearsHtml = '';
+    const gYearOpts = [];
     for (let y = 1921; y <= maxGYear; y += 1) {
-      gYearsHtml += `<option value="${y}">${y}</option>`;
+      gYearOpts.push({ value: y, label: String(y) });
     }
-    this.gYearSelect.innerHTML = gYearsHtml;
+
+    this.jMonthDD = new CalDropdown(this.jMonthSelect, {
+      options: jMonthOpts,
+      searchable: false,
+      onChange: (val) => {
+        this.viewMonth = val;
+        this._render();
+      },
+    });
+
+    this.jYearDD = new CalDropdown(this.jYearSelect, {
+      options: jYearOpts,
+      searchable: true,
+      placeholder: 'جستجوی سال...',
+      onChange: (val) => {
+        this.viewYear = val;
+        this._render();
+      },
+    });
+
+    this.gMonthDD = new CalDropdown(this.gMonthSelect, {
+      options: gMonthOpts,
+      searchable: false,
+      onChange: () => this._jumpFromGregorianSelect(),
+    });
+
+    this.gYearDD = new CalDropdown(this.gYearSelect, {
+      options: gYearOpts,
+      searchable: true,
+      placeholder: 'Year...',
+      onChange: () => this._jumpFromGregorianSelect(),
+    });
+
+    this.dropdowns = [this.jMonthDD, this.jYearDD, this.gMonthDD, this.gYearDD];
   }
 
   _bindModalEvents() {
@@ -280,25 +445,10 @@ export class PersianCalendarComponent {
     this.nextMonthBtn.addEventListener('click', () => this._shiftMonth(1));
     this.prevYearBtn.addEventListener('click', () => this._shiftYear(-1));
     this.nextYearBtn.addEventListener('click', () => this._shiftYear(1));
-
-    this.jMonthSelect.addEventListener('change', (e) => {
-      this.viewMonth = Number(e.target.value);
-      this._render();
-    });
-
-    this.jYearSelect.addEventListener('change', (e) => {
-      this.viewYear = Number(e.target.value);
-      this._render();
-    });
-
-    this.gMonthSelect.addEventListener('change', () => this._jumpFromGregorianSelect());
-    this.gYearSelect.addEventListener('change', () => this._jumpFromGregorianSelect());
   }
 
   _jumpFromGregorianSelect() {
-    const gm = Number(this.gMonthSelect.value);
-    const gy = Number(this.gYearSelect.value);
-    const j = JalaliUtils.toJalaali(gy, gm, 15);
+    const j = JalaliUtils.toJalaali(this.gYearDD.value, this.gMonthDD.value, 15);
     this.viewYear = j.jy;
     this.viewMonth = j.jm;
     this._render();
@@ -370,11 +520,11 @@ export class PersianCalendarComponent {
       occasion ? occasion.subItem || null : null
     );
 
-    this.jMonthSelect.value = String(this.viewMonth);
-    this.jYearSelect.value = String(this.viewYear);
+    this.jMonthDD.setValue(this.viewMonth);
+    this.jYearDD.setValue(this.viewYear);
     const midGreg = JalaliUtils.toGregorian(this.viewYear, this.viewMonth, 15);
-    this.gMonthSelect.value = String(midGreg.gm);
-    this.gYearSelect.value = String(midGreg.gy);
+    this.gMonthDD.setValue(midGreg.gm);
+    this.gYearDD.setValue(midGreg.gy);
 
     const selG = JalaliUtils.toGregorian(activeTarget.jy, activeTarget.jm, activeTarget.jd);
     this.themeTitleText.textContent = occasion
