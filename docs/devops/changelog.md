@@ -11,6 +11,13 @@
 
 ---
 
+## [v0.3.11] - 2026-12-30
+- **نوع نسخه:** `PATCH` (همگام‌سازی کامل تم‌ها و موتور گرافیکی تقویم چهارفصل با آخرین نسخه ارسالی کاربر)
+- **تغییرات:**
+  - بروزرسانی [calendar-themes.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/calendar-themes.js) با رنگ‌بندی جدید فروردین، تم یکپارچه نوروزی ۱ تا ۴ فروردین، افکت اختصاصی `sizdahbedar` در ۱۳ فروردین و تم روشن ۳ اردیبهشت (اردیبهشت‌گان).
+  - بروزرسانی کامل [seasonal-motion-engine.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/seasonal-motion-engine.js) شامل ریزش گل از سبد دوچرخه فروردین (`droppedFlowers`)، صحنه کامل هفت‌سین و آتش‌بازی نوروز، صحنه اردیبهشت‌گان با ستون‌های تخت‌جمشید، انیمیشن رهاشدن تیر آرش، و ۶ نوع برگ پاییزی.
+  - بروزرسانی سند فنی [persian-four-seasons-calendar.md](file:///d:/Git/diet/Diet-v2/docs/technical/persian-four-seasons-calendar.md).
+
 ## [v0.3.10] - 2026-12-30
 - **نوع نسخه:** `PATCH` (رفع باگ‌های کد جدید تقویم، تثبیت ۶ردیفه ارتفاع و تکمیل جشن‌های ایرانی در تقویم چهارفصل)
 - **تغییرات:**
