@@ -423,6 +423,6 @@ import { JalaliUtils } from '../../../utils/jalali.js';
       }
     }
 
-    /* =========================================================================
-       4. SeasonalMotionEngine: موتور گرافیکی کامل Canvas برای تمام ۱۲ ماه و مناسبت‌ها
-       ========================================================================= */
+export function getChaharshanbeSuriDay(jy) {
+  return JalaliUtils.getChaharshanbeSuriDay(jy);
+}

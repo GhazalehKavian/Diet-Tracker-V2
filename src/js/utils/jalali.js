@@ -201,6 +201,14 @@ export function gregorianMonthLength(gy, gm) {
   return new Date(gy, gm, 0).getDate();
 }
 
+export function getChaharshanbeSuriDay(jy) {
+  const lastDay = jalaaliMonthLength(jy, 12);
+  for (let d = lastDay; d >= lastDay - 7; d -= 1) {
+    if (getJalaliWeekdayIndex(jy, 12, d) === 3) return d;
+  }
+  return lastDay - 1;
+}
+
 export const JalaliUtils = {
   JALALI_MONTHS,
   GREGORIAN_MONTHS,
@@ -210,6 +218,7 @@ export const JalaliUtils = {
   isLeapJalaaliYear,
   jalaaliMonthLength,
   gregorianMonthLength,
+  getChaharshanbeSuriDay,
   getTodayJalali,
   getJalaliWeekdayIndex,
   normalizeDigits,

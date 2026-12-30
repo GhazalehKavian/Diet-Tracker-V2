@@ -11,6 +11,11 @@
 
 ---
 
+## [v0.3.12] - 2026-12-30
+- **نوع نسخه:** `PATCH` (رفع خطای لود نشدن صفحه بر اثر نبود اکسپورت `getChaharshanbeSuriDay` در ماژول تقویم)
+- **تغییرات:**
+  - افزودن تابع `getChaharshanbeSuriDay` به [jalali.js](file:///d:/Git/diet/Diet-v2/src/js/utils/jalali.js) و اکسپورت آن در [calendar-themes.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/calendar-themes.js) برای رفع خطای ایمپورت ماژول در [persian-four-seasons-calendar.js](file:///d:/Git/diet/Diet-v2/src/js/components/base/persian-four-seasons/persian-four-seasons-calendar.js).
+
 ## [v0.3.11] - 2026-12-30
 - **نوع نسخه:** `PATCH` (همگام‌سازی کامل تم‌ها و موتور گرافیکی تقویم چهارفصل با آخرین نسخه ارسالی کاربر)
 - **تغییرات:**
